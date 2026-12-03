@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -17,32 +19,57 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ github.event_name != 'schedule' || steps.sync.outputs.changed == 'true' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python for podcast syncing
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test podcast syncing safeguards
+        run: python scripts/test_sync_podcasts.py
+
+      - name: Sync published podcast episodes
+        id: sync
+        run: python scripts/sync-podcasts.py --compare-live
 
       - name: Setup Node.js
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
       - name: Install dependencies
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
         run: npm ci
 
       - name: Test publication approval safeguards
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
         run: npm run test:publication-safety
 
       - name: Validate content safety & restrictions
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
         run: npm run validate:content
 
       - name: Prepare PDF.js assets
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
         run: npm run prepare:pdfjs
 
       - name: Type-check Astro & Content Collections
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
         run: npm run check
 
       - name: Build static site and Pagefind search index
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
         env:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://prasannadasari.com' }}
           PUBLIC_BASE_PATH: ${{ vars.PUBLIC_BASE_PATH || '/' }}
@@ -51,15 +78,30 @@ jobs:
         run: npm run build
 
       - name: Verify generated pages and internal links
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
         run: npm run verify:dist
 
+      - name: Save verified podcast catalogue
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- src/content/podcasts public/podcasts/feed-state.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Sync published podcast catalogue"
+            AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin HEAD:main
+          fi
+
       - name: Upload static artifact for GitHub Pages
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
