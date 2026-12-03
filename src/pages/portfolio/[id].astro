@@ -1,0 +1,147 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { getPublishedPortfolio } from '@lib/collections';
+import { withBase } from '@lib/urls';
+
+export async function getStaticPaths() {
+  const items = await getPublishedPortfolio();
+  return items.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry, allItems: items },
+  }));
+}
+
+const { entry, allItems } = Astro.props;
+const { Content } = await render(entry);
+const related = allItems.filter((item) => entry.data.relatedSlugs.includes(item.id));
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.overview} image={entry.data.coverImage}>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Portfolio', href: '/portfolio/' },
+        { label: entry.data.title },
+      ]}
+    />
+
+    <header class="mb-10">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em]">
+        <span class="text-[var(--accent-gold)]">{entry.data.category}</span>
+        <span class="text-[var(--text-muted)]">· {entry.data.year}</span>
+      </div>
+      <h1 class="mt-3 text-3xl sm:text-5xl font-bold text-[var(--text-primary)]">{entry.data.title}</h1>
+      <p class="mt-4 text-lg text-[var(--text-secondary)] leading-relaxed">{entry.data.overview}</p>
+      <div class="mt-6 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+        <img src={withBase(entry.data.coverImage)} alt={entry.data.title} class="w-full h-auto object-cover" />
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="pd-card p-5">
+        <p class="text-xs uppercase tracking-[0.18em] text-[var(--accent-teal)] font-semibold">My Role</p>
+        <p class="mt-2 text-sm text-[var(--text-primary)] font-medium">{entry.data.role}</p>
+      </div>
+      <div class="pd-card p-5 md:col-span-2">
+        <p class="text-xs uppercase tracking-[0.18em] text-[var(--accent-gold)] font-semibold">Tools &amp; Stack</p>
+        <div class="mt-2.5 flex flex-wrap gap-2">
+          {entry.data.toolsUsed.map((tool) => (
+            <span class="px-3 py-1 rounded-lg text-xs bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+              {tool}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+      <section class="pd-card p-6">
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">Objectives</h2>
+        <ul class="mt-3 space-y-2 text-sm text-[var(--text-muted)]">
+          {entry.data.objectives.map((obj) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#29C7B8] shrink-0"></span>
+              <span>{obj}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="pd-card p-6">
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">Key Outcomes</h2>
+        <ul class="mt-3 space-y-2 text-sm text-[var(--text-muted)]">
+          {entry.data.results.map((res) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D4B574] shrink-0"></span>
+              <span>{res}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="pd-card p-6">
+        <h2 class="text-base font-bold text-[var(--text-primary)]">Challenges</h2>
+        <p class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">{entry.data.challenges}</p>
+      </div>
+      <div class="pd-card p-6">
+        <h2 class="text-base font-bold text-[var(--text-primary)]">Strategy</h2>
+        <p class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">{entry.data.strategy}</p>
+      </div>
+      <div class="pd-card p-6">
+        <h2 class="text-base font-bold text-[var(--text-primary)]">Execution</h2>
+        <p class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">{entry.data.execution}</p>
+      </div>
+    </div>
+
+    <div class="prose-editorial pd-card p-6 sm:p-10 mb-10">
+      <Content />
+    </div>
+
+    {entry.data.gallery.length > 0 && (
+      <section class="mb-10">
+        <h2 class="text-2xl font-bold text-[var(--text-primary)] mb-5">Project Visuals</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {entry.data.gallery.map((img) => (
+            <figure class="pd-card overflow-hidden">
+              <img src={withBase(img.src)} alt={img.caption} class="w-full h-auto object-cover" loading="lazy" />
+              <figcaption class="p-4 text-xs text-[var(--text-muted)]">{img.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {entry.data.externalUrl && (
+      <div class="mb-12">
+        <a
+          href={entry.data.externalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-[#29C7B8] text-[#081320]"
+        >
+          Visit Live Project ↗
+        </a>
+      </div>
+    )}
+
+    {related.length > 0 && (
+      <section class="pt-10 border-t border-[var(--border-subtle)]">
+        <h2 class="text-2xl font-bold text-[var(--text-primary)] mb-5">Related Case Studies</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {related.map((item) => (
+            <a href={withBase(`/portfolio/${item.id}/`)} class="pd-card p-5 block hover:border-[var(--accent-teal)]">
+              <span class="text-xs text-[var(--accent-gold)] font-semibold">{item.data.category}</span>
+              <h3 class="mt-1 text-lg font-bold text-[var(--text-primary)]">{item.data.title}</h3>
+              <p class="mt-1.5 text-sm text-[var(--text-muted)] line-clamp-2">{item.data.overview}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

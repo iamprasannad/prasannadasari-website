@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { siteConfig } from '@config/site';
+---
+
+<BaseLayout title="Terms of Use" description="Terms of use for PRASANNADASARI.COM.">
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms of Use' }]} />
+
+    <header>
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">Terms of Use</h1>
+    </header>
+
+    <div class="pd-card p-6 sm:p-10 prose-editorial">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By accessing {siteConfig.domain}, you agree to use its articles, publications, and interactive prototypes lawfully and respectfully.
+      </p>
+      <h2>2. Educational &amp; Informational Purpose</h2>
+      <p>
+        All materials in the PD Knowledge Library and articles are provided for educational and informational purposes. Unless explicitly noted otherwise, content does not constitute legal, financial, medical, or formal regulatory advice.
+      </p>
+      <h2>3. External Links</h2>
+      <p>
+        Links to external retailers, repositories, podcasts, or third-party platforms are provided for convenience. We are not responsible for external site content or availability.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

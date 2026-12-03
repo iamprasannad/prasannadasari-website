@@ -1,0 +1,302 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { LIBRARY_CATEGORIES } from '../../content.config';
+import { getPublishedLibrary } from '@lib/collections';
+import { withBase, formatDate } from '@lib/urls';
+import { siteConfig } from '@config/site';
+
+const publications = await getPublishedLibrary();
+const years = Array.from(
+  new Set(publications.map((p) => String(p.data.publicationDate.getFullYear())))
+).sort((a, b) => Number(b) - Number(a));
+const featured = publications.filter((p) => p.data.featured);
+---
+
+<BaseLayout
+  title={siteConfig.brand.subBrands.library}
+  description="Free digital publication library by Prasanna Dasari. Read PDFs online in your browser, copy academic citations, generate QR links, and download educational editions."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: siteConfig.brand.subBrands.library }]} />
+
+    <header class="max-w-3xl mb-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">
+        Open Digital Publishing
+      </p>
+      <h1 class="mt-2 text-3xl sm:text-5xl font-bold text-[var(--text-primary)]">
+        {siteConfig.brand.subBrands.library}
+      </h1>
+      <p class="mt-4 text-base text-[var(--text-muted)] leading-relaxed">
+        Freely accessible educational documents, policy guides, and structured monographs—readable online with zero registration barriers.
+      </p>
+    </header>
+
+    <!-- Featured Highlight -->
+    {featured.length > 0 && (
+      <section class="mb-10">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)] mb-4">
+          Featured Publication
+        </h2>
+        <div class="pd-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 aspect-[16/10] rounded-xl overflow-hidden bg-[var(--bg-subtle)]">
+            <img
+              src={withBase(featured[0].data.coverImage)}
+              alt={featured[0].data.title}
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-[#29C7B8]/15 text-[var(--accent-teal)] font-semibold">
+                {featured[0].data.category}
+              </span>
+              <span class="text-[var(--text-muted)]">
+                {featured[0].data.publicationId} · {featured[0].data.pages} pages · {featured[0].data.fileFormat}
+              </span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+              <a href={withBase(`/library/${featured[0].id}/`)} class="hover:text-[var(--accent-teal)] transition-colors">
+                {featured[0].data.title}
+              </a>
+            </h3>
+            {featured[0].data.subtitle && (
+              <p class="font-serif italic text-[var(--accent-gold)]">{featured[0].data.subtitle}</p>
+            )}
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">{featured[0].data.description}</p>
+            <div class="pt-3 flex flex-wrap gap-3">
+              <a
+                href={withBase(`/library/${featured[0].id}/`)}
+                class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+              >
+                Read Online &amp; Details →
+              </a>
+              <a
+                href={withBase(featured[0].data.pdfDownloadUrl)}
+                download
+                class="px-5 py-2.5 rounded-xl text-sm font-medium border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition"
+              >
+                Download PDF ({featured[0].data.fileSize})
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Search, Category, Year, and View Toggle Controls -->
+    <div class="pd-card p-5 mb-8 space-y-4">
+      <div class="flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
+        <div class="flex flex-col sm:flex-row gap-3 flex-1">
+          <div class="flex-1 max-w-md">
+            <label for="library-search" class="sr-only">Search library</label>
+            <input
+              id="library-search"
+              type="search"
+              placeholder="Search titles, IDs, tags, or topics…"
+              class="w-full px-4 py-2.5 rounded-xl text-sm bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-[var(--text-primary)]"
+            />
+          </div>
+
+          <div>
+            <label for="library-year-filter" class="sr-only">Filter by year</label>
+            <select
+              id="library-year-filter"
+              class="px-3.5 py-2.5 rounded-xl text-sm bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-[var(--text-primary)]"
+            >
+              <option value="all">All Years</option>
+              {years.map((y) => (
+                <option value={y}>{y}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 justify-between sm:justify-end">
+          <span id="library-count" class="text-xs text-[var(--text-muted)]">
+            {publications.length} publication{publications.length === 1 ? '' : 's'}
+          </span>
+          <div class="inline-flex rounded-xl border border-[var(--border-subtle)] p-1 bg-[var(--bg-primary)]" role="group" aria-label="View mode">
+            <button
+              type="button"
+              id="view-grid-btn"
+              class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]"
+            >
+              Cover Grid
+            </button>
+            <button
+              type="button"
+              id="view-list-btn"
+              class="px-3 py-1 rounded-lg text-xs font-medium text-[var(--text-secondary)]"
+            >
+              List View
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Publication categories">
+        <button
+          type="button"
+          data-lib-cat="all"
+          class="lib-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]"
+        >
+          All Categories
+        </button>
+        {LIBRARY_CATEGORIES.map((cat) => (
+          <button
+            type="button"
+            data-lib-cat={cat}
+            class="lib-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Publications Container -->
+    <div id="library-items-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {publications.map((pub) => {
+        const year = String(pub.data.publicationDate.getFullYear());
+        const searchBlob = `${pub.data.publicationId} ${pub.data.title} ${pub.data.subtitle || ''} ${pub.data.description} ${pub.data.category} ${pub.data.tags.join(' ')}`.toLowerCase();
+        return (
+          <article
+            class="lib-card pd-card p-5 flex flex-col gap-4 group"
+            data-category={pub.data.category}
+            data-year={year}
+            data-search={searchBlob}
+          >
+            <a href={withBase(`/library/${pub.id}/`)} class="lib-thumb block aspect-[16/10] rounded-xl overflow-hidden bg-[var(--bg-subtle)] shrink-0">
+              <img
+                src={withBase(pub.data.coverImage)}
+                alt={pub.data.title}
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                loading="lazy"
+              />
+            </a>
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold text-[var(--accent-teal)]">{pub.data.category}</span>
+                  <span class="text-[var(--text-muted)]">{formatDate(pub.data.publicationDate)}</span>
+                </div>
+                <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">
+                  <a href={withBase(`/library/${pub.id}/`)} class="hover:text-[var(--accent-teal)] transition-colors">
+                    {pub.data.title}
+                  </a>
+                </h2>
+                <p class="mt-1.5 text-sm text-[var(--text-muted)] line-clamp-2">{pub.data.description}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+                <span class="text-[var(--text-muted)]">
+                  {pub.data.pages}p · {pub.data.fileSize} · {pub.data.edition}
+                </span>
+                <a href={withBase(`/library/${pub.id}/`)} class="font-semibold text-[var(--accent-teal)]">
+                  Open →
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div id="library-pagination" class="mt-10 flex items-center justify-center gap-2"></div>
+    <p id="library-empty" class="hidden mt-8 text-center text-sm text-[var(--text-muted)]">
+      No publications found matching that filter.
+    </p>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const searchEl = document.getElementById('library-search');
+    const yearEl = document.getElementById('library-year-filter');
+    const catBtns = document.querySelectorAll('.lib-cat-btn');
+    const cards = Array.from(document.querySelectorAll('.lib-card'));
+    const container = document.getElementById('library-items-container');
+    const countEl = document.getElementById('library-count');
+    const emptyEl = document.getElementById('library-empty');
+    const paginationEl = document.getElementById('library-pagination');
+    const gridBtn = document.getElementById('view-grid-btn');
+    const listBtn = document.getElementById('view-list-btn');
+
+    let activeCat = 'all';
+    let currentPage = 1;
+    const perPage = 9;
+
+    function render() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      const year = yearEl?.value || 'all';
+
+      const matched = cards.filter((card) => {
+        const c = card.getAttribute('data-category') || '';
+        const y = card.getAttribute('data-year') || '';
+        const s = card.getAttribute('data-search') || '';
+        return (activeCat === 'all' || c === activeCat) && (year === 'all' || y === year) && (!q || s.includes(q));
+      });
+
+      const totalPages = Math.max(1, Math.ceil(matched.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * perPage;
+      const pageItems = new Set(matched.slice(start, start + perPage));
+
+      cards.forEach((c) => c.classList.toggle('hidden', !pageItems.has(c)));
+      if (countEl) countEl.textContent = `${matched.length} publication${matched.length === 1 ? '' : 's'}`;
+      emptyEl?.classList.toggle('hidden', matched.length > 0);
+
+      if (paginationEl) {
+        paginationEl.innerHTML = '';
+        if (totalPages > 1) {
+          for (let p = 1; p <= totalPages; p++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = String(p);
+            btn.className = p === currentPage
+              ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]'
+              : 'px-3 py-1.5 rounded-lg text-xs border border-[var(--border-subtle)] text-[var(--text-secondary)]';
+            btn.addEventListener('click', () => {
+              currentPage = p;
+              render();
+            });
+            paginationEl.appendChild(btn);
+          }
+        }
+      }
+    }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-lib-cat') || 'all';
+        currentPage = 1;
+        catBtns.forEach((b) => {
+          b.className = b === btn
+            ? 'lib-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]'
+            : 'lib-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]';
+        });
+        render();
+      });
+    });
+
+    gridBtn?.addEventListener('click', () => {
+      if (container) container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+      cards.forEach((c) => c.classList.remove('sm:flex-row'));
+      document.querySelectorAll('.lib-thumb').forEach((t) => t.classList.remove('sm:w-56'));
+      gridBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]';
+      if (listBtn) listBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium text-[var(--text-secondary)]';
+    });
+
+    listBtn?.addEventListener('click', () => {
+      if (container) container.className = 'flex flex-col gap-4';
+      cards.forEach((c) => c.classList.add('sm:flex-row'));
+      document.querySelectorAll('.lib-thumb').forEach((t) => t.classList.add('sm:w-56'));
+      listBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]';
+      if (gridBtn) gridBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium text-[var(--text-secondary)]';
+    });
+
+    searchEl?.addEventListener('input', () => { currentPage = 1; render(); });
+    yearEl?.addEventListener('change', () => { currentPage = 1; render(); });
+    render();
+  })();
+</script>

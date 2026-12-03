@@ -1,0 +1,152 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import BrandSignature from '@components/BrandSignature.astro';
+import { getPublishedArticles } from '@lib/collections';
+import { canonicalUrl, estimateReadingTime, formatDate, withBase } from '@lib/urls';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  return articles.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry, allArticles: articles },
+  }));
+}
+
+const { entry, allArticles } = Astro.props;
+const { Content, headings } = await render(entry);
+const readMin = estimateReadingTime(entry.body || '');
+const articleUrl = canonicalUrl(withBase(`/articles/${entry.id}/`));
+const related = allArticles.filter((a) => entry.data.relatedSlugs.includes(a.id));
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description: entry.data.description,
+  author: { '@type': 'Person', name: entry.data.author },
+  datePublished: entry.data.publicationDate.toISOString(),
+  ...(entry.data.updatedDate ? { dateModified: entry.data.updatedDate.toISOString() } : {}),
+  mainEntityOfPage: articleUrl,
+};
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  image={entry.data.featuredImage}
+  type="article"
+  structuredData={articleSchema}
+>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Articles', href: '/articles/' },
+        { label: entry.data.title },
+      ]}
+    />
+
+    <header class="max-w-3xl mb-10 space-y-4">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em]">
+        <span class="text-[var(--accent-teal)]">{entry.data.category}</span>
+        <span class="text-[var(--text-muted)]">· {readMin} min read</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[var(--text-primary)] leading-tight">
+        {entry.data.title}
+      </h1>
+      <p class="text-lg text-[var(--text-secondary)] leading-relaxed">{entry.data.description}</p>
+      <div class="text-xs text-[var(--text-muted)] flex flex-wrap items-center gap-4">
+        <span>By <strong class="text-[var(--text-primary)]">{entry.data.author}</strong></span>
+        <span>Published {formatDate(entry.data.publicationDate)}</span>
+        {entry.data.updatedDate && <span>Updated {formatDate(entry.data.updatedDate)}</span>}
+      </div>
+    </header>
+
+    <div class="rounded-2xl overflow-hidden border border-[var(--border-subtle)] mb-10">
+      <img src={withBase(entry.data.featuredImage)} alt={entry.data.title} class="w-full h-auto object-cover" />
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      {headings.length > 0 && (
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 pd-card p-5 space-y-3">
+          <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
+            Table of Contents
+          </h2>
+          <ul class="space-y-2 text-xs text-[var(--text-muted)]">
+            {headings
+              .filter((h) => h.depth <= 3)
+              .map((h) => (
+                <li class={h.depth === 3 ? 'pl-3' : ''}>
+                  <a href={`#${h.slug}`} class="hover:text-[var(--accent-teal)] transition-colors">
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+          </ul>
+          <div class="pt-3 border-t border-[var(--border-subtle)]">
+            <button
+              type="button"
+              id="article-copy-link"
+              data-url={articleUrl}
+              class="text-xs font-semibold text-[var(--accent-teal)] hover:underline"
+            >
+              Copy Article Link
+            </button>
+          </div>
+        </aside>
+      )}
+
+      <div class={headings.length > 0 ? 'lg:col-span-8 space-y-8' : 'lg:col-span-12 space-y-8'}>
+        <div class="pd-card p-6 sm:p-10 prose-editorial">
+          <Content />
+        </div>
+
+        {entry.data.references.length > 0 && (
+          <section class="pd-card p-6">
+            <h2 class="text-base font-bold text-[var(--text-primary)]">References</h2>
+            <ul class="mt-3 space-y-1.5 text-sm text-[var(--text-muted)] list-disc pl-5">
+              {entry.data.references.map((ref) => (
+                <li>{ref}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div class="flex items-center justify-between pt-4">
+          <BrandSignature size="md" />
+          <a href={withBase('/articles/')} class="text-xs font-semibold text-[var(--accent-teal)] hover:underline">
+            ← Back to Articles
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="mt-14 pt-10 border-t border-[var(--border-subtle)]">
+        <h2 class="text-2xl font-bold text-[var(--text-primary)] mb-5">Related Articles</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {related.map((a) => (
+            <a href={withBase(`/articles/${a.id}/`)} class="pd-card p-5 block">
+              <span class="text-xs text-[var(--accent-gold)] font-semibold">{a.data.category}</span>
+              <h3 class="mt-1 text-lg font-bold text-[var(--text-primary)]">{a.data.title}</h3>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  document.getElementById('article-copy-link')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const url = btn.getAttribute('data-url') || window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = 'Link Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Article Link'; }, 2500);
+    } catch {}
+  });
+</script>

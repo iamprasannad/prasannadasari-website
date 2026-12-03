@@ -1,0 +1,115 @@
+---
+interface Props {
+  provider: 'youtube' | 'spotify' | 'apple' | 'soundcloud';
+  src: string;
+  title: string;
+  aspect?: '16:9' | '9:16' | 'compact';
+  eventName?: 'video_play' | 'podcast_open';
+  itemId?: string;
+}
+
+const {
+  provider,
+  src,
+  title,
+  aspect = '16:9',
+  eventName = 'video_play',
+  itemId = '',
+} = Astro.props;
+
+const aspectClass =
+  aspect === '9:16'
+    ? 'aspect-[9/16] max-w-xs mx-auto'
+    : aspect === 'compact'
+      ? 'h-[152px]'
+      : 'aspect-video';
+
+const providerLabel =
+  provider === 'youtube'
+    ? 'YouTube (Privacy-Enhanced)'
+    : provider === 'spotify'
+      ? 'Spotify'
+      : provider === 'apple'
+        ? 'Apple Podcasts'
+        : 'SoundCloud';
+---
+
+<div
+  class={`pd-consent-embed relative w-full ${aspectClass} rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[#0B1726]`}
+  data-embed-src={src}
+  data-embed-title={title}
+  data-embed-provider={providerLabel}
+  data-ga-event={eventName}
+  data-item-id={itemId}
+>
+  <div class="embed-placeholder absolute inset-0 flex flex-col items-center justify-center p-6 text-center gap-3">
+    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#29C7B8]/15 text-[#29C7B8]">
+      {providerLabel}
+    </span>
+    <p class="text-sm font-semibold text-[#F5F7FA] max-w-sm line-clamp-2">{title}</p>
+    <p class="text-xs text-slate-400 max-w-xs">
+      External media loads only on request to protect your privacy and save bandwidth.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+      <button
+        type="button"
+        class="embed-load-once px-4 py-2 rounded-xl text-xs font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+      >
+        Load Media Player
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const STORAGE_KEY = 'pd_privacy_consent_v1';
+
+    function mountEmbed(container) {
+      if (container.getAttribute('data-mounted') === 'true') return;
+      const src = container.getAttribute('data-embed-src');
+      const title = container.getAttribute('data-embed-title') || 'Embedded media';
+      const gaEvent = container.getAttribute('data-ga-event');
+      const itemId = container.getAttribute('data-item-id');
+      if (!src) return;
+
+      container.setAttribute('data-mounted', 'true');
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = title;
+      iframe.loading = 'lazy';
+      iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.className = 'w-full h-full border-0';
+      container.innerHTML = '';
+      container.appendChild(iframe);
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const c = raw ? JSON.parse(raw) : null;
+        if (c?.analytics && typeof window.gtag === 'function' && gaEvent) {
+          window.gtag('event', gaEvent, { item_id: itemId, title });
+        }
+      } catch {}
+    }
+
+    function checkAutoMount() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const c = raw ? JSON.parse(raw) : null;
+        if (!c?.embeds) return;
+      } catch {
+        return;
+      }
+      // Keep click-to-load for heavy video iframes, or mount only if user clicks
+    }
+
+    document.querySelectorAll('.pd-consent-embed').forEach((el) => {
+      const btn = el.querySelector('.embed-load-once');
+      btn?.addEventListener('click', () => mountEmbed(el));
+    });
+
+    checkAutoMount();
+  })();
+</script>

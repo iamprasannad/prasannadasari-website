@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { withBase } from '@lib/urls';
+---
+
+<BaseLayout
+  title="Search"
+  description="Search across the PD Knowledge Library, Books, Portfolio, Articles, Innovation Lab, Podcasts, Videos, and Gallery."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Search' }]} />
+
+    <header class="mb-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">Search the website</p>
+      <h1 class="mt-2 text-3xl sm:text-5xl font-bold text-[var(--text-primary)]">Global Search</h1>
+      <p class="mt-3 text-sm sm:text-base text-[var(--text-muted)]">
+        Fast, private, client-side full-text search across every published page, publication, article, case study, and project.
+      </p>
+    </header>
+
+    <div class="pd-card p-6 sm:p-8" data-pagefind-base={withBase('/pagefind/')}>
+      <div id="pd-pagefind-root"></div>
+      <div id="pd-pagefind-fallback" class="hidden text-sm text-[var(--text-muted)] space-y-2">
+        <p class="font-semibold text-[var(--text-primary)]">Search index builds during production compilation.</p>
+        <p>
+          In local development mode (<code class="px-1.5 py-0.5 rounded bg-[var(--bg-subtle)]">npm run dev</code>), run <code class="px-1.5 py-0.5 rounded bg-[var(--bg-subtle)]">npm run build &amp;&amp; npm run preview</code> to test the full Pagefind search index.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .pagefind-ui {
+    --pagefind-ui-scale: 0.95;
+    --pagefind-ui-primary: #29C7B8;
+    --pagefind-ui-text: var(--text-primary);
+    --pagefind-ui-background: var(--bg-primary);
+    --pagefind-ui-border: var(--border-subtle);
+    --pagefind-ui-tag: var(--bg-subtle);
+    --pagefind-ui-border-radius: 12px;
+    --pagefind-ui-font: var(--font-sans);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const container = document.querySelector('[data-pagefind-base]');
+    const base = container?.getAttribute('data-pagefind-base') || '/pagefind/';
+    const fallback = document.getElementById('pd-pagefind-fallback');
+
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = base + 'pagefind-ui.css';
+    document.head.appendChild(link);
+
+    const script = document.createElement('script');
+    script.src = base + 'pagefind-ui.js';
+    script.onload = function () {
+      if (typeof window.PagefindUI !== 'function') {
+        fallback?.classList.remove('hidden');
+        return;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q') || '';
+      const ui = new window.PagefindUI({
+        element: '#pd-pagefind-root',
+        showSubResults: true,
+        showImages: false,
+      });
+      if (q) ui.triggerSearch(q);
+
+      const root = document.getElementById('pd-pagefind-root');
+      root?.addEventListener('input', (e) => {
+        const target = e.target;
+        if (target && target.tagName === 'INPUT' && target.value.trim().length > 2) {
+          try {
+            const raw = localStorage.getItem('pd_privacy_consent_v1');
+            const c = raw ? JSON.parse(raw) : null;
+            if (c?.analytics && typeof window.gtag === 'function') {
+              window.gtag('event', 'search', { search_term: target.value.trim() });
+            }
+          } catch {}
+        }
+      });
+    };
+    script.onerror = function () {
+      fallback?.classList.remove('hidden');
+    };
+    document.body.appendChild(script);
+  })();
+</script>

@@ -1,0 +1,141 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { getPublishedBooks } from '@lib/collections';
+import { canonicalUrl, formatDate, withBase } from '@lib/urls';
+import { siteConfig } from '@config/site';
+
+export async function getStaticPaths() {
+  const books = await getPublishedBooks();
+  return books.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry, allBooks: books },
+  }));
+}
+
+const { entry, allBooks } = Astro.props;
+const { Content } = await render(entry);
+const related = allBooks.filter((b) => entry.data.relatedSlugs.includes(b.id));
+
+const bookSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: entry.data.title,
+  description: entry.data.description,
+  author: { '@type': 'Person', name: siteConfig.brand.name },
+  datePublished: entry.data.publicationDate.toISOString(),
+  inLanguage: entry.data.language,
+  ...(entry.data.isbn ? { isbn: entry.data.isbn } : {}),
+  url: canonicalUrl(withBase(`/books/${entry.id}/`)),
+};
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  image={entry.data.coverImage}
+  type="book"
+  structuredData={bookSchema}
+>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Books', href: '/books/' },
+        { label: entry.data.title },
+      ]}
+    />
+
+    <header class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-4 pd-card p-3">
+        <img src={withBase(entry.data.coverImage)} alt={entry.data.title} class="w-full rounded-xl object-cover aspect-[4/5]" />
+      </div>
+      <div class="md:col-span-8 space-y-4">
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
+          {entry.data.genre}
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-bold text-[var(--text-primary)]">{entry.data.title}</h1>
+        {entry.data.subtitle && (
+          <p class="font-serif italic text-xl text-[var(--text-secondary)]">{entry.data.subtitle}</p>
+        )}
+        <p class="text-base text-[var(--text-muted)] leading-relaxed">{entry.data.description}</p>
+
+        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pd-card p-4 text-xs">
+          <div>
+            <dt class="text-[var(--text-muted)]">Published</dt>
+            <dd class="font-semibold text-[var(--text-primary)]">{formatDate(entry.data.publicationDate)}</dd>
+          </div>
+          <div>
+            <dt class="text-[var(--text-muted)]">Edition</dt>
+            <dd class="font-semibold text-[var(--text-primary)]">{entry.data.edition}</dd>
+          </div>
+          <div>
+            <dt class="text-[var(--text-muted)]">Language</dt>
+            <dd class="font-semibold text-[var(--text-primary)]">{entry.data.language}</dd>
+          </div>
+          {entry.data.isbn && (
+            <div>
+              <dt class="text-[var(--text-muted)]">ISBN</dt>
+              <dd class="font-semibold text-[var(--text-primary)]">{entry.data.isbn}</dd>
+            </div>
+          )}
+        </dl>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          {entry.data.freeDownloadUrl && (
+            <a
+              href={withBase(entry.data.freeDownloadUrl)}
+              download
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#29C7B8] text-[#081320]"
+            >
+              Free Download
+            </a>
+          )}
+          {entry.data.purchaseLinks.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+            >
+              {link.label} ↗
+            </a>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    {entry.data.authorsNote && (
+      <section class="pd-card p-6">
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">Author’s Note</h2>
+        <p class="mt-2 font-serif text-base text-[var(--text-secondary)] leading-relaxed">{entry.data.authorsNote}</p>
+      </section>
+    )}
+
+    {entry.data.previewExcerpt && (
+      <section class="pd-card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-[var(--text-primary)] mb-3">Book Preview</h2>
+        <div class="prose-editorial whitespace-pre-line">{entry.data.previewExcerpt}</div>
+      </section>
+    )}
+
+    <div class="pd-card p-6 sm:p-8 prose-editorial">
+      <Content />
+    </div>
+
+    {related.length > 0 && (
+      <section class="pt-8 border-t border-[var(--border-subtle)]">
+        <h2 class="text-2xl font-bold text-[var(--text-primary)] mb-5">Related Books</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {related.map((b) => (
+            <a href={withBase(`/books/${b.id}/`)} class="pd-card p-5 block">
+              <h3 class="text-lg font-bold text-[var(--text-primary)]">{b.data.title}</h3>
+              <p class="mt-1 text-sm text-[var(--text-muted)]">{b.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

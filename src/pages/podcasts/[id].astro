@@ -1,0 +1,154 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ConsentEmbed from '@components/ConsentEmbed.astro';
+import { getPublishedPodcasts } from '@lib/collections';
+import { canonicalUrl, formatDate, withBase } from '@lib/urls';
+
+export async function getStaticPaths() {
+  const episodes = await getPublishedPodcasts();
+  return episodes.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry, allEpisodes: episodes },
+  }));
+}
+
+const { entry, allEpisodes } = Astro.props;
+const { Content } = await render(entry);
+const related = allEpisodes.filter((e) => entry.data.relatedSlugs.includes(e.id));
+
+const podcastSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastEpisode',
+  name: entry.data.title,
+  description: entry.data.description,
+  episodeNumber: entry.data.episodeNumber,
+  datePublished: entry.data.publicationDate.toISOString(),
+  partOfSeries: {
+    '@type': 'PodcastSeries',
+    name: entry.data.series,
+  },
+  url: canonicalUrl(withBase(`/podcasts/${entry.id}/`)),
+};
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  image={entry.data.coverImage}
+  structuredData={podcastSchema}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Podcasts', href: '/podcasts/' },
+        { label: entry.data.title },
+      ]}
+    />
+
+    <header class="space-y-4">
+      <div class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
+        {entry.data.series} · Season {entry.data.seasonNumber} · Episode {entry.data.episodeNumber}
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[var(--text-primary)]">{entry.data.title}</h1>
+      <p class="text-sm text-[var(--text-muted)]">
+        Published {formatDate(entry.data.publicationDate)} · Duration {entry.data.duration}
+      </p>
+      <p class="text-base text-[var(--text-secondary)] leading-relaxed">{entry.data.description}</p>
+    </header>
+
+    {entry.data.embedProvider !== 'none' && entry.data.embedProvider !== 'audio' && entry.data.embedUrl && (
+      <ConsentEmbed
+        provider={entry.data.embedProvider}
+        src={entry.data.embedUrl}
+        title={entry.data.title}
+        aspect={entry.data.embedProvider === 'spotify' || entry.data.embedProvider === 'soundcloud' ? 'compact' : '16:9'}
+        eventName="podcast_open"
+        itemId={entry.id}
+      />
+    )}
+
+    {entry.data.embedProvider === 'audio' && entry.data.directAudioUrl && (
+      <div class="pd-card p-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-teal)] mb-3">
+          Audio Player
+        </p>
+        <audio controls preload="none" class="w-full">
+          <source src={withBase(entry.data.directAudioUrl)} />
+          Your browser does not support HTML audio playback.
+        </audio>
+      </div>
+    )}
+
+    {entry.data.listeningLinks.length > 0 && (
+      <div class="flex flex-wrap gap-3">
+        {entry.data.listeningLinks.map((link) => (
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent-teal)]"
+          >
+            Listen on {link.platform} ↗
+          </a>
+        ))}
+      </div>
+    )}
+
+    {entry.data.guests.length > 0 && (
+      <section class="pd-card p-6">
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">Guests</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {entry.data.guests.map((g) => (
+            <li>
+              <span class="font-semibold text-[var(--text-primary)]">{g.name}</span>
+              {g.role && <span class="text-[var(--text-muted)]"> — {g.role}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {entry.data.showNotes.length > 0 && (
+      <section class="pd-card p-6">
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">Show Notes</h2>
+        <ul class="mt-3 space-y-2 text-sm text-[var(--text-muted)] list-disc pl-5">
+          {entry.data.showNotes.map((note) => (
+            <li>{note}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="pd-card p-6 sm:p-8 prose-editorial">
+      <Content />
+    </div>
+
+    {entry.data.transcript && (
+      <details class="pd-card p-6">
+        <summary class="cursor-pointer font-display font-bold text-[var(--text-primary)]">
+          Read Episode Transcript
+        </summary>
+        <div class="mt-4 text-sm text-[var(--text-secondary)] whitespace-pre-line leading-relaxed">
+          {entry.data.transcript}
+        </div>
+      </details>
+    )}
+
+    {related.length > 0 && (
+      <section class="pt-8 border-t border-[var(--border-subtle)]">
+        <h2 class="text-2xl font-bold text-[var(--text-primary)] mb-5">Related Episodes</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {related.map((e) => (
+            <a href={withBase(`/podcasts/${e.id}/`)} class="pd-card p-5 block">
+              <h3 class="text-base font-bold text-[var(--text-primary)]">{e.data.title}</h3>
+              <p class="mt-1 text-xs text-[var(--text-muted)]">{e.data.series} · {e.data.duration}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

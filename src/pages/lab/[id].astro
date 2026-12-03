@@ -1,0 +1,161 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { getPublishedLab } from '@lib/collections';
+import { canonicalUrl, withBase } from '@lib/urls';
+import { siteConfig } from '@config/site';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedLab();
+  return projects.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: entry.data.name,
+  applicationCategory: 'EducationalApplication',
+  description: entry.data.description,
+  author: { '@type': 'Person', name: siteConfig.brand.name },
+  url: entry.data.liveUrl || canonicalUrl(withBase(`/lab/${entry.id}/`)),
+};
+---
+
+<BaseLayout
+  title={entry.data.name}
+  description={entry.data.description}
+  image={entry.data.coverImage}
+  structuredData={appSchema}
+>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Innovation Lab', href: '/lab/' },
+        { label: entry.data.name },
+      ]}
+    />
+
+    <header class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-6 pd-card p-3">
+        <img src={withBase(entry.data.coverImage)} alt={entry.data.name} class="w-full rounded-xl object-cover aspect-[16/10]" />
+      </div>
+      <div class="lg:col-span-6 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#29C7B8]/15 text-[var(--accent-teal)]">
+          Status: {entry.data.developmentStatus}
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">{entry.data.name}</h1>
+        <p class="font-serif italic text-lg text-[var(--accent-gold)]">{entry.data.tagline}</p>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">{entry.data.description}</p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          {entry.data.liveUrl && (
+            <a
+              href={entry.data.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-project-open={entry.id}
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+            >
+              Launch Application ↗
+            </a>
+          )}
+          {entry.data.githubUrl && (
+            <a
+              href={entry.data.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition"
+            >
+              View Repository ↗
+            </a>
+          )}
+        </div>
+      </div>
+    </header>
+
+    {entry.data.liveUrl && entry.data.allowIframeEmbed && (
+      <section class="pd-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-teal)]">
+            Interactive Sandbox Preview
+          </h2>
+          <button
+            type="button"
+            id="lab-iframe-load-btn"
+            data-iframe-src={entry.data.liveUrl}
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]"
+          >
+            Load Live Embed
+          </button>
+        </div>
+        <div id="lab-iframe-mount" class="hidden aspect-video rounded-xl overflow-hidden border border-[var(--border-subtle)]"></div>
+      </section>
+    )}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section class="pd-card p-6">
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">Key Capabilities</h2>
+        <ul class="mt-3 space-y-2 text-sm text-[var(--text-muted)]">
+          {entry.data.features.map((f) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#29C7B8] shrink-0"></span>
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="pd-card p-6">
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">Technology Stack</h2>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {entry.data.techStack.map((tech) => (
+            <span class="px-3 py-1 rounded-lg text-xs bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <div class="pd-card p-6 sm:p-8 prose-editorial">
+      <Content />
+    </div>
+
+    {entry.data.versionHistory.length > 0 && (
+      <section class="pd-card p-6">
+        <h2 class="text-lg font-bold text-[var(--text-primary)] mb-4">Version History</h2>
+        <div class="space-y-3 text-sm">
+          {entry.data.versionHistory.map((v) => (
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 border-b border-[var(--border-subtle)] pb-2 last:border-0">
+              <span class="font-mono text-xs font-semibold text-[var(--accent-teal)]">{v.version}</span>
+              <span class="text-xs text-[var(--text-muted)]">{v.date}</span>
+              <span class="text-[var(--text-secondary)]">{v.notes}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const loadBtn = document.getElementById('lab-iframe-load-btn');
+    const mount = document.getElementById('lab-iframe-mount');
+    loadBtn?.addEventListener('click', () => {
+      const src = loadBtn.getAttribute('data-iframe-src');
+      if (!src || !mount) return;
+      mount.innerHTML = `<iframe src="${src}" class="w-full h-full border-0" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>`;
+      mount.classList.remove('hidden');
+      loadBtn.remove();
+    });
+  })();
+</script>

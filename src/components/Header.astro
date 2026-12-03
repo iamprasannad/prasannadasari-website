@@ -1,0 +1,146 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { primaryNav } from '@config/navigation';
+import { withBase } from '@lib/urls';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  const target = withBase(href);
+  if (href === '/') {
+    return currentPath === target || currentPath === '/';
+  }
+  return currentPath.startsWith(target);
+}
+---
+
+<header
+  class="sticky top-0 z-40 glass-panel border-b border-[var(--border-subtle)] transition-colors"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <!-- Brand Lockup with original PD lettered logo -->
+    <a
+      href={withBase('/')}
+      class="shrink-0 rounded-lg py-1 focus-visible:outline-none"
+      aria-label="Prasanna Dasari — Home"
+    >
+      <BrandLogo size="md" showWordmark={true} />
+    </a>
+
+    <!-- Desktop Primary Navigation -->
+    <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-1">
+      {primaryNav
+        .filter((item) => item.href !== '/')
+        .map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={withBase(item.href)}
+              aria-current={active ? 'page' : undefined}
+              class={`px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap ${
+                active
+                  ? 'text-[var(--accent-teal)] bg-[var(--bg-subtle)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]/70'
+              }`}
+            >
+              {item.shortLabel || item.label}
+            </a>
+          );
+        })}
+    </nav>
+
+    <!-- Actions: Search, Theme Switcher, Mobile Menu -->
+    <div class="flex items-center gap-2">
+      <a
+        href={withBase('/search/')}
+        aria-label="Search website"
+        title="Search (Pagefind)"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <span class="hidden sm:inline">Search</span>
+      </a>
+
+      <button
+        id="pd-theme-toggle"
+        type="button"
+        aria-label="Toggle color theme"
+        title="Switch dark / light theme"
+        class="p-2 rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+      >
+        <svg class="w-4 h-4 brand-dark-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="w-4 h-4 brand-light-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+
+      <button
+        id="pd-mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="pd-mobile-drawer"
+        class="xl:hidden p-2 rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Responsive Mobile & Tablet Drawer -->
+  <div
+    id="pd-mobile-drawer"
+    class="hidden xl:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 backdrop-blur-xl"
+  >
+    <nav aria-label="Mobile navigation" class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 sm:grid-cols-3 gap-2">
+      {primaryNav.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={withBase(item.href)}
+            aria-current={active ? 'page' : undefined}
+            class={`px-3 py-2.5 rounded-xl text-sm font-medium border transition-colors ${
+              active
+                ? 'border-[var(--accent-teal)] text-[var(--accent-teal)] bg-[var(--bg-subtle)]'
+                : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
+            }`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const themeBtn = document.getElementById('pd-theme-toggle');
+    themeBtn?.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.classList.contains('dark');
+      const next = isDark ? 'light' : 'dark';
+      root.classList.toggle('dark', next === 'dark');
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('pd_theme', next);
+      } catch {}
+    });
+
+    const menuBtn = document.getElementById('pd-mobile-menu-btn');
+    const drawer = document.getElementById('pd-mobile-drawer');
+    menuBtn?.addEventListener('click', () => {
+      const open = drawer?.classList.contains('hidden');
+      drawer?.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(Boolean(open)));
+    });
+  })();
+</script>

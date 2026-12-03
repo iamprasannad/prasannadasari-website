@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { withBase } from '@lib/urls';
+---
+
+<BaseLayout title="Accessibility Statement" description="WCAG 2.2 AA-oriented accessibility commitment for PRASANNADASARI.COM.">
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Accessibility Statement' }]} />
+
+    <header>
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">Accessibility Statement</h1>
+    </header>
+
+    <div class="pd-card p-6 sm:p-10 prose-editorial">
+      <p>
+        This digital ecosystem is engineered with WCAG 2.2 Level AA accessibility principles in mind so that readers across assistive technologies, keyboards, and mobile viewports can explore every section comfortably.
+      </p>
+      <h2>Implemented Accessibility Measures</h2>
+      <ul>
+        <li>Semantic HTML5 landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>) and skip-to-content navigation.</li>
+        <li>High-contrast Midnight dark theme and Soft White light theme with visible focus indicators.</li>
+        <li>Keyboard-navigable menus, gallery lightbox, and PDF.js document reader controls.</li>
+        <li>Respect for <code>prefers-reduced-motion</code> across CSS transitions and hero background animations.</li>
+        <li>Meaningful alternative text and accessible labels on interactive controls.</li>
+      </ul>
+      <p>
+        If you encounter any accessibility barrier, please reach out via the <a href={withBase('/contact/')}>Contact page</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

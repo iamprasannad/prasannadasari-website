@@ -1,0 +1,249 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import BrandSignature from '@components/BrandSignature.astro';
+import BrandLogo from '@components/BrandLogo.astro';
+import { siteConfig, getVerifiedSocials } from '@config/site';
+import { aboutConfig } from '@config/about';
+import { withBase } from '@lib/urls';
+
+const verifiedTimeline = aboutConfig.careerTimeline.filter((t) => t.verified);
+const verifiedEducation = aboutConfig.education.filter((e) => e.verified);
+const verifiedCertifications = aboutConfig.certifications.filter((c) => c.verified);
+const verifiedSocials = getVerifiedSocials();
+const hasPhoto = Boolean(siteConfig.profile.photoUrl);
+const hasResume = Boolean(siteConfig.profile.resumeUrl);
+---
+
+<BaseLayout
+  title="About"
+  description={`Biography, philosophy, areas of expertise, and career journey of ${siteConfig.brand.name}.`}
+  type="profile"
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+
+    <!-- Editorial Header -->
+    <header class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-12 border-b border-[var(--border-subtle)]">
+      <div class={hasPhoto ? 'lg:col-span-8' : 'lg:col-span-12'}>
+        <div class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">
+          <BrandLogo size="sm" showWordmark={false} />
+          <span>Biography &amp; Philosophy</span>
+        </div>
+        <h1 class="mt-4 text-3xl sm:text-5xl font-bold text-[var(--text-primary)]">
+          {siteConfig.brand.name}
+        </h1>
+        <p class="mt-3 font-serif italic text-xl text-[var(--accent-gold)]">
+          {aboutConfig.headline}
+        </p>
+        <p class="mt-5 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-3xl">
+          {aboutConfig.lead}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          {hasResume && (
+            <a
+              href={withBase(siteConfig.profile.resumeUrl)}
+              download
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+            >
+              {siteConfig.profile.resumeLabel}
+            </a>
+          )}
+          {verifiedSocials.map((social) => (
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 rounded-xl text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] transition"
+            >
+              {social.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {hasPhoto && (
+        <div class="lg:col-span-4 pd-card p-2.5">
+          <img
+            src={withBase(siteConfig.profile.photoUrl)}
+            alt={siteConfig.profile.photoAlt}
+            class="w-full rounded-xl object-cover aspect-[4/5]"
+          />
+        </div>
+      )}
+    </header>
+
+    <!-- Professional Introduction & Philosophy -->
+    <section class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 border-b border-[var(--border-subtle)]">
+      <div class="lg:col-span-7 space-y-5 prose-editorial">
+        <h2 class="!mt-0">Author &amp; Creative Direction</h2>
+        {aboutConfig.professionalIntro.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+
+      <aside class="lg:col-span-5 space-y-6">
+        <div class="pd-card p-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+            Professional Philosophy
+          </p>
+          <blockquote class="mt-3 font-serif italic text-base text-[var(--text-secondary)] leading-relaxed">
+            “{aboutConfig.philosophy}”
+          </blockquote>
+        </div>
+
+        <div class="pd-card p-6 space-y-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">Mission</p>
+            <p class="mt-1.5 text-sm text-[var(--text-muted)] leading-relaxed">{aboutConfig.mission}</p>
+          </div>
+          <div class="pt-3 border-t border-[var(--border-subtle)]">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">Vision</p>
+            <p class="mt-1.5 text-sm text-[var(--text-muted)] leading-relaxed">{aboutConfig.vision}</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Areas of Expertise -->
+    <section class="py-12 border-b border-[var(--border-subtle)]">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">Capabilities</p>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-8">Areas of Expertise</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {aboutConfig.expertiseAreas.map((area) => (
+          <div class="pd-card p-6">
+            <h3 class="text-lg font-bold text-[var(--text-primary)]">{area.title}</h3>
+            <ul class="mt-3 space-y-2 text-sm text-[var(--text-muted)]">
+              {area.items.map((item) => (
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#29C7B8]"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Animated Career Timeline -->
+    {verifiedTimeline.length > 0 && (
+      <section class="py-12 border-b border-[var(--border-subtle)]">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">Journey</p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-8">Career &amp; Publishing Timeline</h2>
+        <div class="relative pl-6 sm:pl-8 border-l border-[var(--border-strong)] space-y-8">
+          {verifiedTimeline.map((entry) => (
+            <div class="relative pd-card p-6 timeline-item">
+              <span
+                class="absolute -left-[31px] sm:-left-[39px] top-7 w-3.5 h-3.5 rounded-full bg-[#29C7B8] ring-4 ring-[var(--bg-primary)]"
+                aria-hidden="true"
+              ></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-teal)]">
+                {entry.period}
+              </span>
+              <h3 class="mt-1 text-xl font-bold text-[var(--text-primary)]">{entry.role}</h3>
+              <p class="text-sm font-medium text-[var(--accent-gold)]">{entry.organization}</p>
+              <p class="mt-2.5 text-sm text-[var(--text-muted)] leading-relaxed">{entry.summary}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Verified Education & Certifications (hidden automatically if empty) -->
+    {(verifiedEducation.length > 0 || verifiedCertifications.length > 0) && (
+      <section class="py-12 border-b border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-2 gap-6">
+        {verifiedEducation.length > 0 && (
+          <div class="pd-card p-6">
+            <h2 class="text-xl font-bold text-[var(--text-primary)] mb-4">Education</h2>
+            <ul class="space-y-3 text-sm">
+              {verifiedEducation.map((edu) => (
+                <li>
+                  <div class="font-semibold text-[var(--text-primary)]">{edu.title}</div>
+                  <div class="text-[var(--text-muted)]">
+                    {edu.institution}{edu.year ? ` · ${edu.year}` : ''}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {verifiedCertifications.length > 0 && (
+          <div class="pd-card p-6">
+            <h2 class="text-xl font-bold text-[var(--text-primary)] mb-4">Certifications</h2>
+            <ul class="space-y-3 text-sm">
+              {verifiedCertifications.map((cert) => (
+                <li>
+                  <div class="font-semibold text-[var(--text-primary)]">{cert.title}</div>
+                  <div class="text-[var(--text-muted)]">
+                    {cert.institution}{cert.year ? ` · ${cert.year}` : ''}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    )}
+
+    <!-- Leadership, Training & Interests + Handwritten Signature -->
+    <section class="py-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="pd-card p-6">
+        <h2 class="text-xl font-bold text-[var(--text-primary)]">Training &amp; Educational Initiatives</h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
+          {aboutConfig.leadershipAndTraining.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#29C7B8] shrink-0"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="pd-card p-6">
+        <h2 class="text-xl font-bold text-[var(--text-primary)]">Creative &amp; Technological Interests</h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
+          {aboutConfig.creativeAndTechInterests.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D4B574] shrink-0"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <div class="pt-8 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-[var(--text-muted)] mb-2">Author's Signature</p>
+        <BrandSignature size="lg" />
+      </div>
+      <a
+        href={withBase('/contact/')}
+        class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-display text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+      >
+        Connect with Prasanna →
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const items = document.querySelectorAll('.timeline-item');
+    if (!('IntersectionObserver' in window) || items.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-fade-up');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12 }
+    );
+    items.forEach((el) => observer.observe(el));
+  })();
+</script>

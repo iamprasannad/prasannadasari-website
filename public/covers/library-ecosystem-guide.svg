@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081320"/>
+      <stop offset="60%" stop-color="#0F2036"/>
+      <stop offset="100%" stop-color="#14243B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#29C7B8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#29C7B8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  
+      <rect x="510" y="130" width="200" height="260" rx="14" fill="#14243B" stroke="#29C7B8" stroke-opacity="0.45" stroke-width="2"/>
+      <line x1="538" y1="130" x2="538" y2="390" stroke="#29C7B8" stroke-opacity="0.45" stroke-width="2"/>
+      <line x1="564" y1="190" x2="676" y2="190" stroke="#F5F7FA" stroke-opacity="0.35" stroke-width="3"/>
+      <line x1="564" y1="215" x2="652" y2="215" stroke="#29C7B8" stroke-opacity="0.5" stroke-width="3"/>
+    
+  <rect x="32" y="32" width="736" height="436" rx="22" fill="none" stroke="#29C7B8" stroke-opacity="0.22" stroke-width="1.5"/>
+  <text x="64" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3.2" fill="#29C7B8">PD KNOWLEDGE LIBRARY</text>
+  <text x="64" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#F5F7FA">Building Open Digital</text>
+  <text x="64" y="308" font-family="Georgia, serif" font-size="30" font-style="italic" fill="#CBD5E1">Knowledge Ecosystems</text>
+  <line x1="64" y1="396" x2="220" y2="396" stroke="#29C7B8" stroke-width="2" stroke-opacity="0.7"/>
+  <text x="64" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="14" letter-spacing="2" fill="#94A3B8">PRASANNA DASARI · PRASANNADASARI.COM</text>
+</svg>

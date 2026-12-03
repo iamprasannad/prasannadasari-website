@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+.npm-review-cache/
+
+# Build output
+dist/
+.astro/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Confidential & unpublished local staging (never commit unreleased documents)
+private-staging/
+*.confidential.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json

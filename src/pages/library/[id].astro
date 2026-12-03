@@ -1,0 +1,338 @@
+---
+import { render } from 'astro:content';
+import QRCode from 'qrcode';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import PdfReader from '@components/PdfReader.astro';
+import ReleaseStats from '@components/ReleaseStats.astro';
+import { getPublishedLibrary } from '@lib/collections';
+import { canonicalUrl, formatDate, withBase } from '@lib/urls';
+
+export async function getStaticPaths() {
+  const pubs = await getPublishedLibrary();
+  return pubs.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry, allPubs: pubs },
+  }));
+}
+
+const { entry, allPubs } = Astro.props;
+const { Content } = await render(entry);
+const pubUrl = canonicalUrl(withBase(`/library/${entry.id}/`));
+const qrSvg = await QRCode.toString(pubUrl, {
+  type: 'svg',
+  margin: 1,
+  width: 148,
+  color: { dark: '#081320', light: '#F5F7FA' },
+});
+const related = allPubs.filter((p) => entry.data.relatedSlugs.includes(p.id));
+
+const docSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DigitalDocument',
+  identifier: entry.data.publicationId,
+  name: entry.data.title,
+  headline: entry.data.subtitle || entry.data.title,
+  description: entry.data.description,
+  author: {
+    '@type': 'Person',
+    name: entry.data.author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: entry.data.publisher,
+  },
+  datePublished: entry.data.publicationDate.toISOString(),
+  ...(entry.data.lastUpdatedDate
+    ? { dateModified: entry.data.lastUpdatedDate.toISOString() }
+    : {}),
+  inLanguage: entry.data.language,
+  numberOfPages: entry.data.pages,
+  encodingFormat: 'application/pdf',
+  url: pubUrl,
+};
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  image={entry.data.coverImage}
+  type="article"
+  structuredData={docSchema}
+>
+  <article
+    class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12"
+    id="pd-library-article"
+    data-pub-id={entry.data.publicationId}
+    data-pub-title={entry.data.title}
+    data-pub-url={pubUrl}
+    data-citation={entry.data.citation}
+  >
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Knowledge Library', href: '/library/' },
+        { label: entry.data.title },
+      ]}
+    />
+
+    <!-- Publication Header -->
+    <header class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5">
+        <div class="pd-card p-3 overflow-hidden">
+          <img
+            src={withBase(entry.data.coverImage)}
+            alt={entry.data.title}
+            class="w-full rounded-xl object-cover aspect-[16/10]"
+          />
+        </div>
+
+        <div class="mt-5">
+          <ReleaseStats publicationId={entry.data.publicationId} githubRelease={entry.data.githubRelease} />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+          <span class="px-3 py-1 rounded-full bg-[#29C7B8]/15 text-[var(--accent-teal)] font-semibold">
+            {entry.data.category}
+          </span>
+          <span class="px-3 py-1 rounded-full border border-[var(--border-subtle)] text-[var(--text-muted)] font-mono">
+            {entry.data.publicationId}
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-primary)] leading-tight">
+          {entry.data.title}
+        </h1>
+        {entry.data.subtitle && (
+          <p class="font-serif italic text-xl text-[var(--accent-gold)]">{entry.data.subtitle}</p>
+        )}
+        <p class="text-base text-[var(--text-secondary)] leading-relaxed">{entry.data.description}</p>
+
+        <!-- Metadata Grid -->
+        <dl class="grid grid-cols-2 sm:grid-cols-3 gap-4 pd-card p-5 text-xs">
+          <div>
+            <dt class="text-[var(--text-muted)]">Author</dt>
+            <dd class="mt-0.5 font-semibold text-[var(--text-primary)]">{entry.data.author}</dd>
+          </div>
+          <div>
+            <dt class="text-[var(--text-muted)]">Publisher</dt>
+            <dd class="mt-0.5 font-semibold text-[var(--text-primary)]">{entry.data.publisher}</dd>
+          </div>
+          <div>
+            <dt class="text-[var(--text-muted)]">Published</dt>
+            <dd class="mt-0.5 font-semibold text-[var(--text-primary)]">{formatDate(entry.data.publicationDate)}</dd>
+          </div>
+          <div>
+            <dt class="text-[var(--text-muted)]">Edition / Version</dt>
+            <dd class="mt-0.5 font-semibold text-[var(--text-primary)]">
+              {entry.data.edition} · v{entry.data.version}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[var(--text-muted)]">Format &amp; Length</dt>
+            <dd class="mt-0.5 font-semibold text-[var(--text-primary)]">
+              {entry.data.fileFormat} · {entry.data.pages} pages · {entry.data.fileSize}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[var(--text-muted)]">Language</dt>
+            <dd class="mt-0.5 font-semibold text-[var(--text-primary)]">{entry.data.language}</dd>
+          </div>
+        </dl>
+
+        <!-- Primary Actions -->
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="#pd-pdf-reader-shell"
+            id="jump-to-reader-btn"
+            class="px-5 py-2.5 rounded-xl font-display text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+          >
+            Read Online ↓
+          </a>
+          <a
+            href={withBase(entry.data.pdfDownloadUrl)}
+            download
+            data-pdf-download-trigger="true"
+            class="px-5 py-2.5 rounded-xl font-display text-sm font-semibold border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition"
+          >
+            Download PDF ({entry.data.fileSize})
+          </a>
+          <button
+            id="share-pub-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] transition"
+          >
+            Share
+          </button>
+          <button
+            id="copy-link-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] transition"
+          >
+            Copy Link
+          </button>
+          <button
+            id="copy-citation-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] transition"
+          >
+            Copy Citation
+          </button>
+        </div>
+        <p id="pub-action-feedback" role="status" class="text-xs text-[var(--accent-teal)] h-4"></p>
+      </div>
+    </header>
+
+    <!-- Online PDF Reader -->
+    <PdfReader
+      pdfUrl={entry.data.pdfReadUrl}
+      downloadUrl={entry.data.pdfDownloadUrl}
+      title={entry.data.title}
+      publicationId={entry.data.publicationId}
+    />
+
+    <!-- Editorial Notes, Citation, QR Code, License & Disclaimer -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-8 space-y-8">
+        <div class="pd-card p-6 sm:p-8 prose-editorial">
+          <Content />
+        </div>
+
+        {entry.data.references.length > 0 && (
+          <section class="pd-card p-6">
+            <h2 class="text-lg font-bold text-[var(--text-primary)]">References &amp; Sources</h2>
+            <ul class="mt-3 space-y-2 text-sm text-[var(--text-muted)] list-disc pl-5">
+              {entry.data.references.map((ref) => (
+                <li>{ref}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      <aside class="lg:col-span-4 space-y-6">
+        <!-- Citation -->
+        <div class="pd-card p-5 space-y-2">
+          <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
+            Recommended Citation
+          </h2>
+          <p class="text-xs text-[var(--text-secondary)] leading-relaxed font-serif">
+            {entry.data.citation}
+          </p>
+        </div>
+
+        <!-- QR Code -->
+        <div class="pd-card p-5 flex items-center gap-4">
+          <div class="p-2 rounded-xl bg-[#F5F7FA] shrink-0" set:html={qrSvg} />
+          <div>
+            <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-teal)]">
+              Scan to Open
+            </h2>
+            <p class="mt-1 text-xs text-[var(--text-muted)]">
+              Permanent QR link to this publication record.
+            </p>
+          </div>
+        </div>
+
+        <!-- License & Disclaimer -->
+        <div class="pd-card p-5 space-y-3 text-xs text-[var(--text-muted)] leading-relaxed">
+          <div>
+            <span class="font-semibold text-[var(--text-primary)] block">Licensing</span>
+            {entry.data.license}
+          </div>
+          <div class="pt-2 border-t border-[var(--border-subtle)]">
+            <span class="font-semibold text-[var(--text-primary)] block">Publication Disclaimer</span>
+            {entry.data.disclaimer}
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="pt-10 border-t border-[var(--border-subtle)]">
+        <h2 class="text-2xl font-bold text-[var(--text-primary)] mb-5">Related Publications</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {related.map((p) => (
+            <a href={withBase(`/library/${p.id}/`)} class="pd-card p-5 block">
+              <span class="text-xs text-[var(--accent-teal)] font-semibold">{p.data.category}</span>
+              <h3 class="mt-1 text-lg font-bold text-[var(--text-primary)]">{p.data.title}</h3>
+              <p class="mt-1 text-sm text-[var(--text-muted)] line-clamp-2">{p.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const root = document.getElementById('pd-library-article');
+    if (!root) return;
+    const pubId = root.getAttribute('data-pub-id') || '';
+    const pubTitle = root.getAttribute('data-pub-title') || '';
+    const pubUrl = root.getAttribute('data-pub-url') || window.location.href;
+    const citation = root.getAttribute('data-citation') || '';
+    const feedback = document.getElementById('pub-action-feedback');
+
+    function fireGA(name, params) {
+      try {
+        const raw = localStorage.getItem('pd_privacy_consent_v1');
+        const consent = raw ? JSON.parse(raw) : null;
+        if (consent?.analytics && typeof window.gtag === 'function') {
+          window.gtag('event', name, { publication_id: pubId, ...params });
+        }
+      } catch {}
+    }
+
+    fireGA('publication_view', { publication_title: pubTitle });
+
+    function notify(msg) {
+      if (!feedback) return;
+      feedback.textContent = msg;
+      setTimeout(() => {
+        feedback.textContent = '';
+      }, 3000);
+    }
+
+    document.getElementById('jump-to-reader-btn')?.addEventListener('click', () => {
+      document.getElementById('pdf-open-btn')?.click();
+    });
+
+    document.getElementById('copy-link-btn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pubUrl);
+        notify('Publication link copied to clipboard.');
+        fireGA('share_click', { method: 'copy_link' });
+      } catch {
+        notify('Copy not supported in this browser.');
+      }
+    });
+
+    document.getElementById('copy-citation-btn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(citation);
+        notify('Citation copied to clipboard.');
+        fireGA('share_click', { method: 'copy_citation' });
+      } catch {
+        notify('Copy not supported in this browser.');
+      }
+    });
+
+    document.getElementById('share-pub-btn')?.addEventListener('click', async () => {
+      fireGA('share_click', { method: 'native_share' });
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: pubTitle, url: pubUrl });
+        } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(pubUrl);
+          notify('Share link copied to clipboard.');
+        } catch {}
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,45 @@
+---
+import { siteConfig } from '@config/site';
+import { withBase } from '@lib/urls';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+  forceDarkBg?: boolean;
+}
+
+const { size = 'md', className = '', forceDarkBg = false } = Astro.props;
+
+const heights: Record<NonNullable<Props['size']>, string> = {
+  sm: 'h-8 w-auto',
+  md: 'h-11 w-auto',
+  lg: 'h-14 w-auto',
+};
+---
+
+{forceDarkBg ? (
+  <img
+    src={withBase(siteConfig.brand.assets.signatureLight)}
+    alt={`${siteConfig.brand.name} handwritten signature`}
+    class={`${heights[size]} object-contain ${className}`}
+    loading="lazy"
+    decoding="async"
+  />
+) : (
+  <span class={`inline-block ${className}`}>
+    <img
+      src={withBase(siteConfig.brand.assets.signatureDark)}
+      alt={`${siteConfig.brand.name} handwritten signature`}
+      class={`${heights[size]} object-contain brand-light-only`}
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      src={withBase(siteConfig.brand.assets.signatureLight)}
+      alt={`${siteConfig.brand.name} handwritten signature`}
+      class={`${heights[size]} object-contain brand-dark-only`}
+      loading="lazy"
+      decoding="async"
+    />
+  </span>
+)}

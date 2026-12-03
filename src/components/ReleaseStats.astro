@@ -1,0 +1,132 @@
+---
+import { siteConfig } from '@config/site';
+
+interface HistoricalAsset {
+  version: string;
+  tag: string;
+  assetName: string;
+}
+
+interface Props {
+  publicationId: string;
+  githubRelease?: {
+    owner?: string;
+    repo?: string;
+    tag: string;
+    assetName: string;
+    historicalAssets?: HistoricalAsset[];
+  };
+}
+
+const { publicationId, githubRelease } = Astro.props;
+const owner = githubRelease?.owner || siteConfig.github.releasesOwner || siteConfig.github.owner;
+const repo = githubRelease?.repo || siteConfig.github.releasesRepo || siteConfig.github.repo;
+const isConfigured = Boolean(owner && repo && githubRelease?.tag && githubRelease?.assetName);
+---
+
+{isConfigured && (<div
+  id="pd-release-stats"
+  class="pd-card p-5 space-y-2"
+  data-configured={String(isConfigured)}
+  data-owner={owner}
+  data-repo={repo}
+  data-tag={githubRelease?.tag || ''}
+  data-asset={githubRelease?.assetName || ''}
+  data-historical={JSON.stringify(githubRelease?.historicalAssets || [])}
+  data-publication-id={publicationId}
+>
+  <div class="flex items-center justify-between gap-2">
+    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-teal)]">
+      File Downloads
+    </p>
+    <span class="text-[11px] text-[var(--text-muted)]">Download statistics</span>
+  </div>
+
+  {isConfigured ? (
+    <div>
+      <div class="text-2xl font-display font-bold text-[var(--text-primary)]" id="pd-download-count">
+        Checking release telemetry…
+      </div>
+      <p class="mt-1 text-xs text-[var(--text-muted)]" id="pd-download-note">
+        Counting genuine completed GitHub Release asset downloads only (distinct from browser views or unique readers).
+      </p>
+    </div>
+  ) : (
+    <div>
+      <div class="text-sm font-medium text-[var(--text-primary)]">
+        Direct Same-Origin Edition (No External Release Counter Attached)
+      </div>
+      <p class="mt-1 text-xs text-[var(--text-muted)]">
+        Authentic download counts appear automatically once a public GitHub Release asset is mapped in site configuration. No synthetic counters are used.
+      </p>
+    </div>
+  )}
+</div>)}
+
+<script is:inline>
+  (function () {
+    const box = document.getElementById('pd-release-stats');
+    if (!box || box.getAttribute('data-configured') !== 'true') return;
+
+    const owner = box.getAttribute('data-owner');
+    const repo = box.getAttribute('data-repo');
+    const tag = box.getAttribute('data-tag');
+    const assetName = box.getAttribute('data-asset');
+    const historical = JSON.parse(box.getAttribute('data-historical') || '[]');
+    const pubId = box.getAttribute('data-publication-id') || '';
+    const countEl = document.getElementById('pd-download-count');
+    const noteEl = document.getElementById('pd-download-note');
+    const cacheKey = `pd_gh_dl_${pubId}_${tag}`;
+
+    async function fetchTagCount(targetTag, targetAsset) {
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/tags/${encodeURIComponent(targetTag)}`;
+      const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const asset = (data.assets || []).find((a) => a.name === targetAsset);
+      return asset && typeof asset.download_count === 'number' ? asset.download_count : null;
+    }
+
+    async function loadCounts() {
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Date.now() - parsed.ts < 15 * 60 * 1000) {
+            renderResult(parsed.current, parsed.total);
+            return;
+          }
+        }
+
+        const currentCount = await fetchTagCount(tag, assetName);
+        if (currentCount === null) {
+          throw new Error('Asset not found in release');
+        }
+
+        let total = currentCount;
+        for (const h of historical) {
+          const prev = await fetchTagCount(h.tag, h.assetName).catch(() => null);
+          if (typeof prev === 'number') total += prev;
+        }
+
+        sessionStorage.setItem(cacheKey, JSON.stringify({ current: currentCount, total, ts: Date.now() }));
+        renderResult(currentCount, total);
+      } catch {
+        if (countEl) countEl.textContent = 'Release count temporarily unavailable';
+        if (noteEl) {
+          noteEl.textContent = 'GitHub API rate limit or offline environment prevented live telemetry retrieval. PDF downloads remain fully functional.';
+        }
+      }
+    }
+
+    function renderResult(current, total) {
+      if (!countEl) return;
+      countEl.textContent = `${total.toLocaleString()} File Downloads`;
+      if (noteEl && total !== current) {
+        noteEl.textContent = `${current.toLocaleString()} current edition + ${(total - current).toLocaleString()} historical edition downloads via GitHub Releases. Distinct from unique readers.`;
+      }
+    }
+
+    loadCounts();
+  })();
+</script>

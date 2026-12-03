@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+---
+
+<BaseLayout title="Publication Disclaimer" description="Disclaimer for PD Knowledge Library and PD Publications.">
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Publication Disclaimer' }]} />
+
+    <header>
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">Publication Disclaimer</h1>
+    </header>
+
+    <div class="pd-card p-6 sm:p-10 prose-editorial">
+      <p>
+        Publications hosted in the PD Knowledge Library and PD Publications reflect research, educational synthesis, and analytical perspectives at the date and edition stated on each document.
+      </p>
+      <ul>
+        <li>Readers should consult official gazettes, statutory texts, or primary institutional records before relying on policy or constitutional summaries for formal proceedings.</li>
+        <li>Experimental software and simulators in the PD Innovation Lab are clearly labeled by development stage and should not be used in safety-critical production systems.</li>
+        <li>Views expressed in essays, podcasts, and videos are personal educational perspectives and do not represent any external employer or public institution unless explicitly stated.</li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>

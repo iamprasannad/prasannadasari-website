@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { siteConfig } from '@config/site';
+---
+
+<BaseLayout title="Copyright Notice" description="Copyright and intellectual property notice for Prasanna Dasari.">
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Copyright Notice' }]} />
+
+    <header>
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">Copyright Notice</h1>
+    </header>
+
+    <div class="pd-card p-6 sm:p-10 prose-editorial">
+      <p>
+        © {new Date().getFullYear()} {siteConfig.brand.name} ({siteConfig.brand.subBrands.publications}, {siteConfig.brand.subBrands.library}, {siteConfig.brand.subBrands.lab}). All rights reserved unless explicitly stated otherwise.
+      </p>
+      <h2>Brand Marks &amp; Handwritten Signature</h2>
+      <p>
+        The original “pd” monogram logo, the handwritten Prasanna Dasari signature, and custom visual assets may not be reproduced, altered, or used to imply endorsement without prior written permission.
+      </p>
+      <h2>Open Knowledge Library Editions</h2>
+      <p>
+        Free educational PDFs in the PD Knowledge Library may be downloaded and shared for personal or non-commercial educational study in accordance with each publication’s stated license and citation attribution.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

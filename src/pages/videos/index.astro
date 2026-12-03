@@ -1,0 +1,156 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ConsentEmbed from '@components/ConsentEmbed.astro';
+import { VIDEO_CATEGORIES } from '../../content.config';
+import { getPublishedVideos } from '@lib/collections';
+import { siteConfig } from '@config/site';
+import { formatDate } from '@lib/urls';
+
+const videos = await getPublishedVideos();
+const youtubeChannel = siteConfig.socials.find((s) => s.id === 'youtube');
+
+const videoSchemas = videos.map((v) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: v.data.title,
+  description: v.data.description,
+  uploadDate: v.data.publicationDate.toISOString(),
+  embedUrl: `https://www.youtube-nocookie.com/embed/${v.data.youtubeId}`,
+}));
+---
+
+<BaseLayout
+  title="YouTube Video Library"
+  description="Videos, tutorials, documentaries, Shorts, and playlists from @PrasannaDasari."
+  structuredData={videoSchemas}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Video Library' }]} />
+
+    <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">
+          Privacy-Enhanced YouTube Hub
+        </p>
+        <h1 class="mt-2 text-3xl sm:text-5xl font-bold text-[var(--text-primary)]">Video Library</h1>
+        <p class="mt-4 text-base text-[var(--text-muted)] leading-relaxed">
+          Curated educational videos, technology explorations, documentaries, Shorts, and playlists from the official channel.
+        </p>
+      </div>
+
+      {youtubeChannel?.url && (
+        <a
+          href={youtubeChannel.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition self-start"
+        >
+          Visit {youtubeChannel.handle || 'YouTube Channel'} ↗
+        </a>
+      )}
+    </header>
+
+    {videos.length > 0 ? (
+      <>
+        <div class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter videos by category">
+          <button type="button" data-vid-cat="all" class="vid-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]">
+            All Videos
+          </button>
+          <button type="button" data-vid-cat="featured" class="vid-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+            Featured
+          </button>
+          {VIDEO_CATEGORIES.map((cat) => (
+            <button type="button" data-vid-cat={cat} class="vid-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {videos.map((vid) => {
+            const isShort = vid.data.videoType === 'short';
+            const embedUrl = `https://www.youtube-nocookie.com/embed/${vid.data.youtubeId}?rel=0`;
+            return (
+              <article
+                class="vid-card pd-card p-5 flex flex-col gap-4"
+                data-category={vid.data.category}
+                data-featured={String(vid.data.featured)}
+              >
+                <ConsentEmbed
+                  provider="youtube"
+                  src={embedUrl}
+                  title={vid.data.title}
+                  aspect={isShort ? '9:16' : '16:9'}
+                  eventName="video_play"
+                  itemId={vid.data.youtubeId}
+                />
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-xs text-[var(--text-muted)]">
+                    <span class="font-semibold text-[var(--accent-teal)]">
+                      {vid.data.category}{isShort ? ' · Short' : ''}
+                    </span>
+                    <span>{formatDate(vid.data.publicationDate)} · {vid.data.duration}</span>
+                  </div>
+                  <h2 class="text-lg font-bold text-[var(--text-primary)]">{vid.data.title}</h2>
+                  <p class="text-sm text-[var(--text-muted)]">{vid.data.description}</p>
+                  {vid.data.transcript && (
+                    <details class="pt-2 text-xs">
+                      <summary class="cursor-pointer font-semibold text-[var(--accent-gold)]">Transcript</summary>
+                      <p class="mt-2 text-[var(--text-secondary)] whitespace-pre-line">{vid.data.transcript}</p>
+                    </details>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </>
+    ) : (
+      <div class="pd-card p-8 sm:p-12 space-y-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+          YouTube · @PrasannaDasari
+        </p>
+        <h2 class="text-2xl font-bold text-[var(--text-primary)]">
+          Explore the YouTube Channel
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--text-muted)] max-w-2xl leading-relaxed">
+          Visit the YouTube channel for videos and Shorts. Selected videos will also be featured here.
+        </p>
+        {youtubeChannel?.url && (
+          <a
+            href={youtubeChannel.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent-teal)]"
+          >
+            Watch on YouTube (@PrasannaDasari) ↗
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const btns = document.querySelectorAll('.vid-cat-btn');
+    const cards = document.querySelectorAll('.vid-card');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-vid-cat') || 'all';
+        btns.forEach((b) => {
+          b.className = b === btn
+            ? 'vid-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]'
+            : 'vid-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)]';
+        });
+        cards.forEach((c) => {
+          const cat = c.getAttribute('data-category');
+          const feat = c.getAttribute('data-featured') === 'true';
+          const show = filter === 'all' || (filter === 'featured' ? feat : cat === filter);
+          c.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  })();
+</script>

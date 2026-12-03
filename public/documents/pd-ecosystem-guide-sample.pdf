@@ -1,0 +1,189 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 1232 >>
+stream
+BT
+/F2 11 Tf
+0.16 0.78 0.72 rg
+54 740 Td
+(PD KNOWLEDGE LIBRARY  |  PUBLIC SAMPLE EDITION) Tj
+0 0 0 rg
+/F2 22 Tf
+0 -42 Td
+(Building Open Digital Knowledge Ecosystems) Tj
+/F1 12 Tf
+0.35 0.42 0.52 rg
+0 -22 Td
+(Architecture, Static Publishing, and Long-Term Content Ownership) Tj
+0.08 0.14 0.23 rg
+/F1 11 Tf
+0 -28 Td
+(Author: Prasanna Dasari  |  Publisher: PD Publications) Tj
+0 -18 Td
+(Edition: 1.0 \(Open Reference Sample\)  |  Language: English) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(1. Purpose of This Reference Guide) Tj
+0 -18 Td
+(This open reference document demonstrates the online PDF.js reader and) Tj
+0 -18 Td
+(downloadable publication pipeline built for the PD Knowledge Library.) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(2. Core Principles of Sustainable Publishing) Tj
+0 -18 Td
+(- Maintain complete ownership of source files in portable Markdown and PDF.) Tj
+0 -18 Td
+(- Separate reading copies from tracked release downloads where appropriate.) Tj
+0 -18 Td
+(- Ensure accessibility, keyboard navigation, and zero paywall friction.) Tj
+0 -18 Td
+(- Preserve accurate metadata, citations, and transparent revision histories.) Tj
+0 -18 Td
+ET
+BT /F1 9 Tf 0.45 0.52 0.62 rg 54 42 Td
+(Prasanna Dasari - Digital Knowledge Ecosystem  |  Page 1 of 3) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1226 >>
+stream
+BT
+/F2 11 Tf
+0.16 0.78 0.72 rg
+54 740 Td
+(PD KNOWLEDGE LIBRARY  |  PUBLIC SAMPLE EDITION) Tj
+0 0 0 rg
+/F2 22 Tf
+0 -42 Td
+(Domain-Independent Architecture & Portability) Tj
+/F1 12 Tf
+0.35 0.42 0.52 rg
+0 -22 Td
+(Designing Websites That Outlast Individual Hosts or Platforms) Tj
+0.08 0.14 0.23 rg
+/F1 11 Tf
+0 -28 Td
+(3. Portable Content Modeling) Tj
+0 -18 Td
+(Every publication in the PD Knowledge Library carries a persistent ID,) Tj
+0 -18 Td
+(structured citation metadata, and relative internal links independent of) Tj
+0 -18 Td
+(any single domain name or hosting provider.) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(4. Static-First Resilience) Tj
+0 -18 Td
+(By generating pure static HTML alongside client-side search indexing) Tj
+0 -18 Td
+(\(Pagefind\) and progressive PDF.js rendering, educational resources remain) Tj
+0 -18 Td
+(fast, resilient, and deployable on GitHub Pages or any static CDN.) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(5. Privacy-Respecting Analytics) Tj
+0 -18 Td
+(Download counts rely exclusively on verified release asset telemetry) Tj
+0 -18 Td
+(without synthetic client-side counters or deceptive metrics.) Tj
+0 -18 Td
+ET
+BT /F1 9 Tf 0.45 0.52 0.62 rg 54 42 Td
+(Prasanna Dasari - Digital Knowledge Ecosystem  |  Page 2 of 3) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1101 >>
+stream
+BT
+/F2 11 Tf
+0.16 0.78 0.72 rg
+54 740 Td
+(PD KNOWLEDGE LIBRARY  |  PUBLIC SAMPLE EDITION) Tj
+0 0 0 rg
+/F2 22 Tf
+0 -42 Td
+(Verification Checklist & Citation Format) Tj
+/F1 12 Tf
+0.35 0.42 0.52 rg
+0 -22 Td
+(Reader Interaction, Accessibility, and Attribution) Tj
+0.08 0.14 0.23 rg
+/F1 11 Tf
+0 -28 Td
+(6. Online Reader Capabilities Verified in This Document) Tj
+0 -18 Td
+(- Multi-page navigation \(previous, next, direct page jump\)) Tj
+0 -18 Td
+(- Zoom controls, fit-width, fit-page, and fullscreen presentation) Tj
+0 -18 Td
+(- In-document text search and page thumbnail rail) Tj
+0 -18 Td
+(- Keyboard shortcuts and mobile-friendly touch controls) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(Recommended Citation:) Tj
+0 -18 Td
+(Dasari, Prasanna. "Building Open Digital Knowledge Ecosystems.") Tj
+0 -18 Td
+(PD Publications, PD Knowledge Library, Version 1.0.) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(License & Notice:) Tj
+0 -18 Td
+(Sample test document created specifically for verifying PD Knowledge Library.) Tj
+0 -18 Td
+ET
+BT /F1 9 Tf 0.45 0.52 0.62 rg 54 42 Td
+(Prasanna Dasari - Digital Knowledge Ecosystem  |  Page 3 of 3) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000273 00000 n 
+0000001557 00000 n 
+0000001693 00000 n 
+0000002971 00000 n 
+0000003107 00000 n 
+0000004260 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+4397
+%%EOF

@@ -1,0 +1,173 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import ConsentBanner from '@components/ConsentBanner.astro';
+import { siteConfig, getVerifiedSocials } from '@config/site';
+import { canonicalUrl, withBase } from '@lib/urls';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'book' | 'profile';
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = siteConfig.seo.defaultDescription,
+  image = siteConfig.brand.assets.ogDefault,
+  type = 'website',
+  noindex = false,
+  structuredData,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${siteConfig.brand.name}` : siteConfig.seo.defaultTitle;
+const canonical = canonicalUrl(Astro.url.pathname);
+const ogImage = image.startsWith('http') ? image : canonicalUrl(withBase(image));
+const gaId = siteConfig.analytics.ga4MeasurementId;
+const gscToken = siteConfig.analytics.gscVerificationToken;
+const verifiedSocialUrls = getVerifiedSocials().map((s) => s.url);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteConfig.brand.name,
+  url: siteConfig.siteUrl,
+  description: siteConfig.brand.positioning,
+  ...(verifiedSocialUrls.length > 0 ? { sameAs: verifiedSocialUrls } : {}),
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${siteConfig.brand.name} — Digital Knowledge Ecosystem`,
+  url: siteConfig.siteUrl,
+  description: siteConfig.seo.defaultDescription,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${siteConfig.siteUrl.replace(/\/+$/, '')}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const extraSchemas = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
+---
+
+<!doctype html>
+<html lang="en" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {gscToken && <meta name="google-site-verification" content={gscToken} />}
+
+    <!-- Favicons generated from original PD lettered logo -->
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32x32.png')} />
+    <link rel="icon" type="image/png" sizes="16x16" href={withBase('/favicon-16x16.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <meta name="theme-color" content="#081320" />
+
+    <!-- RSS Feed -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${siteConfig.brand.name} Articles`}
+      href={withBase('/rss.xml')}
+    />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={siteConfig.brand.name} />
+    <meta property="og:locale" content={siteConfig.seo.locale} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content={siteConfig.seo.twitterCard} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- FOUC-free theme initialization -->
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('pd_theme');
+          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          const theme = saved || (prefersLight ? 'light' : 'dark');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <!-- Structured Data -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    {extraSchemas.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <!-- Consent-aware Google Analytics 4 (only activates if Measurement ID is configured AND visitor consented) -->
+    {gaId && (
+      <script is:inline define:vars={{ gaId }}>
+        (function () {
+          function loadGA() {
+            if (window.__pdGaLoaded) return;
+            try {
+              const raw = localStorage.getItem('pd_privacy_consent_v1');
+              const parsed = raw ? JSON.parse(raw) : null;
+              if (!parsed || !parsed.analytics) return;
+            } catch {
+              return;
+            }
+            window.__pdGaLoaded = true;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+              window.dataLayer.push(arguments);
+            };
+            window.gtag('js', new Date());
+            window.gtag('config', gaId, { anonymize_ip: true });
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+            document.head.appendChild(script);
+          }
+          loadGA();
+          window.addEventListener('pd:consent-updated', loadGA);
+        })();
+      </script>
+    )}
+  </head>
+
+  <body class="min-h-screen flex flex-col">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <Header />
+    <main id="main-content" class="flex-1 animate-fade-up">
+      <slot />
+    </main>
+    <Footer />
+    <ConsentBanner />
+  </body>
+</html>

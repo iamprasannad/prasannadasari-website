@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { siteConfig } from '@config/site';
+---
+
+<BaseLayout title="Privacy Policy" description="Privacy policy for PRASANNADASARI.COM.">
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
+
+    <header>
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">Privacy Policy</h1>
+      <p class="mt-2 text-xs text-[var(--text-muted)]">Applies to {siteConfig.domain} and associated static pages.</p>
+    </header>
+
+    <div class="pd-card p-6 sm:p-10 prose-editorial">
+      <h2>1. Static-First &amp; Minimal Data Collection</h2>
+      <p>
+        This website is hosted as a static site without user accounts, mandatory logins, or server-side behavioral profiling. You can read articles, browse the PD Knowledge Library, and download educational PDFs without creating an account.
+      </p>
+
+      <h2>2. Consent-Based Analytics</h2>
+      <p>
+        If Google Analytics 4 (GA4) is configured by the site owner, analytics scripts remain inactive unless you explicitly opt in through the Privacy &amp; Media Preferences banner. Your consent preference is stored locally in your browser via <code>localStorage</code>.
+      </p>
+
+      <h2>3. Third-Party Media Embeds</h2>
+      <p>
+        External video and audio embeds (such as YouTube privacy-enhanced embeds, Spotify, Apple Podcasts, or SoundCloud) load only when requested or permitted by you. When loaded, those third-party providers process requests under their own privacy policies.
+      </p>
+
+      <h2>4. External Contact &amp; Hosting Logs</h2>
+      <p>
+        Static hosting providers (such as GitHub Pages) and optional contact form services may process standard technical access logs (IP address, user agent) for security and delivery reliability.
+      </p>
+
+      <h2>5. Managing Your Preferences</h2>
+      <p>
+        You may update or withdraw analytics and embed preferences at any time using the “Privacy Preferences” link in the website footer.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

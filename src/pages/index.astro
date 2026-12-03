@@ -1,0 +1,462 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HeroBackground from '@components/HeroBackground.astro';
+import BrandLogo from '@components/BrandLogo.astro';
+import BrandSignature from '@components/BrandSignature.astro';
+import { siteConfig, getVerifiedSocials, getVerifiedStats } from '@config/site';
+import {
+  getPublishedPortfolio,
+  getPublishedLibrary,
+  getPublishedBooks,
+  getPublishedPodcasts,
+  getPublishedVideos,
+  getPublishedLab,
+  getPublishedArticles,
+  getPublishedGallery,
+} from '@lib/collections';
+import { withBase, formatDate } from '@lib/urls';
+
+const [
+  portfolioItems,
+  libraryItems,
+  booksItems,
+  podcastItems,
+  videoItems,
+  labItems,
+  articleItems,
+  galleryItems,
+] = await Promise.all([
+  getPublishedPortfolio(),
+  getPublishedLibrary(),
+  getPublishedBooks(),
+  getPublishedPodcasts(),
+  getPublishedVideos(),
+  getPublishedLab(),
+  getPublishedArticles(),
+  getPublishedGallery(),
+]);
+
+const verifiedStats = getVerifiedStats();
+const verifiedSocials = getVerifiedSocials();
+const hasPhoto = Boolean(siteConfig.profile.photoUrl);
+const hasResume = Boolean(siteConfig.profile.resumeUrl);
+---
+
+<BaseLayout>
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+    <HeroBackground />
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class={hasPhoto ? 'lg:col-span-7' : 'lg:col-span-8'}>
+          <div class="inline-flex items-center gap-3 px-3.5 py-2 rounded-full glass-panel mb-7">
+            <BrandLogo size="sm" showWordmark={false} />
+            <span class="text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent-teal)]">
+              {siteConfig.brand.designation}
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.06]">
+            {siteConfig.brand.name}
+          </h1>
+
+          <p class="mt-4 font-serif italic text-xl sm:text-2xl text-[var(--accent-gold)]">
+            {siteConfig.brand.tagline}
+          </p>
+
+          <p class="mt-5 text-base sm:text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+            {siteConfig.brand.intro}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href={withBase('/portfolio/')}
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-display text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition shadow-lg shadow-[#29C7B8]/20"
+            >
+              Explore My Work
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a
+              href={withBase('/library/')}
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-display text-sm font-semibold border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition"
+            >
+              Discover Knowledge Library
+            </a>
+
+            {hasResume && (
+              <a
+                href={withBase(siteConfig.profile.resumeUrl)}
+                download
+                data-ga-event="resume_download"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-display text-sm font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition"
+              >
+                {siteConfig.profile.resumeLabel}
+              </a>
+            )}
+          </div>
+
+          <!-- Verified Social Links & Signature -->
+          <div class="mt-10 pt-7 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-6">
+            <div class="flex flex-wrap items-center gap-3">
+              {verifiedSocials.map((social) => (
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] transition"
+                >
+                  <span>{social.label}</span>
+                  {social.handle && <span class="opacity-70">{social.handle}</span>}
+                </a>
+              ))}
+              <a
+                href={withBase('/contact/')}
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition"
+              >
+                Contact
+              </a>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <BrandSignature size="md" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Column: Supplied Portrait OR Editorial Bento Identity Card -->
+        <div class={hasPhoto ? 'lg:col-span-5' : 'lg:col-span-4'}>
+          {hasPhoto ? (
+            <div class="pd-card p-3 overflow-hidden">
+              <img
+                src={withBase(siteConfig.profile.photoUrl)}
+                alt={siteConfig.profile.photoAlt}
+                class="w-full h-auto rounded-xl object-cover aspect-[4/5]"
+              />
+            </div>
+          ) : (
+            <div class="glass-panel rounded-2xl p-6 space-y-5 shadow-xl">
+              <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+                <BrandLogo size="lg" showWordmark={false} />
+                <span class="text-[11px] uppercase tracking-[0.2em] text-[var(--accent-gold)] font-semibold">
+                  PD Ecosystem
+                </span>
+              </div>
+              <ul class="space-y-3.5 text-sm">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-[#29C7B8] shrink-0"></span>
+                  <div>
+                    <a href={withBase('/library/')} class="font-semibold text-[var(--text-primary)] hover:text-[var(--accent-teal)]">
+                      {siteConfig.brand.subBrands.library}
+                    </a>
+                    <p class="text-xs text-[var(--text-muted)]">Free educational PDFs, policy briefs &amp; browser reading</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-[#D4B574] shrink-0"></span>
+                  <div>
+                    <a href={withBase('/books/')} class="font-semibold text-[var(--text-primary)] hover:text-[var(--accent-teal)]">
+                      {siteConfig.brand.subBrands.publications}
+                    </a>
+                    <p class="text-xs text-[var(--text-muted)]">Authored books, monographs &amp; structured research</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-[#29C7B8] shrink-0"></span>
+                  <div>
+                    <a href={withBase('/lab/')} class="font-semibold text-[var(--text-primary)] hover:text-[var(--accent-teal)]">
+                      {siteConfig.brand.subBrands.lab}
+                    </a>
+                    <p class="text-xs text-[var(--text-muted)]">Interactive science simulators &amp; experimental tools</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- Verified Stats (rendered only when figures are verified in src/config/site.ts) -->
+      {verifiedStats.length > 0 && (
+        <div class="mt-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {verifiedStats.map((stat) => (
+            <div class="pd-card p-5">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--accent-teal)]">
+                {stat.value}
+                {stat.suffix || ''}
+              </div>
+              <div class="mt-1 text-sm font-semibold text-[var(--text-primary)]">{stat.label}</div>
+              <p class="mt-1 text-xs text-[var(--text-muted)]">{stat.description}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- FEATURED WORK & KNOWLEDGE LIBRARY BENTO -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
+    <!-- Featured Professional Work -->
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">Portfolio</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">Featured Professional Work</h2>
+        </div>
+        <a href={withBase('/portfolio/')} class="text-sm font-medium text-[var(--accent-teal)] hover:underline">
+          View all case studies →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {portfolioItems.slice(0, 2).map((item) => (
+          <a href={withBase(`/portfolio/${item.id}/`)} class="pd-card overflow-hidden group flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-[var(--bg-subtle)]">
+              <img
+                src={withBase(item.data.coverImage)}
+                alt={item.data.title}
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[11px] uppercase tracking-[0.16em] font-semibold text-[var(--accent-gold)]">
+                  {item.data.category} · {item.data.year}
+                </span>
+                <h3 class="mt-2 text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors">
+                  {item.data.title}
+                </h3>
+                <p class="mt-2 text-sm text-[var(--text-muted)] line-clamp-3">
+                  {item.data.overview}
+                </p>
+              </div>
+              <div class="mt-4 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap gap-2">
+                {item.data.toolsUsed.slice(0, 4).map((tool) => (
+                  <span class="px-2.5 py-0.5 rounded-md text-xs bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Latest Publications (PD Knowledge Library) -->
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">
+            {siteConfig.brand.subBrands.library}
+          </p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">Latest Publications</h2>
+        </div>
+        <a href={withBase('/library/')} class="text-sm font-medium text-[var(--accent-teal)] hover:underline">
+          Browse Knowledge Library →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {libraryItems.slice(0, 3).map((pub) => (
+          <a href={withBase(`/library/${pub.id}/`)} class="pd-card p-5 flex flex-col gap-4 group">
+            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-[var(--bg-subtle)]">
+              <img src={withBase(pub.data.coverImage)} alt={pub.data.title} class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-xs text-[var(--text-muted)]">
+                <span class="text-[var(--accent-teal)] font-semibold">{pub.data.category}</span>
+                <span>{pub.data.pages} pages · {pub.data.fileFormat}</span>
+              </div>
+              <h3 class="mt-2 text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors">
+                {pub.data.title}
+              </h3>
+              <p class="mt-1.5 text-sm text-[var(--text-muted)] line-clamp-2">{pub.data.description}</p>
+              <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-muted)]">
+                <span>ID: {pub.data.publicationId}</span>
+                <span class="font-semibold text-[var(--accent-teal)]">Read &amp; Download →</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Featured Technology Projects (PD Innovation Lab) -->
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+            {siteConfig.brand.subBrands.lab}
+          </p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">Interactive Labs &amp; Prototypes</h2>
+        </div>
+        <a href={withBase('/lab/')} class="text-sm font-medium text-[var(--accent-teal)] hover:underline">
+          Explore Innovation Lab →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {labItems.slice(0, 3).map((proj) => (
+          <a href={withBase(`/lab/${proj.id}/`)} class="pd-card overflow-hidden group flex flex-col">
+            <div class="aspect-[16/10] bg-[var(--bg-subtle)] overflow-hidden">
+              <img src={withBase(proj.data.coverImage)} alt={proj.data.name} class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--bg-subtle)] text-[var(--accent-teal)]">
+                  {proj.data.developmentStatus}
+                </span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors">
+                {proj.data.name}
+              </h3>
+              <p class="mt-1 text-sm text-[var(--text-muted)] line-clamp-2">{proj.data.tagline}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Multimedia & Publishing Hubs: Podcasts, Videos, Books -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a href={withBase('/podcasts/')} class="pd-card p-6 flex flex-col justify-between group">
+        <div>
+          <span class="text-xs uppercase tracking-[0.18em] font-semibold text-[var(--accent-gold)]">Podcast Hub</span>
+          <h3 class="mt-2 text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)]">
+            Audio &amp; Dialogues
+          </h3>
+          <p class="mt-2 text-sm text-[var(--text-muted)]">
+            {podcastItems.length > 0
+              ? `${podcastItems.length} published episode(s) with show notes and transcripts.`
+              : 'Consent-aware podcast hub supporting Spotify, Apple Podcasts, YouTube, SoundCloud, and transcripts.'}
+          </p>
+        </div>
+        <span class="mt-5 text-xs font-semibold text-[var(--accent-teal)]">Open Podcast Hub →</span>
+      </a>
+
+      <a href={withBase('/videos/')} class="pd-card p-6 flex flex-col justify-between group">
+        <div>
+          <span class="text-xs uppercase tracking-[0.18em] font-semibold text-[var(--accent-teal)]">YouTube Library</span>
+          <h3 class="mt-2 text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)]">
+            @PrasannaDasari Videos
+          </h3>
+          <p class="mt-2 text-sm text-[var(--text-muted)]">
+            {videoItems.length > 0
+              ? `${videoItems.length} curated videos, tutorials, documentaries, and Shorts.`
+              : 'Curated library for educational videos, tutorials, Shorts, and playlists on @PrasannaDasari.'}
+          </p>
+        </div>
+        <span class="mt-5 text-xs font-semibold text-[var(--accent-teal)]">Open Video Library →</span>
+      </a>
+
+      <a href={withBase('/books/')} class="pd-card p-6 flex flex-col justify-between group">
+        <div>
+          <span class="text-xs uppercase tracking-[0.18em] font-semibold text-[var(--accent-gold)]">
+            {siteConfig.brand.subBrands.publications}
+          </span>
+          <h3 class="mt-2 text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)]">
+            Authored Bookshelf
+          </h3>
+          <p class="mt-2 text-sm text-[var(--text-muted)]">
+            {booksItems.length > 0
+              ? `${booksItems.length} authored edition(s) with previews and verified links.`
+              : 'Digital bookshelf for authored editions, author notes, previews, and verified retail or open links.'}
+          </p>
+        </div>
+        <span class="mt-5 text-xs font-semibold text-[var(--accent-teal)]">Visit Bookshelf →</span>
+      </a>
+    </div>
+
+    <!-- Recent Articles & Selected Gallery -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7">
+        <div class="flex items-end justify-between mb-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">Editorial</p>
+            <h2 class="mt-1 text-2xl font-bold text-[var(--text-primary)]">Recent Articles</h2>
+          </div>
+          <a href={withBase('/articles/')} class="text-sm font-medium text-[var(--accent-teal)] hover:underline">
+            All articles →
+          </a>
+        </div>
+        <div class="space-y-4">
+          {articleItems.slice(0, 3).map((article) => (
+            <a href={withBase(`/articles/${article.id}/`)} class="pd-card p-5 flex flex-col sm:flex-row gap-5 items-start group">
+              <img
+                src={withBase(article.data.featuredImage)}
+                alt={article.data.title}
+                class="w-full sm:w-40 aspect-[16/10] rounded-xl object-cover shrink-0"
+                loading="lazy"
+              />
+              <div>
+                <div class="text-xs text-[var(--accent-gold)] font-semibold">
+                  {article.data.category} · {formatDate(article.data.publicationDate)}
+                </div>
+                <h3 class="mt-1.5 text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors">
+                  {article.data.title}
+                </h3>
+                <p class="mt-1.5 text-sm text-[var(--text-muted)] line-clamp-2">{article.data.description}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="flex items-end justify-between mb-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">Visual Craft</p>
+            <h2 class="mt-1 text-2xl font-bold text-[var(--text-primary)]">Selected Gallery</h2>
+          </div>
+          <a href={withBase('/gallery/')} class="text-sm font-medium text-[var(--accent-teal)] hover:underline">
+            Open gallery →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          {galleryItems.slice(0, 2).map((piece) => (
+            <a href={withBase('/gallery/')} class="pd-card overflow-hidden group block">
+              <div class="aspect-[16/9] overflow-hidden bg-[var(--bg-subtle)]">
+                <img src={withBase(piece.data.image)} alt={piece.data.alt} class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy" />
+              </div>
+              <div class="p-4">
+                <span class="text-[11px] uppercase tracking-[0.16em] text-[var(--accent-teal)]">{piece.data.category}</span>
+                <h3 class="mt-1 text-sm font-bold text-[var(--text-primary)]">{piece.data.title}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional Contact CTA -->
+    <div class="pd-card p-8 sm:p-12 relative overflow-hidden">
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">Connect</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+            Collaborations, Speaking &amp; Strategic Inquiries
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+            Interested in publishing initiatives, educational workshops, technology collaborations, or strategic consulting? Reach out through the dedicated contact hub.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <a
+            href={withBase('/contact/')}
+            class="px-6 py-3 rounded-xl font-display text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+          >
+            Get in Touch →
+          </a>
+          <a
+            href={withBase('/about/')}
+            class="px-6 py-3 rounded-xl font-display text-sm font-semibold border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition"
+          >
+            Read Biography
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
