@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test publication approval safeguards
+        run: npm run test:publication-safety
+
       - name: Validate content safety & restrictions
         run: npm run validate:content
 

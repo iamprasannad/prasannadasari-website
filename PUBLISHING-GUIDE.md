@@ -35,3 +35,7 @@ When releasing a 2nd edition of an existing PDF:
 1. Create a new GitHub Release tag (e.g. `pub-pd-lib-2026-002-v2`).
 2. Move the previous release `{ version, tag, assetName }` into the `historicalAssets` array in the Markdown file.
 3. Update `tag`, `assetName`, `version`, and `lastUpdatedDate`. The page will accurately sum historical and current GitHub Release downloads.
+
+## Updating an explicitly approved restricted publication
+
+The Delimitation publication has an owner-approved exception in `publication-approvals.json`. Its publication entry, PDF and cover are fingerprinted. After an approved revision, update the matching SHA-256 values, run `npm run test:publication-safety`, validate content, build and verify the output. Do not remove the restriction globally or add private drafts to the public repository.

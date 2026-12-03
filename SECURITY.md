@@ -3,7 +3,7 @@
 ## Core Safeguards Implemented
 
 1. **Zero Exposed Secrets:** No API keys, OAuth secrets, GitHub personal access tokens, or admin credentials exist anywhere in client bundles or source code.
-2. **Restricted Document Guard (`npm run validate:content`):** Automated build/CI check blocks restricted unreleased documents (including any *India Delimitation Bills 2026* references or PDFs) from entering `src/content/` or `public/`.
+2. **Restricted Document Guard (`npm run validate:content`):** Automated build/CI checks block unapproved restricted documents from `src/content/` and `public/`. The owner-approved Delimitation publication is allowed only at the exact paths and SHA-256 fingerprints recorded in `publication-approvals.json`. The original PDF, cover and publication entry were approved for release on 3 December 2026. Changed files or additional restricted drafts remain blocked.
 3. **No Fake Client-Side Auth:** `/admin/` does not use hardcoded passwords or fake JavaScript gates. Stage B editing uses real GitHub OAuth once configured.
 4. **Consent-Aware Analytics & Media:** GA4 and third-party media iframes remain dormant unless consented to or explicitly loaded by the visitor.
 5. **Safe External Links & Iframes:** All `target="_blank"` links include `rel="noopener noreferrer"`; YouTube embeds use `youtube-nocookie.com`; Innovation Lab iframes use strict `sandbox` attributes and opt-in per project.

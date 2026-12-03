@@ -262,7 +262,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
         {libraryItems.slice(0, 3).map((pub) => (
           <a href={withBase(`/library/${pub.id}/`)} class="pd-card p-5 flex flex-col gap-4 group">
             <div class="aspect-[16/10] rounded-xl overflow-hidden bg-[var(--bg-subtle)]">
-              <img src={withBase(pub.data.coverImage)} alt={pub.data.title} class="w-full h-full object-cover" loading="lazy" />
+              <img src={withBase(pub.data.coverImage)} alt={pub.data.title} class="w-full h-full object-contain" loading="lazy" />
             </div>
             <div class="flex-1 flex flex-col">
               <div class="flex items-center justify-between text-xs text-[var(--text-muted)]">

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadPublicationApprovals, approvedHtmlPaths, verifyApprovedAssets } from './publication-approvals.mjs';
 
 const distDir = path.join(process.cwd(), 'dist');
 if (!fs.existsSync(distDir)) {
@@ -69,11 +70,19 @@ collectHtml(distDir);
 
 let brokenLinks = 0;
 let restrictedHits = 0;
+const approvals = loadPublicationApprovals(process.cwd());
+const allowedHtml = approvedHtmlPaths(approvals);
+const changedAssets = verifyApprovedAssets(distDir, approvals);
+for (const asset of changedAssets) {
+  console.error(`[verify-dist] Approved publication asset missing or changed: ${asset.path}`);
+  restrictedHits++;
+}
 const hrefRe = /href="(\/[^"#?]*)"/g;
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
-  if (/delimitation/i.test(html)) {
+  const relativeHtml = path.relative(distDir, file).split(path.sep).join('/');
+  if (/delimitation/i.test(html) && (!allowedHtml.has(relativeHtml) || changedAssets.length > 0)) {
     console.error(`[verify-dist] RESTRICTED CONTENT HIT in ${path.relative(distDir, file)}`);
     restrictedHits++;
   }

@@ -13,7 +13,8 @@
     "check": "astro check",
     "validate:content": "node scripts/validate-content.mjs",
     "prepare:pdfjs": "node scripts/copy-pdfjs.mjs",
-    "verify:dist": "node scripts/verify-dist.mjs"
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "test:publication-safety": "node --test scripts/validate-content.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

@@ -1,0 +1,28 @@
+{
+  "approvedPublications": [
+    {
+      "publicationId": "PD-LIB-2026-002",
+      "approvedAt": "2026-12-03",
+      "approval": "Owner supplied the PDF and cover and explicitly requested publication in this chat.",
+      "files": [
+        {
+          "path": "src/content/library/indias-delimitation-bills-2026.md",
+          "sha256": "940ffc66e93c0ed94e21e6ea8ac08864e878b46f1c58c9b7863f06422d230f84"
+        },
+        {
+          "path": "public/documents/indias-delimitation-bills-2026.pdf",
+          "sha256": "bab34bb6061f938753e7905ceeed0c5b5f385935a1e393e6def3d42ad1b032ad"
+        },
+        {
+          "path": "public/covers/indias-delimitation-bills-2026.png",
+          "sha256": "84a4f440a94bdaffeb4b28018ca40199989137e7cc0d833e6e9ac33f7eb3cbd6"
+        }
+      ],
+      "htmlPaths": [
+        "index.html",
+        "library/index.html",
+        "library/indias-delimitation-bills-2026/index.html"
+      ]
+    }
+  ]
+}

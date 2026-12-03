@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadPublicationApprovals, isApprovedFile } from './publication-approvals.mjs';
 
 const contentDir = path.join(process.cwd(), 'src', 'content');
+const approvals = loadPublicationApprovals(process.cwd());
 const forbiddenPatterns = [
   /delimitation\s*bills?\s*2026/i,
   /delimitation-bills-2026/i,
@@ -18,7 +20,7 @@ function walk(dir) {
     } else if (/\.(md|mdx|json|yaml|yml)$/i.test(entry.name)) {
       const text = fs.readFileSync(full, 'utf8');
       for (const pattern of forbiddenPatterns) {
-        if (pattern.test(text)) {
+        if (pattern.test(text) && !isApprovedFile(process.cwd(), full, approvals)) {
           console.error(`[validate-content] SECURITY BLOCK: Restricted reference found in ${full}`);
           errors++;
         }
@@ -37,7 +39,7 @@ function walkPublic(dir) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       walkPublic(full);
-    } else if (/delimitation/i.test(entry.name)) {
+    } else if (/delimitation/i.test(entry.name) && !isApprovedFile(process.cwd(), full, approvals)) {
       console.error(`[validate-content] SECURITY BLOCK: Restricted file found in public/: ${full}`);
       errors++;
     }

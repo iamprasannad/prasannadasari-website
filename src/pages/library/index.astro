@@ -43,7 +43,7 @@ const featured = publications.filter((p) => p.data.featured);
             <img
               src={withBase(featured[0].data.coverImage)}
               alt={featured[0].data.title}
-              class="w-full h-full object-cover"
+              class="w-full h-full object-contain"
             />
           </div>
           <div class="lg:col-span-7 space-y-3">
@@ -171,7 +171,7 @@ const featured = publications.filter((p) => p.data.featured);
               <img
                 src={withBase(pub.data.coverImage)}
                 alt={pub.data.title}
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                 loading="lazy"
               />
             </a>
