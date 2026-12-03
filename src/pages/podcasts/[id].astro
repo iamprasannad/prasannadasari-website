@@ -50,7 +50,10 @@ const podcastSchema = {
 
     <header class="space-y-4">
       <div class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
-        {entry.data.series} · Season {entry.data.seasonNumber} · Episode {entry.data.episodeNumber}
+        {entry.data.series}
+        {entry.data.seasonNumber && ` · Season ${entry.data.seasonNumber}`}
+        {entry.data.episodeNumber && ` · Episode ${entry.data.episodeNumber}`}
+        {entry.data.episodeType !== 'full' && ` · ${entry.data.episodeType === 'bonus' ? 'Bonus' : 'Trailer'}`}
       </div>
       <h1 class="text-3xl sm:text-5xl font-bold text-[var(--text-primary)]">{entry.data.title}</h1>
       <p class="text-sm text-[var(--text-muted)]">
@@ -75,7 +78,7 @@ const podcastSchema = {
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-teal)] mb-3">
           Audio Player
         </p>
-        <audio controls preload="none" class="w-full">
+        <audio aria-label={`Listen to ${entry.data.title}`} controls preload="none" class="w-full">
           <source src={withBase(entry.data.directAudioUrl)} />
           Your browser does not support HTML audio playback.
         </audio>

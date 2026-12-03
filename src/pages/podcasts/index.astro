@@ -17,10 +17,10 @@ const topicsList = Array.from(new Set(episodes.flatMap((e) => e.data.topics)));
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Podcasts' }]} />
 
     <header class="max-w-3xl mb-10">
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">Audio Ecosystem</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">Listen & Reflect</p>
       <h1 class="mt-2 text-3xl sm:text-5xl font-bold text-[var(--text-primary)]">Podcast Hub</h1>
       <p class="mt-4 text-base text-[var(--text-muted)] leading-relaxed">
-        Conversations and audio essays with lazy-loaded, consent-aware embeds (Spotify, Apple Podcasts, YouTube, SoundCloud), full show notes, and transcripts.
+        Listen to The Way The Truth The Life by Prasanna Dasari: Scripture, faith and thoughtful reflections in English and Telugu, alongside earlier episodes on life, wellbeing and leadership.
       </p>
     </header>
 
@@ -38,8 +38,8 @@ const topicsList = Array.from(new Set(episodes.flatMap((e) => e.data.topics)));
             ))}
           </div>
           {topicsList.length > 0 && (
-            <select id="pod-topic-select" aria-label="Filter by topic" class="px-3 py-1.5 rounded-lg text-xs bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
-              <option value="all">All Topics</option>
+            <select id="pod-topic-select" aria-label="Filter by language or episode type" class="px-3 py-1.5 rounded-lg text-xs bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
+              <option value="all">All Languages & Types</option>
               {topicsList.map((t) => (
                 <option value={t}>{t}</option>
               ))}
@@ -55,12 +55,15 @@ const topicsList = Array.from(new Set(episodes.flatMap((e) => e.data.topics)));
               data-topics={ep.data.topics.join('|')}
             >
               <div>
-                <a href={withBase(`/podcasts/${ep.id}/`)} class="block aspect-[16/10] bg-[var(--bg-subtle)] overflow-hidden">
-                  <img src={withBase(ep.data.coverImage)} alt={ep.data.title} class="w-full h-full object-cover" loading="lazy" />
+                <a href={withBase(`/podcasts/${ep.id}/`)} class="block aspect-square bg-[var(--bg-subtle)] overflow-hidden">
+                  <img src={withBase(ep.data.coverImage)} alt={ep.data.title} class="w-full h-full object-contain" loading="lazy" />
                 </a>
                 <div class="p-5">
                   <div class="text-xs text-[var(--accent-gold)] font-semibold">
-                    {ep.data.series} · S{ep.data.seasonNumber} E{ep.data.episodeNumber}
+                    {ep.data.series}
+                    {ep.data.seasonNumber && ` · S${ep.data.seasonNumber}`}
+                    {ep.data.episodeNumber && ` · E${ep.data.episodeNumber}`}
+                    {ep.data.episodeType !== 'full' && ` · ${ep.data.episodeType === 'bonus' ? 'Bonus' : 'Trailer'}`}
                   </div>
                   <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">
                     <a href={withBase(`/podcasts/${ep.id}/`)} class="hover:text-[var(--accent-teal)]">{ep.data.title}</a>
