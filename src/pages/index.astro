@@ -5,7 +5,6 @@ import BrandLogo from '@components/BrandLogo.astro';
 import BrandSignature from '@components/BrandSignature.astro';
 import { siteConfig, getVerifiedSocials, getVerifiedStats } from '@config/site';
 import {
-  getPublishedPortfolio,
   getPublishedLibrary,
   getPublishedBooks,
   getPublishedPodcasts,
@@ -17,7 +16,6 @@ import {
 import { withBase, formatDate } from '@lib/urls';
 
 const [
-  portfolioItems,
   libraryItems,
   booksItems,
   podcastItems,
@@ -26,7 +24,6 @@ const [
   articleItems,
   galleryItems,
 ] = await Promise.all([
-  getPublishedPortfolio(),
   getPublishedLibrary(),
   getPublishedBooks(),
   getPublishedPodcasts(),
@@ -40,6 +37,8 @@ const verifiedStats = getVerifiedStats();
 const verifiedSocials = getVerifiedSocials();
 const hasPhoto = Boolean(siteConfig.profile.photoUrl);
 const hasResume = Boolean(siteConfig.profile.resumeUrl);
+const featuredLabIds = ['chemiverse-lab', 'world-of-physics', 'colorverse-lab'];
+const featuredWork = featuredLabIds.flatMap((id) => labItems.filter((lab) => lab.id === id));
 ---
 
 <BaseLayout>
@@ -197,24 +196,24 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
   <!-- FEATURED WORK & KNOWLEDGE LIBRARY BENTO -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
     <!-- Featured Professional Work -->
-    <div>
+    <div id="featured-work" class="scroll-mt-24">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
           <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-teal)]">Portfolio</p>
           <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">Featured Professional Work</h2>
         </div>
-        <a href={withBase('/portfolio/')} class="text-sm font-medium text-[var(--accent-teal)] hover:underline">
-          View all case studies →
+        <a href={withBase('/lab/')} class="text-sm font-medium text-[var(--accent-teal)] hover:underline">
+          Explore Innovation Lab →
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {portfolioItems.slice(0, 2).map((item) => (
-          <a href={withBase(`/portfolio/${item.id}/`)} class="pd-card overflow-hidden group flex flex-col">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featuredWork.map((item) => (
+          <a href={withBase(`/lab/${item.id}/`)} class="pd-card overflow-hidden group flex flex-col" data-featured-lab={item.id}>
             <div class="aspect-[16/10] overflow-hidden bg-[var(--bg-subtle)]">
               <img
                 src={withBase(item.data.coverImage)}
-                alt={item.data.title}
+                alt={item.data.name}
                 class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 loading="lazy"
               />
@@ -222,17 +221,17 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <span class="inline-block text-[11px] uppercase tracking-[0.16em] font-semibold text-[var(--accent-gold)]">
-                  {item.data.category} · {item.data.year}
+                  {item.data.developmentStatus}
                 </span>
                 <h3 class="mt-2 text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors">
-                  {item.data.title}
+                  {item.data.name}
                 </h3>
                 <p class="mt-2 text-sm text-[var(--text-muted)] line-clamp-3">
-                  {item.data.overview}
+                  {item.data.description}
                 </p>
               </div>
               <div class="mt-4 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap gap-2">
-                {item.data.toolsUsed.slice(0, 4).map((tool) => (
+                {item.data.techStack.slice(0, 4).map((tool) => (
                   <span class="px-2.5 py-0.5 rounded-md text-xs bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
                     {tool}
                   </span>

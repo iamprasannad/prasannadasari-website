@@ -78,6 +78,7 @@ for (const asset of changedAssets) {
   restrictedHits++;
 }
 const hrefRe = /href="(\/[^"#?]*)"/g;
+const imageRe = /<img\b[^>]*\bsrc="(\/[^"#?]*)(?:[?#][^"]*)?"/g;
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
@@ -96,6 +97,14 @@ for (const file of htmlFiles) {
     if (!fs.existsSync(candidateExact) && !fs.existsSync(candidateIndex)) {
       console.error(`[verify-dist] BROKEN LINK "${target}" in ${path.relative(distDir, file)}`);
       brokenLinks++;
+    }
+  }
+  while ((match = imageRe.exec(html)) !== null) {
+    const target = match[1];
+    if (target.startsWith('//')) continue;
+    if (!fs.existsSync(path.join(distDir, target.replace(/^\/+/, '')))) {
+      console.error(`[verify-dist] MISSING IMAGE "${target}" in ${path.relative(distDir, file)}`);
+      missing++;
     }
   }
 }

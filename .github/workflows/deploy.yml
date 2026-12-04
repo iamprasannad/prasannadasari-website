@@ -37,6 +37,9 @@ jobs:
       - name: Test podcast syncing safeguards
         run: python scripts/test_sync_podcasts.py
 
+      - name: Validate image assets
+        run: python scripts/test_image_assets.py
+
       - name: Sync published podcast episodes
         id: sync
         run: python scripts/sync-podcasts.py --compare-live

@@ -22,7 +22,7 @@ toolsUsed:
 gallery:
   - src: "/covers/lab-chemiverse.svg"
     caption: "Chemiverse Lab — Molecular visualization prototype"
-  - src: "/covers/lab-world-of-physics.svg"
+  - src: "/covers/lab-world-of-physics.svg?v=2"
     caption: "World of Physics — Interactive mechanics & wave studies"
 results:
   - "Established a cohesive five-lab prototype portfolio under PD Innovation Lab."

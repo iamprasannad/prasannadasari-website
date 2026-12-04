@@ -2,7 +2,7 @@
 name: "World of Physics"
 tagline: "Interactive Physics Concepts & Mathematical Visualization"
 description: "An educational simulator exploring core physical principles alongside crisp KaTeX mathematical expressions and interactive feedback."
-coverImage: "/covers/lab-world-of-physics.svg"
+coverImage: "/covers/lab-world-of-physics.svg?v=2"
 techStack:
   - "React"
   - "TypeScript"

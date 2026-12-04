@@ -1,7 +1,7 @@
 ---
 title: "PRASANNADASARI.COM — Digital Knowledge Ecosystem"
 category: "Website development"
-coverImage: "/covers/portfolio-brand-ecosystem.svg"
+coverImage: "/covers/portfolio-brand-ecosystem.svg?v=2"
 overview: "End-to-end information architecture, visual identity system, and static-first publishing platform uniting portfolio case studies, a PDF Knowledge Library, Innovation Lab, and editorial writing."
 objectives:
   - "Unify personal identity, books, research documents, media, and software under one domain-independent roof."
