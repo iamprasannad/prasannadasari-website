@@ -50,7 +50,7 @@ const projects = await getPublishedLab();
               <img
                 src={withBase(proj.data.coverImage)}
                 alt={proj.data.name}
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                 loading="lazy"
               />
             </a>
@@ -75,9 +75,12 @@ const projects = await getPublishedLab();
                 </span>
               ))}
             </div>
-            <a href={withBase(`/lab/${proj.id}/`)} class="text-xs font-semibold text-[var(--accent-teal)] whitespace-nowrap">
-              Inspect →
-            </a>
+            <div class="flex flex-wrap items-center gap-3">
+              {proj.data.liveUrl && (
+                <a href={proj.data.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Launch ${proj.data.name} (opens in a new tab)`} class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)] hover:opacity-90">Launch App ↗</a>
+              )}
+              <a href={withBase(`/lab/${proj.id}/`)} class="text-xs font-semibold text-[var(--accent-teal)] whitespace-nowrap">Project details →</a>
+            </div>
           </div>
         </article>
       ))}

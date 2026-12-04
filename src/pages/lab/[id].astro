@@ -45,7 +45,7 @@ const appSchema = {
 
     <header class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-6 pd-card p-3">
-        <img src={withBase(entry.data.coverImage)} alt={entry.data.name} class="w-full rounded-xl object-cover aspect-[16/10]" />
+        <img src={withBase(entry.data.coverImage)} alt={entry.data.name} class="w-full rounded-xl object-contain aspect-[16/10]" />
       </div>
       <div class="lg:col-span-6 space-y-4">
         <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[var(--button-bg)]/15 text-[var(--accent-teal)]">

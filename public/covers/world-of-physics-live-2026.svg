@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">World of Physics — Interactive Physics Lab</title>
+  <desc id="desc">A teal and white cover illustration of the app's projectile simulator, formula explorer and interactive controls.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#F9FDFC"/><stop offset="1" stop-color="#DCEFEB"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#0B5F61" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#background)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect x="40" y="40" width="1120" height="670" rx="28" fill="#FFFFFF" stroke="#B7DAD5" stroke-width="2"/>
+  <path d="M68 40H1132Q1160 40 1160 68V152H40V68Q40 40 68 40" fill="#0B5F61"/>
+  <circle cx="88" cy="94" r="16" fill="none" stroke="#82DED0" stroke-width="3"/>
+  <path d="M74 94H102M88 80V108" stroke="#82DED0" stroke-width="2"/>
+  <text x="124" y="99" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#FFFFFF">WORLD OF PHYSICS</text>
+  <text x="124" y="128" font-family="Arial, sans-serif" font-size="18" fill="#C9EFEB">Explore the Laws. Experiment with the Universe.</text>
+  <rect x="966" y="76" width="150" height="40" rx="20" fill="#FFFFFF" fill-opacity=".12" stroke="#82DED0"/>
+  <text x="1041" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">INTERACTIVE</text>
+  <rect x="72" y="185" width="242" height="444" rx="16" fill="#F2F8F7"/>
+  <text x="96" y="222" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0B5F61">FORMULA EXPLORER</text>
+  <rect x="88" y="248" width="210" height="64" rx="10" fill="#0B5F61"/>
+  <text x="104" y="275" font-family="Arial, sans-serif" font-size="17" fill="#FFFFFF">Classical Mechanics</text>
+  <text x="104" y="298" font-family="Georgia, serif" font-size="18" fill="#C9EFEB">v = u + at</text>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#334D50">
+    <text x="98" y="351">Thermodynamics</text><text x="98" y="399">Electromagnetism</text>
+    <text x="98" y="447">Quantum Mechanics</text><text x="98" y="495">Optics &amp; Acoustics</text>
+    <text x="98" y="543">Relativity &amp; Cosmology</text>
+  </g>
+  <text x="347" y="217" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#0B5F61">PROJECTILE SIMULATOR</text>
+  <rect x="344" y="238" width="778" height="294" rx="16" fill="#081B25"/>
+  <path d="M390 282V486H1078" fill="none" stroke="#54767B" stroke-width="2"/>
+  <path d="M392 484Q718 100 1044 484" fill="none" stroke="#68D8C9" stroke-width="5" stroke-dasharray="10 8"/>
+  <circle cx="716" cy="292" r="11" fill="#FFBA69"/>
+  <path d="M716 292H792M716 292V359" stroke="#EAF8F5" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#CBE4E4"><text x="405" y="275">HEIGHT</text><text x="1003" y="512">RANGE</text></g>
+  <rect x="344" y="553" width="778" height="76" rx="14" fill="#F2F8F7" stroke="#C9E3DE"/>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#0B5F61"><text x="366" y="581">LAUNCH SPEED</text><text x="625" y="581">ANGLE</text><text x="878" y="581">GRAVITY</text></g>
+  <g stroke="#B7DAD5" stroke-width="5" stroke-linecap="round"><path d="M368 606H564"/><path d="M626 606H822"/><path d="M882 606H1096"/></g>
+  <g fill="#0B5F61"><circle cx="474" cy="606" r="8"/><circle cx="710" cy="606" r="8"/><circle cx="1020" cy="606" r="8"/></g>
+  <text x="72" y="675" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0B5F61">PRASANNA DASARI</text>
+  <text x="1120" y="675" text-anchor="end" font-family="Arial, sans-serif" font-size="17" fill="#476864">Interactive simulations · Equations · Exploration</text>
+</svg>

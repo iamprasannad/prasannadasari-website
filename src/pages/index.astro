@@ -209,22 +209,22 @@ const featuredWork = featuredLabIds.flatMap((id) => labItems.filter((lab) => lab
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {featuredWork.map((item) => (
-          <a href={withBase(`/lab/${item.id}/`)} class="pd-card overflow-hidden group flex flex-col" data-featured-lab={item.id}>
-            <div class="aspect-[16/10] overflow-hidden bg-[var(--bg-subtle)]">
+          <article class="pd-card overflow-hidden group flex flex-col" data-featured-lab={item.id}>
+            <a href={withBase(`/lab/${item.id}/`)} class="block aspect-[16/10] overflow-hidden bg-[var(--bg-subtle)]">
               <img
                 src={withBase(item.data.coverImage)}
                 alt={item.data.name}
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                 loading="lazy"
               />
-            </div>
+            </a>
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <span class="inline-block text-[11px] uppercase tracking-[0.16em] font-semibold text-[var(--accent-gold)]">
                   {item.data.developmentStatus}
                 </span>
                 <h3 class="mt-2 text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors">
-                  {item.data.name}
+                  <a href={withBase(`/lab/${item.id}/`)}>{item.data.name}</a>
                 </h3>
                 <p class="mt-2 text-sm text-[var(--text-muted)] line-clamp-3">
                   {item.data.description}
@@ -237,8 +237,16 @@ const featuredWork = featuredLabIds.flatMap((id) => labItems.filter((lab) => lab
                   </span>
                 ))}
               </div>
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                {item.data.liveUrl && (
+                  <a href={item.data.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Launch ${item.data.name} (opens in a new tab)`} class="inline-flex px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--button-bg)] text-[var(--button-text)] hover:opacity-90">
+                    Launch App ↗
+                  </a>
+                )}
+                <a href={withBase(`/lab/${item.id}/`)} class="text-sm font-semibold text-[var(--accent-teal)]">Project details →</a>
+              </div>
             </div>
-          </a>
+          </article>
         ))}
       </div>
     </div>

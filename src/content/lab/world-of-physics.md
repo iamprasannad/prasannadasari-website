@@ -2,7 +2,9 @@
 name: "World of Physics"
 tagline: "Interactive Physics Concepts & Mathematical Visualization"
 description: "An educational simulator exploring core physical principles alongside crisp KaTeX mathematical expressions and interactive feedback."
-coverImage: "/covers/lab-world-of-physics.svg?v=2"
+coverImage: "/covers/world-of-physics-live-2026.svg"
+liveUrl: "https://iamprasannad.github.io/world-of-physics-lab/"
+githubUrl: "https://github.com/iamprasannad/world-of-physics-lab"
 techStack:
   - "React"
   - "TypeScript"

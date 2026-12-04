@@ -2,7 +2,9 @@
 name: "Chemiverse Lab"
 tagline: "Interactive 3D Molecular & Chemistry Exploration Environment"
 description: "An interactive browser-based chemistry laboratory designed to make molecular geometry, bonding, and chemical visualization intuitive for learners."
-coverImage: "/covers/lab-chemiverse.svg"
+coverImage: "/covers/chemiverse-live-2026.jpg"
+liveUrl: "https://iamprasannad.github.io/chemiverse-lab/"
+githubUrl: "https://github.com/iamprasannad/chemiverse-lab"
 techStack:
   - "React"
   - "TypeScript"
