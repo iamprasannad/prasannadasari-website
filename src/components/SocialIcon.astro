@@ -1,0 +1,40 @@
+---
+import {
+  faYoutube, faLinkedinIn, faGithub, faXTwitter, faInstagram,
+  faFacebookF, faMedium, faPinterestP, faGoodreadsG,
+} from '@fortawesome/free-brands-svg-icons';
+import type { SocialLink } from '@config/site';
+
+interface Props {
+  platform: SocialLink['id'];
+}
+
+const icons = {
+  youtube: faYoutube,
+  linkedin: faLinkedinIn,
+  github: faGithub,
+  x: faXTwitter,
+  instagram: faInstagram,
+  facebook: faFacebookF,
+  medium: faMedium,
+  pinterest: faPinterestP,
+  goodreads: faGoodreadsG,
+};
+const { platform } = Astro.props;
+const [width, height, , , path] = icons[platform].icon;
+const paths = Array.isArray(path) ? path : [path];
+---
+<!-- Font Awesome Free 7.3.1 by Fonticons, Inc.; icons CC BY 4.0. /licenses/font-awesome.txt -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${width} ${height}`}
+  width="16"
+  height="16"
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+  class="shrink-0"
+  data-social-icon={platform}
+>
+  {paths.map((d) => <path d={d} />)}
+</svg>

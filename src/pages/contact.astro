@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import BrandSignature from '@components/BrandSignature.astro';
+import SocialIcon from '@components/SocialIcon.astro';
 import { siteConfig, getVerifiedSocials } from '@config/site';
 
 const verifiedSocials = getVerifiedSocials();
@@ -47,16 +48,16 @@ const hasFormEndpoint = Boolean(siteConfig.contact.formEndpoint);
 
           {verifiedSocials.length > 0 && (
             <div class="pt-3 border-t border-[var(--border-subtle)]">
-              <p class="text-xs uppercase tracking-[0.16em] text-[var(--text-muted)] mb-3">Verified Channels</p>
+              <p class="text-xs uppercase tracking-[0.16em] text-[var(--text-muted)] mb-3">Social Profiles</p>
               <div class="space-y-2">
                 {verifiedSocials.map((s) => (
                   <a
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="flex items-center justify-between px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] hover:border-[var(--accent-teal)] transition"
+                    class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] hover:border-[var(--accent-teal)] transition"
                   >
-                    <span>{s.label}</span>
+                    <span class="inline-flex items-center gap-2"><SocialIcon platform={s.id} />{s.label}</span>
                     <span class="text-xs text-[var(--accent-teal)]">{s.handle || 'Open'} ↗</span>
                   </a>
                 ))}

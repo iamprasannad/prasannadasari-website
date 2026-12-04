@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import BrandSignature from '@components/BrandSignature.astro';
+import SocialIcon from '@components/SocialIcon.astro';
 import BrandLogo from '@components/BrandLogo.astro';
 import { siteConfig, getVerifiedSocials } from '@config/site';
 import { aboutConfig } from '@config/about';
@@ -55,8 +56,9 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="px-4 py-2 rounded-xl text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] transition"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] transition"
             >
+              <SocialIcon platform={social.id} />
               {social.label}
             </a>
           ))}

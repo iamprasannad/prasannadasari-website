@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroBackground from '@components/HeroBackground.astro';
 import BrandLogo from '@components/BrandLogo.astro';
 import BrandSignature from '@components/BrandSignature.astro';
+import SocialIcon from '@components/SocialIcon.astro';
 import { siteConfig, getVerifiedSocials, getVerifiedStats } from '@config/site';
 import {
   getPublishedLibrary,
@@ -103,10 +104,10 @@ const featuredWork = featuredLabIds.flatMap((id) => labItems.filter((lab) => lab
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] transition"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] transition"
                 >
+                  <SocialIcon platform={social.id} />
                   <span>{social.label}</span>
-                  {social.handle && <span class="opacity-70">{social.handle}</span>}
                 </a>
               ))}
               <a

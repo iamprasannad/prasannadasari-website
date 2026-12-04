@@ -8,7 +8,7 @@ export interface StatItem {
 }
 
 export interface SocialLink {
-  id: 'youtube' | 'linkedin' | 'github' | 'x' | 'instagram' | 'email';
+  id: 'youtube' | 'linkedin' | 'github' | 'x' | 'instagram' | 'facebook' | 'medium' | 'pinterest' | 'goodreads';
   label: string;
   url: string;
   handle?: string;
@@ -111,9 +111,9 @@ export const siteConfig = {
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      url: '',
-      handle: '',
-      verified: false,
+      url: 'https://www.linkedin.com/in/prasannadasari/',
+      handle: '@prasannadasari',
+      verified: true,
     },
     {
       id: 'github',
@@ -124,17 +124,45 @@ export const siteConfig = {
     },
     {
       id: 'x',
-      label: 'X / Twitter',
-      url: '',
-      handle: '',
-      verified: false,
+      label: 'X (Twitter)',
+      url: 'https://x.com/iamprasannaD',
+      handle: '@iamprasannaD',
+      verified: true,
     },
     {
       id: 'instagram',
       label: 'Instagram',
-      url: '',
-      handle: '',
-      verified: false,
+      url: 'https://www.instagram.com/iamprasannaD/',
+      handle: '@iamprasannaD',
+      verified: true,
+    },
+    {
+      id: 'facebook',
+      label: 'Facebook',
+      url: 'https://www.facebook.com/dasari.prasanna.9',
+      handle: 'Prasanna Dasari',
+      verified: true,
+    },
+    {
+      id: 'medium',
+      label: 'Medium',
+      url: 'https://prasannadasari.medium.com/',
+      handle: '@prasannadasari',
+      verified: true,
+    },
+    {
+      id: 'pinterest',
+      label: 'Pinterest',
+      url: 'https://www.pinterest.com/prasannadasari/',
+      handle: '@prasannadasari',
+      verified: true,
+    },
+    {
+      id: 'goodreads',
+      label: 'Goodreads',
+      url: 'https://www.goodreads.com/user/show/27999821-prasanna-dasari',
+      handle: 'Prasanna Dasari',
+      verified: true,
     },
   ] satisfies SocialLink[],
 

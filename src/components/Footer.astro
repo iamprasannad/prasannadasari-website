@@ -1,6 +1,7 @@
 ---
 import BrandLogo from './BrandLogo.astro';
 import BrandSignature from './BrandSignature.astro';
+import SocialIcon from './SocialIcon.astro';
 import { siteConfig, getVerifiedSocials } from '@config/site';
 import { primaryNav, legalNav } from '@config/navigation';
 import { withBase } from '@lib/urls';
@@ -101,7 +102,7 @@ const socials = getVerifiedSocials();
         {socials.length > 0 && (
           <div class="pt-3">
             <h3 class="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)] mb-2">
-              Verified Channels
+              Connect
             </h3>
             <div class="flex flex-wrap gap-2">
               {socials.map((s) => (
@@ -109,8 +110,9 @@ const socials = getVerifiedSocials();
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="px-2.5 py-1 rounded-md text-xs border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] transition-colors"
+                  class="inline-flex items-center gap-2 px-2.5 py-2 rounded-md text-xs border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] transition-colors"
                 >
+                  <SocialIcon platform={s.id} />
                   {s.label}
                 </a>
               ))}
