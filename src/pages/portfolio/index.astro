@@ -45,7 +45,7 @@ const activeCategories = Array.from(new Set(items.map((item) => item.data.catego
         <button
           type="button"
           data-filter="all"
-          class="portfolio-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]"
+          class="portfolio-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
         >
           All Categories
         </button>
@@ -149,7 +149,7 @@ const activeCategories = Array.from(new Set(items.map((item) => item.data.catego
         filterBtns.forEach((b) => {
           const isCurrent = b === btn;
           b.className = isCurrent
-            ? 'portfolio-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]'
+            ? 'portfolio-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]'
             : 'portfolio-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]';
         });
         applyFilter();

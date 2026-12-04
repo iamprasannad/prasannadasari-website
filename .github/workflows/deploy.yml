@@ -54,7 +54,7 @@ jobs:
 
       - name: Test publication approval safeguards
         if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
-        run: npm run test:publication-safety
+        run: npm run test:publication-safety && npm run test:theme
 
       - name: Validate content safety & restrictions
         if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'

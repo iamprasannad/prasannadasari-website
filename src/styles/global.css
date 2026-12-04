@@ -16,19 +16,22 @@
 }
 
 :root {
-  --bg-primary: #F5F7FA;
+  --bg-primary: #FFFFFF;
   --bg-elevated: #FFFFFF;
-  --bg-subtle: #EAEFF6;
+  --bg-subtle: #F4F9F8;
   --bg-glass: rgba(255, 255, 255, 0.78);
   --text-primary: #081320;
   --text-secondary: #334155;
   --text-muted: #475569;
   --border-subtle: rgba(8, 19, 32, 0.10);
   --border-strong: rgba(8, 19, 32, 0.20);
-  --accent-teal: #0F9D90;
-  --accent-teal-bright: #29C7B8;
-  --accent-gold: #9A7B38;
-  --accent-gold-bright: #D4B574;
+  --accent-teal: #0B5F61;
+  --accent-teal-bright: #147D7E;
+  --accent-gold: var(--accent-teal);
+  --accent-gold-bright: var(--accent-teal-bright);
+  --heading-color: #0B5F61;
+  --button-bg: #0B5F61;
+  --button-text: #FFFFFF;
   color-scheme: light;
 }
 
@@ -42,10 +45,13 @@ html.dark {
   --text-muted: #94A3B8;
   --border-subtle: rgba(148, 163, 184, 0.16);
   --border-strong: rgba(41, 199, 184, 0.34);
-  --accent-teal: #29C7B8;
-  --accent-teal-bright: #29C7B8;
-  --accent-gold: #D4B574;
-  --accent-gold-bright: #D4B574;
+  --accent-teal: #83DCD2;
+  --accent-teal-bright: #83DCD2;
+  --accent-gold: var(--accent-teal);
+  --accent-gold-bright: var(--accent-teal-bright);
+  --heading-color: #83DCD2;
+  --button-bg: #0F6F70;
+  --button-text: #FFFFFF;
   color-scheme: dark;
 }
 
@@ -80,6 +86,12 @@ html.dark {
   }
 }
 
+/* Headings use the brand teal; gallery overlays retain their white captions. */
+h1:not(.text-white), h2:not(.text-white), h3:not(.text-white),
+h4:not(.text-white), h5:not(.text-white), h6:not(.text-white) {
+  color: var(--heading-color);
+}
+
 /* Editorial prose styling */
 .prose-editorial {
   font-family: var(--font-serif);
@@ -92,7 +104,7 @@ html.dark {
 .prose-editorial h3,
 .prose-editorial h4 {
   font-family: var(--font-display);
-  color: var(--text-primary);
+  color: var(--heading-color);
   margin-top: 2.25rem;
   margin-bottom: 0.85rem;
   font-weight: 700;
@@ -260,8 +272,8 @@ html.dark .brand-light-only {
   z-index: 100;
   padding: 0.65rem 1.15rem;
   border-radius: 0.5rem;
-  background: #29C7B8;
-  color: #081320;
+  background: var(--button-bg);
+  color: var(--button-text);
   font-weight: 600;
 }
 

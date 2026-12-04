@@ -42,7 +42,7 @@ const pdfjsWorkerUrl = withBase('/vendor/pdfjs/pdf.worker.min.mjs');
       <button
         id="pdf-open-btn"
         type="button"
-        class="px-5 py-2.5 rounded-xl font-display text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+        class="px-5 py-2.5 rounded-xl font-display text-sm font-semibold bg-[var(--button-bg)] text-[var(--button-text)] hover:opacity-90 transition"
       >
         Open Interactive Reader
       </button>
@@ -163,7 +163,7 @@ const pdfjsWorkerUrl = withBase('/vendor/pdfjs/pdf.worker.min.mjs');
           href={resolvedDownloadUrl}
           download
           data-pdf-download-trigger="true"
-          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
         >
           Download
         </a>
@@ -172,7 +172,7 @@ const pdfjsWorkerUrl = withBase('/vendor/pdfjs/pdf.worker.min.mjs');
 
     <!-- Reading Progress Bar -->
     <div class="h-1 w-full bg-[var(--bg-subtle)]" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" id="pdf-progress-wrap">
-      <div id="pdf-progress-bar" class="h-full bg-[#29C7B8] transition-all duration-200" style="width: 0%;"></div>
+      <div id="pdf-progress-bar" class="h-full bg-[var(--button-bg)] transition-all duration-200" style="width: 0%;"></div>
     </div>
 
     <!-- Body: Optional Thumbnails + Canvas Viewport -->
@@ -195,7 +195,7 @@ const pdfjsWorkerUrl = withBase('/vendor/pdfjs/pdf.worker.min.mjs');
           <a
             href={resolvedDownloadUrl}
             download
-            class="inline-block px-4 py-2 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]"
+            class="inline-block px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]"
           >
             Download PDF Instead
           </a>

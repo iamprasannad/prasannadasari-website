@@ -25,7 +25,7 @@ const activeCats = Array.from(new Set(pieces.map((p) => p.data.category)));
     </header>
 
     <div class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter gallery by category">
-      <button type="button" data-gal-cat="all" class="gal-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]">
+      <button type="button" data-gal-cat="all" class="gal-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]">
         All Works
       </button>
       {GALLERY_CATEGORIES.filter((c) => activeCats.includes(c)).map((cat) => (
@@ -87,7 +87,7 @@ const activeCats = Array.from(new Set(pieces.map((p) => p.data.category)));
         <button id="lb-fullscreen" type="button" aria-label="Fullscreen" class="px-3 py-1.5 rounded-lg border border-slate-700 text-xs hover:border-[#29C7B8]">
           Fullscreen
         </button>
-        <button id="lb-close" type="button" aria-label="Close lightbox" class="px-3 py-1.5 rounded-lg bg-[#29C7B8] text-[#081320] text-xs font-semibold">
+        <button id="lb-close" type="button" aria-label="Close lightbox" class="px-3 py-1.5 rounded-lg bg-[var(--button-bg)] text-[var(--button-text)] text-xs font-semibold">
           Close (Esc)
         </button>
       </div>
@@ -164,7 +164,7 @@ const activeCats = Array.from(new Set(pieces.map((p) => p.data.category)));
         const cat = btn.getAttribute('data-gal-cat') || 'all';
         btns.forEach((b) => {
           b.className = b === btn
-            ? 'gal-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]'
+            ? 'gal-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]'
             : 'gal-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)]';
         });
         items.forEach((item) => {

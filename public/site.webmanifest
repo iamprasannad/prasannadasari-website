@@ -4,8 +4,8 @@
   "description": "Ideas into knowledge. Knowledge into impact.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#081320",
-  "theme_color": "#081320",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "/icon-192.png",

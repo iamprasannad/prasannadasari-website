@@ -4,11 +4,11 @@
   <!-- Layered cinematic radial glows -->
   <div
     class="absolute -top-32 -right-24 w-[520px] h-[520px] rounded-full opacity-25 dark:opacity-35 blur-3xl"
-    style="background: radial-gradient(circle, #29C7B8 0%, transparent 70%);"
+    style="background: radial-gradient(circle, #7ACEC5 0%, transparent 70%);"
   ></div>
   <div
     class="absolute -bottom-40 -left-24 w-[480px] h-[480px] rounded-full opacity-20 dark:opacity-25 blur-3xl"
-    style="background: radial-gradient(circle, #D4B574 0%, transparent 70%);"
+    style="background: radial-gradient(circle, #C2E8E3 0%, transparent 70%);"
   ></div>
   <!-- Subtle architectural grid -->
   <div
@@ -62,7 +62,7 @@
         if (d.y < 0 || d.y > height) d.vy *= -1;
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = d.gold ? 'rgba(212, 181, 116, 0.48)' : 'rgba(41, 199, 184, 0.42)';
+        ctx.fillStyle = d.gold ? 'rgba(11, 95, 97, 0.20)' : 'rgba(20, 125, 126, 0.25)';
         ctx.fill();
       }
       rafId = requestAnimationFrame(tick);

@@ -33,7 +33,7 @@ const tags = Array.from(new Set(articles.flatMap((a) => a.data.tags)));
     </header>
 
     <div class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter articles by category">
-      <button type="button" data-art-cat="all" class="art-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]">
+      <button type="button" data-art-cat="all" class="art-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]">
         All Topics
       </button>
       {ARTICLE_CATEGORIES.map((cat) => (
@@ -105,7 +105,7 @@ const tags = Array.from(new Set(articles.flatMap((a) => a.data.tags)));
         const cat = btn.getAttribute('data-art-cat') || 'all';
         btns.forEach((b) => {
           b.className = b === btn
-            ? 'art-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]'
+            ? 'art-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]'
             : 'art-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)]';
         });
         cards.forEach((c) => {

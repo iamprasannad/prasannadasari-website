@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "PRASANNADASARI.COM — Personal Portfolio and Digital Knowledge Ecosystem for Prasanna Dasari",
+  "description": "PRASANNADASARI.COM \u2014 Personal Portfolio and Digital Knowledge Ecosystem for Prasanna Dasari",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -14,7 +14,8 @@
     "validate:content": "node scripts/validate-content.mjs",
     "prepare:pdfjs": "node scripts/copy-pdfjs.mjs",
     "verify:dist": "node scripts/verify-dist.mjs",
-    "test:publication-safety": "node --test scripts/validate-content.test.mjs"
+    "test:publication-safety": "node --test scripts/validate-content.test.mjs",
+    "test:theme": "node --test scripts/theme.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

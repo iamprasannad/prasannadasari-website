@@ -28,7 +28,7 @@ const topicsList = Array.from(new Set(episodes.flatMap((e) => e.data.topics)));
       <>
         <div class="pd-card p-5 mb-8 flex flex-wrap gap-3 items-center justify-between">
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-pod-series="all" class="pod-series-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]">
+            <button type="button" data-pod-series="all" class="pod-series-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]">
               All Series
             </button>
             {seriesList.map((series) => (
@@ -113,7 +113,7 @@ const topicsList = Array.from(new Set(episodes.flatMap((e) => e.data.topics)));
         activeSeries = b.getAttribute('data-pod-series') || 'all';
         btns.forEach((x) => {
           x.className = x === b
-            ? 'pod-series-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]'
+            ? 'pod-series-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]'
             : 'pod-series-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)]';
         });
         filter();

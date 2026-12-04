@@ -71,7 +71,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
           <div class="mt-8 flex flex-wrap items-center gap-3.5">
             <a
               href={withBase('/portfolio/')}
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-display text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition shadow-lg shadow-[#29C7B8]/20"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-display text-sm font-semibold bg-[var(--button-bg)] text-[var(--button-text)] hover:opacity-90 transition shadow-lg shadow-[#29C7B8]/20"
             >
               Explore My Work
               <span aria-hidden="true">→</span>
@@ -144,7 +144,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
               </div>
               <ul class="space-y-3.5 text-sm">
                 <li class="flex items-start gap-3">
-                  <span class="mt-1.5 w-2 h-2 rounded-full bg-[#29C7B8] shrink-0"></span>
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-[var(--button-bg)] shrink-0"></span>
                   <div>
                     <a href={withBase('/library/')} class="font-semibold text-[var(--text-primary)] hover:text-[var(--accent-teal)]">
                       {siteConfig.brand.subBrands.library}
@@ -162,7 +162,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
                   </div>
                 </li>
                 <li class="flex items-start gap-3">
-                  <span class="mt-1.5 w-2 h-2 rounded-full bg-[#29C7B8] shrink-0"></span>
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-[var(--button-bg)] shrink-0"></span>
                   <div>
                     <a href={withBase('/lab/')} class="font-semibold text-[var(--text-primary)] hover:text-[var(--accent-teal)]">
                       {siteConfig.brand.subBrands.lab}
@@ -445,7 +445,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
         <div class="flex flex-wrap items-center gap-4 shrink-0">
           <a
             href={withBase('/contact/')}
-            class="px-6 py-3 rounded-xl font-display text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+            class="px-6 py-3 rounded-xl font-display text-sm font-semibold bg-[var(--button-bg)] text-[var(--button-text)] hover:opacity-90 transition"
           >
             Get in Touch →
           </a>

@@ -28,7 +28,7 @@ const books = await getPublishedBooks();
 
       {books.length > 0 && (
         <div class="inline-flex rounded-xl border border-[var(--border-subtle)] p-1 bg-[var(--bg-elevated)] self-start" role="group" aria-label="Bookshelf view toggle">
-          <button type="button" id="books-shelf-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]">
+          <button type="button" id="books-shelf-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]">
             Bookshelf View
           </button>
           <button type="button" id="books-grid-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-secondary)]">
@@ -86,7 +86,7 @@ const books = await getPublishedBooks();
           Book editions will be listed here as they become available. In the meantime, explore the free publications in the PD Knowledge Library.
         </p>
         <div class="pt-2">
-          <a href={withBase('/library/')} class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#29C7B8] text-[#081320]">
+          <a href={withBase('/library/')} class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--button-bg)] text-[var(--button-text)]">
             Explore PD Knowledge Library →
           </a>
         </div>
@@ -102,12 +102,12 @@ const books = await getPublishedBooks();
     const container = document.getElementById('books-container');
     shelfBtn?.addEventListener('click', () => {
       if (container) container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8';
-      shelfBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]';
+      shelfBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]';
       if (gridBtn) gridBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-secondary)]';
     });
     gridBtn?.addEventListener('click', () => {
       if (container) container.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
-      gridBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#29C7B8] text-[#081320]';
+      gridBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)]';
       if (shelfBtn) shelfBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-secondary)]';
     });
   })();

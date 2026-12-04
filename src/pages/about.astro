@@ -45,7 +45,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
             <a
               href={withBase(siteConfig.profile.resumeUrl)}
               download
-              class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--button-bg)] text-[var(--button-text)] hover:opacity-90 transition"
             >
               {siteConfig.profile.resumeLabel}
             </a>
@@ -117,7 +117,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
             <ul class="mt-3 space-y-2 text-sm text-[var(--text-muted)]">
               {area.items.map((item) => (
                 <li class="flex items-center gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#29C7B8]"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[var(--button-bg)]"></span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -136,7 +136,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
           {verifiedTimeline.map((entry) => (
             <div class="relative pd-card p-6 timeline-item">
               <span
-                class="absolute -left-[31px] sm:-left-[39px] top-7 w-3.5 h-3.5 rounded-full bg-[#29C7B8] ring-4 ring-[var(--bg-primary)]"
+                class="absolute -left-[31px] sm:-left-[39px] top-7 w-3.5 h-3.5 rounded-full bg-[var(--button-bg)] ring-4 ring-[var(--bg-primary)]"
                 aria-hidden="true"
               ></span>
               <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-teal)]">
@@ -194,7 +194,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
         <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
           {aboutConfig.leadershipAndTraining.map((item) => (
             <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#29C7B8] shrink-0"></span>
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--button-bg)] shrink-0"></span>
               <span>{item}</span>
             </li>
           ))}
@@ -221,7 +221,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
       </div>
       <a
         href={withBase('/contact/')}
-        class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-display text-sm font-semibold bg-[#29C7B8] text-[#081320] hover:opacity-90 transition"
+        class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-display text-sm font-semibold bg-[var(--button-bg)] text-[var(--button-text)] hover:opacity-90 transition"
       >
         Connect with Prasanna →
       </a>

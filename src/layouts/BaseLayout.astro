@@ -65,7 +65,7 @@ const extraSchemas = structuredData
 ---
 
 <!doctype html>
-<html lang="en" class="dark" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -82,7 +82,7 @@ const extraSchemas = structuredData
     <link rel="icon" type="image/png" sizes="16x16" href={withBase('/favicon-16x16.png')} />
     <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('/site.webmanifest')} />
-    <meta name="theme-color" content="#081320" />
+    <meta name="theme-color" content="#FFFFFF" />
 
     <!-- RSS Feed -->
     <link
@@ -110,15 +110,14 @@ const extraSchemas = structuredData
     <!-- FOUC-free theme initialization -->
     <script is:inline>
       (function () {
+        let theme = 'light';
         try {
           const saved = localStorage.getItem('pd_theme');
-          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          const theme = saved || (prefersLight ? 'light' : 'dark');
-          document.documentElement.classList.toggle('dark', theme === 'dark');
-          document.documentElement.setAttribute('data-theme', theme);
-        } catch {
-          document.documentElement.classList.add('dark');
-        }
+          if (saved === 'dark' || saved === 'light') theme = saved;
+        } catch {}
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#081320' : '#FFFFFF');
       })();
     </script>
 

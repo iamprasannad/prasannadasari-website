@@ -67,8 +67,9 @@ function isActive(href: string): boolean {
       <button
         id="pd-theme-toggle"
         type="button"
-        aria-label="Toggle color theme"
-        title="Switch dark / light theme"
+        aria-label="Switch to dark mode"
+        title="Switch to dark mode"
+        aria-pressed="false"
         class="p-2 rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
       >
         <svg class="w-4 h-4 brand-dark-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -124,12 +125,22 @@ function isActive(href: string): boolean {
 <script is:inline>
   (function () {
     const themeBtn = document.getElementById('pd-theme-toggle');
+    function updateThemeButton() {
+      const dark = document.documentElement.classList.contains('dark');
+      const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      themeBtn?.setAttribute('aria-label', label);
+      themeBtn?.setAttribute('title', label);
+      themeBtn?.setAttribute('aria-pressed', String(dark));
+    }
+    updateThemeButton();
     themeBtn?.addEventListener('click', () => {
       const root = document.documentElement;
       const isDark = root.classList.contains('dark');
       const next = isDark ? 'light' : 'dark';
       root.classList.toggle('dark', next === 'dark');
       root.setAttribute('data-theme', next);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#081320' : '#FFFFFF');
+      updateThemeButton();
       try {
         localStorage.setItem('pd_theme', next);
       } catch {}
