@@ -8,7 +8,7 @@ export interface StatItem {
 }
 
 export interface SocialLink {
-  id: 'youtube' | 'linkedin' | 'github' | 'x' | 'instagram' | 'facebook' | 'medium' | 'pinterest' | 'goodreads';
+  id: 'youtube' | 'linkedin' | 'github' | 'x' | 'instagram' | 'facebook' | 'medium' | 'pinterest' | 'goodreads' | 'orcid';
   label: string;
   url: string;
   handle?: string;
@@ -162,6 +162,13 @@ export const siteConfig = {
       label: 'Goodreads',
       url: 'https://www.goodreads.com/user/show/27999821-prasanna-dasari',
       handle: 'Prasanna Dasari',
+      verified: true,
+    },
+    {
+      id: 'orcid',
+      label: 'ORCID',
+      url: 'https://orcid.org/0009-0008-0937-8436',
+      handle: '0009-0008-0937-8436',
       verified: true,
     },
   ] satisfies SocialLink[],
