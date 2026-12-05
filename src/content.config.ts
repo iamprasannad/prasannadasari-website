@@ -272,6 +272,23 @@ const articles = defineCollection({
   }),
 });
 
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    author: z.string().default('Prasanna Dasari'),
+    publicationDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    category: z.enum(ARTICLE_CATEGORIES),
+    tags: z.array(z.string()).default([]),
+    featuredImage: z.string().optional(),
+    imageAlt: z.string().optional(),
+    references: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
+    status: z.enum(['draft', 'published']).default('draft'),
+  }),
+});
+
 const gallery = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/gallery' }),
   schema: z.object({
@@ -295,5 +312,6 @@ export const collections = {
   videos,
   lab,
   articles,
+  blog,
   gallery,
 };

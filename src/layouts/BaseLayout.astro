@@ -92,6 +92,9 @@ const extraSchemas = structuredData
       href={withBase('/rss.xml')}
     />
 
+    <!-- Blog RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title={`${siteConfig.brand.name} Blog`} href={withBase('/blog/rss.xml')} />
+
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content={type} />
     <meta property="og:title" content={pageTitle} />

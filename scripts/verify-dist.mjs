@@ -19,6 +19,8 @@ const requiredFiles = [
   'videos/index.html',
   'lab/index.html',
   'articles/index.html',
+  'blog/index.html',
+  'blog/rss.xml',
   'articles/portable-knowledge-systems/index.html',
   'gallery/index.html',
   'contact/index.html',

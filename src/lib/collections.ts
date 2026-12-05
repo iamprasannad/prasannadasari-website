@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { isPublishedBlogPost } from './blog-publication.mjs';
 
 export async function getPublishedPortfolio(): Promise<CollectionEntry<'portfolio'>[]> {
   const items = await getCollection('portfolio', ({ data }) => data.status === 'published');
@@ -48,4 +49,10 @@ export async function getPublishedArticles(): Promise<CollectionEntry<'articles'
 export async function getPublishedGallery(): Promise<CollectionEntry<'gallery'>[]> {
   const items = await getCollection('gallery', ({ data }) => data.status === 'published');
   return items.sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+}
+
+export async function getPublishedBlog(): Promise<CollectionEntry<'blog'>[]> {
+  const now = Date.now();
+  const items = await getCollection('blog', (entry) => isPublishedBlogPost(entry, now));
+  return items.sort((a, b) => b.data.publicationDate.getTime() - a.data.publicationDate.getTime());
 }

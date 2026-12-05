@@ -14,6 +14,7 @@ export const primaryNav: NavItem[] = [
   { label: 'Video Library', shortLabel: 'Videos', href: '/videos/' },
   { label: 'Innovation Lab', shortLabel: 'Lab', href: '/lab/' },
   { label: 'Articles', href: '/articles/' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Gallery', href: '/gallery/' },
   { label: 'Contact', href: '/contact/' },
 ];

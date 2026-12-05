@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { getPublishedBlog } from '@lib/collections';
+import { canonicalUrl, estimateReadingTime, formatDate, withBase } from '@lib/urls';
+
+export async function getStaticPaths() {
+  return (await getPublishedBlog()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const postUrl = canonicalUrl(withBase(`/blog/${entry.id}/`));
+const image = entry.data.featuredImage;
+const postSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description: entry.data.description,
+  author: { '@type': 'Person', name: entry.data.author, url: canonicalUrl(withBase('/about/')) },
+  datePublished: entry.data.publicationDate.toISOString(),
+  ...(entry.data.updatedDate ? { dateModified: entry.data.updatedDate.toISOString() } : {}),
+  ...(image ? { image: image.startsWith('http') ? image : canonicalUrl(withBase(image)) } : {}),
+  mainEntityOfPage: postUrl,
+  isPartOf: { '@type': 'Blog', url: canonicalUrl(withBase('/blog/')) },
+};
+---
+<BaseLayout title={entry.data.title} description={entry.data.description} image={image} type="article" structuredData={postSchema}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: entry.data.title }]} />
+    <header class="space-y-4 mb-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-teal)]">{entry.data.category} · {estimateReadingTime(entry.body || '')} min read</p>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[var(--text-primary)] leading-tight">{entry.data.title}</h1>
+      <p class="text-lg text-[var(--text-secondary)]">{entry.data.description}</p>
+      <p class="text-sm text-[var(--text-muted)]">By <a href={withBase('/about/')} class="text-[var(--accent-teal)] hover:underline">{entry.data.author}</a> · <time datetime={entry.data.publicationDate.toISOString()}>{formatDate(entry.data.publicationDate)}</time>{entry.data.updatedDate && <> · Updated <time datetime={entry.data.updatedDate.toISOString()}>{formatDate(entry.data.updatedDate)}</time></>}</p>
+    </header>
+    {image && <img src={withBase(image)} alt={entry.data.imageAlt || entry.data.title} class="w-full h-auto rounded-2xl mb-10" />}
+    {headings.length > 0 && (
+      <nav aria-label="On this page" class="pd-card p-6 mb-8">
+        <h2 class="font-semibold text-[var(--text-primary)]">On this page</h2>
+        <ul class="mt-3 space-y-2 text-sm">{headings.filter(h => h.depth === 2 || h.depth === 3).map(h => <li class={h.depth === 3 ? 'pl-4' : ''}><a href={`#${h.slug}`} class="text-[var(--accent-teal)] hover:underline">{h.text}</a></li>)}</ul>
+      </nav>
+    )}
+    <div class="pd-card p-6 sm:p-10 prose-editorial"><Content /></div>
+    {entry.data.references.length > 0 && <section class="pd-card p-6 mt-8"><h2 class="text-lg font-bold text-[var(--text-primary)]">Sources &amp; Further Reading</h2><ul class="mt-3 space-y-2 list-disc pl-5 text-sm">{entry.data.references.map(ref => <li><a href={ref.url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent-teal)] hover:underline">{ref.title} ↗</a></li>)}</ul></section>}
+    <a href={withBase('/blog/')} class="mt-8 inline-flex text-sm font-semibold text-[var(--accent-teal)] hover:underline">← Back to Blog</a>
+  </article>
+</BaseLayout>
