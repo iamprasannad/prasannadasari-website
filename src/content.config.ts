@@ -276,6 +276,7 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title: z.string().min(1),
+    seoTitle: z.string().min(1).optional(),
     description: z.string().min(1),
     author: z.string().default('Prasanna Dasari'),
     publicationDate: z.coerce.date(),

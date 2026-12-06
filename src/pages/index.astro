@@ -16,6 +16,7 @@ import {
   getPublishedGallery,
 } from '@lib/collections';
 import { withBase, formatDate } from '@lib/urls';
+import { formatBlogDate } from '@lib/blog-publication.mjs';
 
 const [
   libraryItems,
@@ -384,7 +385,7 @@ const featuredWork = featuredLabIds.flatMap((id) => labItems.filter((lab) => lab
       <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-teal)]">Blog</p>
       <h2 id="home-blog-heading" class="mt-2 text-2xl font-bold text-[var(--text-primary)]">Ideas &amp; Perspectives</h2>
       <p class="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">{blogItems.length === 0 ? 'A new space for thoughtful explainers and fresh perspectives. The first post is coming soon.' : 'The latest ideas, thoughtful explainers, and fresh perspectives from the Blog.'}</p>
-      {blogItems.length > 0 && <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">{blogItems.slice(0, 3).map(post => <article><p class="text-xs text-[var(--text-muted)]">{formatDate(post.data.publicationDate)}</p><h3 class="mt-2 font-bold text-[var(--text-primary)]"><a href={withBase(`/blog/${post.id}/`)} class="hover:text-[var(--accent-teal)]">{post.data.title}</a></h3><p class="mt-2 text-sm text-[var(--text-secondary)]">{post.data.description}</p></article>)}</div>}
+      {blogItems.length > 0 && <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">{blogItems.slice(0, 3).map(post => <article><p class="text-xs text-[var(--text-muted)]">{formatBlogDate(post.data.publicationDate)}</p><h3 class="mt-2 font-bold text-[var(--text-primary)]"><a href={withBase(`/blog/${post.id}/`)} class="hover:text-[var(--accent-teal)]">{post.data.title}</a></h3><p class="mt-2 text-sm text-[var(--text-secondary)]">{post.data.description}</p></article>)}</div>}
       <a href={withBase('/blog/')} class="mt-5 inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--button-bg)] text-[var(--button-text)] hover:opacity-90 transition">Visit the Blog →</a>
     </section>
 
