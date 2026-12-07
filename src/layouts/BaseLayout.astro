@@ -14,6 +14,8 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  socialDescription?: string;
   type?: 'website' | 'article' | 'book' | 'profile';
   noindex?: boolean;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
@@ -23,6 +25,8 @@ const {
   title,
   description = siteConfig.seo.defaultDescription,
   image = siteConfig.brand.assets.ogDefault,
+  imageAlt,
+  socialDescription = description,
   type = 'website',
   noindex = false,
   structuredData,
@@ -99,18 +103,19 @@ const extraSchemas = structuredData
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content={type} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={socialDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={title || siteConfig.brand.name} />
+    <meta property="og:image:alt" content={imageAlt || title || siteConfig.brand.name} />
     <meta property="og:site_name" content={siteConfig.brand.name} />
     <meta property="og:locale" content={siteConfig.seo.locale} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content={siteConfig.seo.twitterCard} />
     <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={socialDescription} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt || title || siteConfig.brand.name} />
 
     <!-- FOUC-free theme initialization -->
     <script is:inline>

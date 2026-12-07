@@ -33,6 +33,7 @@ export const LIBRARY_CATEGORIES = [
 ] as const;
 
 export const ARTICLE_CATEGORIES = [
+  'Education & Career Development',
   'Technology',
   'Artificial Intelligence',
   'Business',
@@ -279,6 +280,7 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string().min(1),
     seoTitle: z.string().min(1).optional(),
+    socialDescription: z.string().optional(),
     description: z.string().min(1),
     author: z.string().default('Prasanna Dasari'),
     publicationDate: z.coerce.date(),
