@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ShareButtons from '@components/ShareButtons.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { getPublishedBooks } from '@lib/collections';
 import { canonicalUrl, formatDate, withBase } from '@lib/urls';
@@ -105,6 +106,8 @@ const bookSchema = {
         </div>
       </div>
     </header>
+
+    <ShareButtons title={entry.data.title} image={entry.data.coverImage} />
 
     {entry.data.authorsNote && (
       <section class="pd-card p-6">

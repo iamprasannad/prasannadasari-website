@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ShareButtons from '@components/ShareButtons.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { LIBRARY_CATEGORIES } from '../../content.config';
 import { getPublishedLibrary } from '@lib/collections';
@@ -240,6 +241,7 @@ const featured = publications.filter((p) => p.data.featured);
             <a href={paper.url} target="_blank" rel="noopener noreferrer" class="inline-flex px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--button-bg)] text-[var(--button-text)] hover:opacity-90">
               View on SSRN ↗<span class="sr-only">: {paper.title} (opens in a new tab)</span>
             </a>
+            <ShareButtons title={paper.title} url={paper.url} compact />
           </div>
           </div>
         </article>

@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ShareButtons from '@components/ShareButtons.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import ConsentEmbed from '@components/ConsentEmbed.astro';
 import { getPublishedPodcasts } from '@lib/collections';
@@ -61,6 +62,8 @@ const podcastSchema = {
       </p>
       <p class="text-base text-[var(--text-secondary)] leading-relaxed">{entry.data.description}</p>
     </header>
+
+    <ShareButtons title={entry.data.title} image={entry.data.coverImage} />
 
     {entry.data.embedProvider !== 'none' && entry.data.embedProvider !== 'audio' && entry.data.embedUrl && (
       <ConsentEmbed

@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ShareButtons from '@components/ShareButtons.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { getPublishedBlog } from '@lib/collections';
 import { canonicalUrl, estimateReadingTime, withBase } from '@lib/urls';
@@ -36,6 +37,8 @@ const postSchema = {
       <p class="text-lg text-[var(--text-secondary)]">{entry.data.description}</p>
       <p class="text-sm text-[var(--text-muted)]">By <a href={withBase('/about/')} class="text-[var(--accent-teal)] hover:underline">{entry.data.author}</a> · <time datetime={entry.data.publicationDate.toISOString()}>{formatBlogDate(entry.data.publicationDate)}</time>{entry.data.updatedDate && <> · Updated <time datetime={entry.data.updatedDate.toISOString()}>{formatBlogDate(entry.data.updatedDate)}</time></>}</p>
     </header>
+
+    <ShareButtons title={entry.data.title} image={entry.data.featuredImage} />
     {image && <img src={withBase(image)} alt={entry.data.imageAlt || entry.data.title} class="w-full h-auto rounded-2xl mb-10" />}
     {headings.length > 0 && (
       <nav aria-label="On this page" class="pd-card p-6 mb-8">

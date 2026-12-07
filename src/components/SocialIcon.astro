@@ -1,12 +1,12 @@
 ---
 import {
   faYoutube, faLinkedinIn, faGithub, faXTwitter, faInstagram,
-  faFacebookF, faMedium, faPinterestP, faGoodreadsG, faOrcid,
+  faFacebookF, faMedium, faPinterestP, faGoodreadsG, faOrcid, faWhatsapp, faTelegram,
 } from '@fortawesome/free-brands-svg-icons';
 import type { SocialLink } from '@config/site';
 
 interface Props {
-  platform: SocialLink['id'];
+  platform: SocialLink['id'] | 'whatsapp' | 'telegram';
 }
 
 const icons = {
@@ -20,6 +20,8 @@ const icons = {
   pinterest: faPinterestP,
   goodreads: faGoodreadsG,
   orcid: faOrcid,
+  whatsapp: faWhatsapp,
+  telegram: faTelegram,
 };
 const { platform } = Astro.props;
 const [width, height, , , path] = icons[platform].icon;

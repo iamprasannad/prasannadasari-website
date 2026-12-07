@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ShareButtons from '@components/ShareButtons.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import ConsentEmbed from '@components/ConsentEmbed.astro';
 import { VIDEO_CATEGORIES } from '../../content.config';
@@ -73,6 +74,7 @@ const videoSchemas = videos.map((v) => ({
             const embedUrl = `https://www.youtube-nocookie.com/embed/${vid.data.youtubeId}?rel=0`;
             return (
               <article
+                id={`video-${vid.id}`}
                 class="vid-card pd-card p-5 flex flex-col gap-4"
                 data-category={vid.data.category}
                 data-featured={String(vid.data.featured)}
@@ -101,6 +103,7 @@ const videoSchemas = videos.map((v) => ({
                     </details>
                   )}
                 </div>
+                <ShareButtons title={vid.data.title} url={`/videos/#video-${vid.id}`} image={vid.data.thumbnail || `https://i.ytimg.com/vi/${vid.data.youtubeId}/hqdefault.jpg`} compact />
               </article>
             );
           })}

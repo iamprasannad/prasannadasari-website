@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ShareButtons from '@components/ShareButtons.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { GALLERY_CATEGORIES } from '../../content.config';
 import { getPublishedGallery } from '@lib/collections';
@@ -38,7 +39,8 @@ const activeCats = Array.from(new Set(pieces.map((p) => p.data.category)));
     <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
       {pieces.map((piece, idx) => (
         <figure
-          class="gal-item break-inside-avoid pd-card overflow-hidden group cursor-pointer"
+          id={`art-${piece.id}`}
+          class="gal-item break-inside-avoid pd-card overflow-hidden group cursor-pointer scroll-mt-24"
           data-index={idx}
           data-category={piece.data.category}
           data-src={withBase(piece.data.image)}
@@ -62,6 +64,7 @@ const activeCats = Array.from(new Set(pieces.map((p) => p.data.category)));
               <p class="mt-2 text-[11px] text-[var(--text-muted)] opacity-75">{piece.data.attribution}</p>
             </figcaption>
           </button>
+          <div class="px-5"><ShareButtons title={piece.data.title} url={`/gallery/#art-${piece.id}`} image={piece.data.image} compact /></div>
         </figure>
       ))}
     </div>
@@ -138,7 +141,7 @@ const activeCats = Array.from(new Set(pieces.map((p) => p.data.category)));
     }
 
     items.forEach((item) => {
-      item.addEventListener('click', () => {
+      item.querySelector('button')?.addEventListener('click', () => {
         const vis = visibleItems();
         openAt(vis.indexOf(item));
       });

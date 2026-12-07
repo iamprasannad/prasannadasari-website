@@ -1,0 +1,100 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import { buildShareLinks } from '@lib/share-links.mjs';
+import { canonicalUrl, withBase } from '@lib/urls';
+import { siteConfig } from '@config/site';
+
+interface Props {
+  title: string;
+  url?: string;
+  image?: string;
+  compact?: boolean;
+}
+const { title, url, image, compact = false } = Astro.props;
+const shareUrl = url ? new URL(withBase(url), siteConfig.siteUrl).href : canonicalUrl(Astro.url.pathname);
+const imageUrl = new URL(withBase(image || siteConfig.brand.assets.ogDefault), siteConfig.siteUrl);
+const shareImage = /\.svg$/i.test(imageUrl.pathname) ? canonicalUrl(withBase(siteConfig.brand.assets.ogDefault)) : imageUrl.href;
+const links = buildShareLinks({ url: shareUrl, title, image: shareImage });
+const platforms = [
+  { id: 'linkedin', label: 'LinkedIn' },
+  { id: 'facebook', label: 'Facebook' },
+  { id: 'pinterest', label: 'Pinterest' },
+  { id: 'x', label: 'X' },
+  { id: 'whatsapp', label: 'WhatsApp' },
+  { id: 'telegram', label: 'Telegram' },
+] as const;
+const controlClass = `inline-flex items-center justify-center gap-2 ${compact ? 'p-2' : 'px-3 py-2'} min-h-10 min-w-10 rounded-lg border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-teal)] transition-colors`;
+---
+<section class:list={['my-6 border-t border-[var(--border-subtle)] pt-5', { 'text-sm': !compact }]} data-share-bar data-share-url={shareUrl} data-share-title={title} aria-label={`Share ${title}`} data-pagefind-ignore>
+  <p class="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-teal)]">Share this resource</p>
+  <div class="flex flex-wrap gap-2">
+    <button type="button" data-share-copy class={controlClass} title="Copy link" aria-label={`Copy link to ${title}`}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H3V3h12v2" /></svg>
+      <span class:list={{ 'sr-only': compact }}>Copy link</span>
+    </button>
+    {platforms.map(platform => (
+      <a href={links[platform.id]} target="_blank" rel="noopener noreferrer nofollow" class={controlClass} title={`Share on ${platform.label}`} aria-label={`Share ${title} on ${platform.label} (opens in a new tab)`} data-share-platform={platform.id}>
+        <SocialIcon platform={platform.id} />
+        <span class:list={{ 'sr-only': compact }}>{platform.label}</span>
+      </a>
+    ))}
+    <button type="button" data-share-instagram class={controlClass} title="Copy link for Instagram" aria-label={`Copy link to ${title} for Instagram`}>
+      <SocialIcon platform="instagram" /><span class:list={{ 'sr-only': compact }}>Instagram</span>
+    </button>
+    <a href={links.email} class={controlClass} title="Share by email" aria-label={`Share ${title} by email`} data-share-platform="email">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg>
+      <span class:list={{ 'sr-only': compact }}>Email</span>
+    </a>
+    <button type="button" data-share-native hidden class={controlClass} title="More sharing options" aria-label={`More sharing options for ${title}`}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V3m-5 5l5-5 5 5M5 13v8h14v-8" /></svg>
+      <span class:list={{ 'sr-only': compact }}>More</span>
+    </button>
+  </div>
+  <p class="mt-2 text-xs text-[var(--text-muted)]">Instagram: copy the link for a Story or message.</p>
+  <p data-share-status role="status" aria-live="polite" class="mt-2 text-xs text-[var(--accent-teal)]"></p>
+  <label data-share-manual hidden class="mt-3 block text-xs text-[var(--text-secondary)]">
+    Copy this link:
+    <input type="text" readonly value={shareUrl} class="mt-1 w-full rounded-lg p-2 border border-[var(--border-strong)] bg-[var(--bg-primary)] text-[var(--text-primary)]" />
+  </label>
+</section>
+
+<script>
+  import { shareWithDevice } from '@lib/share-links.mjs';
+
+  document.querySelectorAll<HTMLElement>('[data-share-bar]').forEach(root => {
+    const url = root.dataset.shareUrl || '';
+    const title = root.dataset.shareTitle || '';
+    const status = root.querySelector<HTMLElement>('[data-share-status]');
+    const manual = root.querySelector<HTMLElement>('[data-share-manual]');
+    const notify = (message: string) => { if (status) status.textContent = message; };
+    const showManual = () => {
+      if (manual) manual.hidden = false;
+      const input = manual?.querySelector('input');
+      input?.focus();
+      input?.select();
+      notify('Automatic copying is unavailable. Select and copy the link below.');
+    };
+    const copy = async (instagram = false) => {
+      try {
+        await navigator.clipboard.writeText(url);
+        if (manual) manual.hidden = true;
+        notify(instagram ? 'Link copied. Paste it into an Instagram Story link sticker or message.' : 'Link copied.');
+      } catch { showManual(); }
+    };
+    root.querySelector('[data-share-copy]')?.addEventListener('click', () => copy());
+    root.querySelector('[data-share-instagram]')?.addEventListener('click', () => copy(true));
+    const native = root.querySelector<HTMLButtonElement>('[data-share-native]');
+    if (native && typeof navigator.share === 'function') {
+      native.hidden = false;
+      native.addEventListener('click', async () => {
+        const result = await shareWithDevice({ title, url }, navigator);
+        if (result === 'unavailable') showManual();
+        else notify(result === 'cancelled' ? 'Sharing cancelled.' : 'Shared using your device.');
+      });
+    }
+  });
+</script>
+
+<style>
+  [data-share-native][hidden], [data-share-manual][hidden] { display: none !important; }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ShareButtons from '@components/ShareButtons.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { getPublishedLab } from '@lib/collections';
 import { canonicalUrl, withBase } from '@lib/urls';
@@ -80,6 +81,8 @@ const appSchema = {
         </div>
       </div>
     </header>
+
+    <ShareButtons title={entry.data.name} image={entry.data.coverImage} />
 
     {entry.data.liveUrl && entry.data.allowIframeEmbed && (
       <section class="pd-card p-5 space-y-3">

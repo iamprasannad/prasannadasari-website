@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import QRCode from 'qrcode';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ShareButtons from '@components/ShareButtons.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import PdfReader from '@components/PdfReader.astro';
 import ReleaseStats from '@components/ReleaseStats.astro';
@@ -160,20 +161,6 @@ const docSchema = {
             Download PDF ({entry.data.fileSize})
           </a>
           <button
-            id="share-pub-btn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] transition"
-          >
-            Share
-          </button>
-          <button
-            id="copy-link-btn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] transition"
-          >
-            Copy Link
-          </button>
-          <button
             id="copy-citation-btn"
             type="button"
             class="px-4 py-2.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] transition"
@@ -184,6 +171,8 @@ const docSchema = {
         <p id="pub-action-feedback" role="status" class="text-xs text-[var(--accent-teal)] h-4"></p>
       </div>
     </header>
+
+    <ShareButtons title={entry.data.title} image={entry.data.coverImage} />
 
     <!-- Online PDF Reader -->
     <PdfReader
@@ -273,7 +262,6 @@ const docSchema = {
     if (!root) return;
     const pubId = root.getAttribute('data-pub-id') || '';
     const pubTitle = root.getAttribute('data-pub-title') || '';
-    const pubUrl = root.getAttribute('data-pub-url') || window.location.href;
     const citation = root.getAttribute('data-citation') || '';
     const feedback = document.getElementById('pub-action-feedback');
 
@@ -301,16 +289,6 @@ const docSchema = {
       document.getElementById('pdf-open-btn')?.click();
     });
 
-    document.getElementById('copy-link-btn')?.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(pubUrl);
-        notify('Publication link copied to clipboard.');
-        fireGA('share_click', { method: 'copy_link' });
-      } catch {
-        notify('Copy not supported in this browser.');
-      }
-    });
-
     document.getElementById('copy-citation-btn')?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(citation);
@@ -321,18 +299,5 @@ const docSchema = {
       }
     });
 
-    document.getElementById('share-pub-btn')?.addEventListener('click', async () => {
-      fireGA('share_click', { method: 'native_share' });
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: pubTitle, url: pubUrl });
-        } catch {}
-      } else {
-        try {
-          await navigator.clipboard.writeText(pubUrl);
-          notify('Share link copied to clipboard.');
-        } catch {}
-      }
-    });
   })();
 </script>

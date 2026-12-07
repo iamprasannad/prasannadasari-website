@@ -72,6 +72,7 @@ collectHtml(distDir);
 
 let brokenLinks = 0;
 let restrictedHits = 0;
+let sharingErrors = 0;
 const approvals = loadPublicationApprovals(process.cwd());
 const allowedHtml = approvedHtmlPaths(approvals);
 const changedAssets = verifyApprovedAssets(distDir, approvals);
@@ -85,6 +86,13 @@ const imageRe = /<img\b[^>]*\bsrc="(\/[^"#?]*)(?:[?#][^"]*)?"/g;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const relativeHtml = path.relative(distDir, file).split(path.sep).join('/');
+  if (/^(library|books|articles|blog|lab|podcasts|portfolio)\/.+\/index\.html$/.test(relativeHtml)) {
+    const expectedControls = ['data-share-bar', 'data-share-copy', 'data-share-instagram', ...['linkedin', 'facebook', 'pinterest', 'x', 'whatsapp', 'telegram', 'email'].map(id => `data-share-platform="${id}"`)];
+    if (expectedControls.some(control => !html.includes(control))) {
+      console.error(`[verify-dist] Resource sharing controls missing in ${relativeHtml}`);
+      sharingErrors++;
+    }
+  }
   if (/delimitation/i.test(html) && (!allowedHtml.has(relativeHtml) || changedAssets.length > 0)) {
     console.error(`[verify-dist] RESTRICTED CONTENT HIT in ${path.relative(distDir, file)}`);
     restrictedHits++;
@@ -112,9 +120,9 @@ for (const file of htmlFiles) {
 }
 
 console.log(
-  `[verify-dist] Checked ${htmlFiles.length} HTML files, ${requiredFiles.length} required artifacts. Missing=${missing}, BrokenLinks=${brokenLinks}, RestrictedHits=${restrictedHits}`
+  `[verify-dist] Checked ${htmlFiles.length} HTML files, ${requiredFiles.length} required artifacts. Missing=${missing}, BrokenLinks=${brokenLinks}, RestrictedHits=${restrictedHits}, SharingErrors=${sharingErrors}`
 );
 
-if (missing > 0 || brokenLinks > 0 || restrictedHits > 0) {
+if (missing > 0 || brokenLinks > 0 || restrictedHits > 0 || sharingErrors > 0) {
   process.exit(1);
 }

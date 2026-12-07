@@ -30,7 +30,8 @@ const {
 
 const pageTitle = title ? `${title} · ${siteConfig.brand.name}` : siteConfig.seo.defaultTitle;
 const canonical = canonicalUrl(Astro.url.pathname);
-const ogImage = image.startsWith('http') ? image : canonicalUrl(withBase(image));
+const requestedImage = image.startsWith('http') ? image : canonicalUrl(withBase(image));
+const ogImage = /\.svg$/i.test(new URL(requestedImage).pathname) ? canonicalUrl(withBase(siteConfig.brand.assets.ogDefault)) : requestedImage;
 const gaId = siteConfig.analytics.ga4MeasurementId;
 const gscToken = siteConfig.analytics.gscVerificationToken;
 const verifiedSocialUrls = getVerifiedSocials().map((s) => s.url);
@@ -101,6 +102,7 @@ const extraSchemas = structuredData
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={title || siteConfig.brand.name} />
     <meta property="og:site_name" content={siteConfig.brand.name} />
     <meta property="og:locale" content={siteConfig.seo.locale} />
 

@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ShareButtons from '@components/ShareButtons.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { getPublishedPortfolio } from '@lib/collections';
 import { withBase } from '@lib/urls';
@@ -39,6 +40,8 @@ const related = allItems.filter((item) => entry.data.relatedSlugs.includes(item.
         <img src={withBase(entry.data.coverImage)} alt={entry.data.title} class="w-full h-auto object-cover" />
       </div>
     </header>
+
+    <ShareButtons title={entry.data.title} image={entry.data.coverImage} />
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
       <div class="pd-card p-5">
