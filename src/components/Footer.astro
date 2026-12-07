@@ -1,13 +1,12 @@
 ---
 import BrandLogo from './BrandLogo.astro';
 import BrandSignature from './BrandSignature.astro';
-import SocialIcon from './SocialIcon.astro';
-import { siteConfig, getVerifiedSocials } from '@config/site';
+import FollowLinks from './FollowLinks.astro';
+import { siteConfig } from '@config/site';
 import { primaryNav, legalNav } from '@config/navigation';
 import { withBase } from '@lib/urls';
 
 const year = new Date().getFullYear();
-const socials = getVerifiedSocials();
 ---
 
 <footer class="mt-auto border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
@@ -99,28 +98,10 @@ const socials = getVerifiedSocials();
           </li>
         </ul>
 
-        {socials.length > 0 && (
-          <div class="pt-3">
-            <h3 class="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)] mb-2">
-              Connect
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              {socials.map((s) => (
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-2.5 py-2 rounded-md text-xs border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] transition-colors"
-                >
-                  <SocialIcon platform={s.id} />
-                  {s.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </div>
+
+    <section class="py-6 border-b border-[var(--border-subtle)]" aria-label="Follow me on social media"><h2 class="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-teal)]">Follow me</h2><FollowLinks /></section>
 
     <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
       <p>

@@ -22,7 +22,6 @@ const requiredFiles = [
   'blog/index.html',
   'blog/rss.xml',
   'articles/portable-knowledge-systems/index.html',
-  'gallery/index.html',
   'contact/index.html',
   'search/index.html',
   'privacy-policy/index.html',

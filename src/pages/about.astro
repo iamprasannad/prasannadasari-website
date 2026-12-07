@@ -2,16 +2,15 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import BrandSignature from '@components/BrandSignature.astro';
-import SocialIcon from '@components/SocialIcon.astro';
+import FollowLinks from '@components/FollowLinks.astro';
 import BrandLogo from '@components/BrandLogo.astro';
-import { siteConfig, getVerifiedSocials } from '@config/site';
+import { siteConfig } from '@config/site';
 import { aboutConfig } from '@config/about';
 import { withBase } from '@lib/urls';
 
 const verifiedTimeline = aboutConfig.careerTimeline.filter((t) => t.verified);
 const verifiedEducation = aboutConfig.education.filter((e) => e.verified);
 const verifiedCertifications = aboutConfig.certifications.filter((c) => c.verified);
-const verifiedSocials = getVerifiedSocials();
 const hasPhoto = Boolean(siteConfig.profile.photoUrl);
 const hasResume = Boolean(siteConfig.profile.resumeUrl);
 ---
@@ -51,17 +50,7 @@ const hasResume = Boolean(siteConfig.profile.resumeUrl);
               {siteConfig.profile.resumeLabel}
             </a>
           )}
-          {verifiedSocials.map((social) => (
-            <a
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] transition"
-            >
-              <SocialIcon platform={social.id} />
-              {social.label}
-            </a>
-          ))}
+          <FollowLinks />
         </div>
       </div>
 
