@@ -50,7 +50,7 @@ const bookSchema = {
 
     <header class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
       <div class="md:col-span-4 pd-card p-3">
-        <img src={withBase(entry.data.coverImage)} alt={entry.data.title} class="w-full rounded-xl object-cover aspect-[4/5]" />
+        <img src={withBase(entry.data.coverImage)} alt={entry.data.title} class="w-full h-auto rounded-xl object-contain" />
       </div>
       <div class="md:col-span-8 space-y-4">
         <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
