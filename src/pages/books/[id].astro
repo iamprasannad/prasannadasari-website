@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, allBooks } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const related = allBooks.filter((b) => entry.data.relatedSlugs.includes(b.id));
 
 const bookSchema = {
@@ -84,6 +84,9 @@ const bookSchema = {
         </dl>
 
         <div class="flex flex-wrap gap-3 pt-2">
+          {entry.data.epubDownloadUrl && <a href={withBase(entry.data.epubDownloadUrl)} download class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--button-bg)] text-[var(--button-text)]">Download EPUB</a>}
+          {entry.data.pdfDownloadUrl && <a href={withBase(entry.data.pdfDownloadUrl)} download class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border-strong)] text-[var(--text-primary)]">Download PDF</a>}
+          {entry.data.epubDownloadUrl && <a href="#book-full-text" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-[var(--accent-teal)] border border-[var(--border-strong)]">Read Online ↓</a>}
           {entry.data.freeDownloadUrl && (
             <a
               href={withBase(entry.data.freeDownloadUrl)}
@@ -123,7 +126,8 @@ const bookSchema = {
       </section>
     )}
 
-    <div class="pd-card p-6 sm:p-8 prose-editorial">
+    <div id="book-full-text" class="pd-card p-6 sm:p-8 prose-editorial scroll-mt-24">
+      {entry.data.epubDownloadUrl && <nav aria-label="Book contents"><h2>Contents</h2><ol>{headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>}
       <Content />
     </div>
 

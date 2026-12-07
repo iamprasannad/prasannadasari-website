@@ -168,6 +168,8 @@ const books = defineCollection({
       .array(z.object({ label: z.string(), url: z.string() }))
       .default([]),
     freeDownloadUrl: z.string().optional(),
+    epubDownloadUrl: z.string().optional(),
+    pdfDownloadUrl: z.string().optional(),
     authorsNote: z.string().optional(),
     relatedSlugs: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
