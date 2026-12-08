@@ -195,7 +195,7 @@ export const siteConfig = {
 
   // Analytics & Search Console (Section 20: Disabled cleanly until configured)
   analytics: {
-    ga4MeasurementId: (import.meta.env?.PUBLIC_GA4_MEASUREMENT_ID as string | undefined) || '',
+    ga4MeasurementId: (import.meta.env?.PUBLIC_GA4_MEASUREMENT_ID as string | undefined) || 'G-0HKDW9812W',
     gscVerificationToken: (import.meta.env?.PUBLIC_GSC_VERIFICATION as string | undefined) || '',
   },
 
