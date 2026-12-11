@@ -3,6 +3,7 @@ name: "PD Aeroverse"
 tagline: "Interactive 3D Flight & Aerodynamics Explorer"
 description: "A 3D aerospace and flight simulation prototype built with React Three Fiber, exploring aerodynamics and visual telemetry."
 coverImage: "/covers/lab-aeroverse.svg?v=2"
+liveUrl: "https://iamprasannad.github.io/PD-AeroVerse/"
 githubUrl: "https://github.com/iamprasannad/PD-AeroVerse"
 techStack:
   - "React"
