@@ -3,6 +3,7 @@ name: "Colorverse Lab"
 tagline: "Color Theory, Harmonies & Visual Spectrum Studio"
 description: "An interactive studio for experimenting with color spaces, palettes, contrast relationships, and visual perception."
 coverImage: "/covers/lab-colorverse.svg?v=2"
+githubUrl: "https://github.com/iamprasannad/colorverse"
 techStack:
   - "React"
   - "TypeScript"

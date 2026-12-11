@@ -71,11 +71,12 @@ const appSchema = {
           {entry.data.githubUrl && (
             <a
               href={entry.data.githubUrl}
+              aria-label={`View ${entry.data.name} on GitHub (opens in a new tab)`}
               target="_blank"
               rel="noopener noreferrer"
               class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition"
             >
-              View Repository ↗
+              View on GitHub ↗
             </a>
           )}
         </div>

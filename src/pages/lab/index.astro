@@ -79,6 +79,9 @@ const projects = await getPublishedLab();
               {proj.data.liveUrl && (
                 <a href={proj.data.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Launch ${proj.data.name} (opens in a new tab)`} class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--button-bg)] text-[var(--button-text)] hover:opacity-90">Launch App ↗</a>
               )}
+              {proj.data.githubUrl && (
+                <a href={proj.data.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${proj.data.name} on GitHub (opens in a new tab)`} class="inline-flex px-4 py-2 rounded-xl text-sm font-semibold border border-[var(--border-strong)] text-[var(--accent-teal)] hover:bg-[var(--bg-subtle)]">View on GitHub ↗</a>
+              )}
               <a href={withBase(`/lab/${proj.id}/`)} class="text-xs font-semibold text-[var(--accent-teal)] whitespace-nowrap">Project details →</a>
             </div>
           </div>

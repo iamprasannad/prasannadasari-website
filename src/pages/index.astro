@@ -234,7 +234,10 @@ const featuredWork = featuredLabIds.flatMap((id) => labItems.filter((lab) => lab
                     Launch App ↗
                   </a>
                 )}
-                <a href={withBase(`/lab/${item.id}/`)} class="text-sm font-semibold text-[var(--accent-teal)]">Project details →</a>
+                {item.data.githubUrl && (
+                <a href={item.data.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${item.data.name} on GitHub (opens in a new tab)`} class="inline-flex px-4 py-2 rounded-xl text-sm font-semibold border border-[var(--border-strong)] text-[var(--accent-teal)] hover:bg-[var(--bg-subtle)]">View on GitHub ↗</a>
+              )}
+              <a href={withBase(`/lab/${item.id}/`)} class="text-sm font-semibold text-[var(--accent-teal)]">Project details →</a>
               </div>
             </div>
           </article>
