@@ -33,6 +33,7 @@ export const LIBRARY_CATEGORIES = [
 ] as const;
 
 export const ARTICLE_CATEGORIES = [
+  'Entertainment & Pop Culture',
   'Education & Career Development',
   'Technology',
   'Artificial Intelligence',

@@ -1,0 +1,100 @@
+---
+import characters from '../data/marvel-characters.json';
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const colors = ['Black','White','Red','Blue','Green','Yellow','Gold','Silver','Purple','Pink','Orange','Brown','Grey'];
+const palette: Record<string,string> = {black:'#20232b',white:'#ffffff',red:'#c83246',blue:'#2563a6',green:'#25835f',yellow:'#f3cd48',gold:'#c7a34c',silver:'#b7c1cc',purple:'#8055a6',pink:'#df84b8',orange:'#df873d',brown:'#856047',grey:'#818b98',gray:'#818b98',cyan:'#30b7c7',burgundy:'#7b3049',beige:'#dccca9',khaki:'#9e9c6b',cream:'#f4ead1'};
+---
+<section class="character-explorer" aria-label="Marvel character explorer" data-character-explorer>
+  <div class="explorer-controls" hidden>
+    <label for="marvel-search">Find a character, power or symbol
+      <input id="marvel-search" type="search" placeholder="Try Spider-Man, telepathy or crescent…" autocomplete="off" />
+    </label>
+    <div class="filter-row">
+      <label for="marvel-color">Costume / appearance colour
+        <select id="marvel-color"><option value="">All colours</option>{colors.map(color=><option value={color.toLowerCase()}>{color}</option>)}</select>
+      </label>
+      <button type="button" data-reset>Reset filters</button>
+    </div>
+    <div class="alphabet" role="group" aria-label="Filter by first letter">
+      <button type="button" data-letter="" aria-pressed="true">All</button>
+      {alphabet.map(letter=><button type="button" data-letter={letter} aria-pressed="false">{letter}</button>)}
+    </div>
+  </div>
+  <p class="results" role="status" aria-live="polite" aria-atomic="true" data-result-count>{characters.length} entries · A–Z</p>
+  <p class="explorer-hint">Open any card for identity, abilities, appearance colours and a signature symbol. Names are sorted alphabetically; some entries are shared identities or aliases.</p>
+  <div class="character-grid">
+    {characters.map(([name,identity,colors,symbol])=>(
+      <details class="character-card" data-character data-letter={name[0].toUpperCase()} data-search={[name,identity,colors,symbol].join(' ').toLowerCase()} data-colors={colors.toLowerCase()}>
+        <summary><span class="character-name">{name}</span><span class="character-preview">{colors}</span></summary>
+        <div class="character-body">
+          <dl>
+            <dt>Identity &amp; abilities</dt><dd>{identity}</dd>
+            <dt>Costume / appearance colours</dt><dd>{colors}</dd>
+          </dl>
+          <div class="swatches" aria-hidden="true">{colors.split(',').map(color=>{
+            const key=Object.keys(palette).find(key=>new RegExp(`\\b${key}\\b`,'i').test(color));
+            return key && <span style={`background:${palette[key]}`} />;
+          })}</div>
+          <dl><dt>Signature symbol or visual motif</dt><dd>{symbol}</dd></dl>
+        </div>
+      </details>
+    ))}
+  </div>
+  <p data-empty hidden>No characters match these filters. Try another name, colour or letter.</p>
+  <noscript><p>JavaScript is off. All entries remain available below; open a card or use your browser’s Find command.</p></noscript>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-character-explorer]');
+  if (root) {
+    const search = root.querySelector<HTMLInputElement>('#marvel-search')!;
+    const color = root.querySelector<HTMLSelectElement>('#marvel-color')!;
+    const cards = [...root.querySelectorAll<HTMLDetailsElement>('[data-character]')];
+    const letters = [...root.querySelectorAll<HTMLButtonElement>('button[data-letter]')];
+    let selectedLetter = '';
+    function update() {
+      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let count = 0;
+      cards.forEach(card => {
+        const visible = (!selectedLetter || card.dataset.letter === selectedLetter)
+          && (!color.value || (card.dataset.colors || '').includes(color.value))
+          && terms.every(term => (card.dataset.search || '').includes(term));
+        card.hidden = !visible;
+        if (visible) count++;
+      });
+      root!.querySelector('[data-result-count]')!.textContent = `${count} of ${cards.length} entries${selectedLetter ? ` · ${selectedLetter}` : ' · A–Z'}`;
+      root!.querySelector<HTMLElement>('[data-empty]')!.hidden = count > 0;
+      letters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.letter===selectedLetter)));
+    }
+    letters.forEach(button=>button.addEventListener('click',()=>{selectedLetter=button.dataset.letter || '';update();}));
+    search.addEventListener('input',update);
+    color.addEventListener('change',update);
+    root.querySelector('[data-reset]')!.addEventListener('click',()=>{search.value='';color.value='';selectedLetter='';update();});
+    root.querySelector<HTMLElement>('.explorer-controls')!.hidden=false;
+    update();
+  }
+</script>
+
+<style>
+  .character-explorer{font-family:var(--font-sans);font-size:.95rem;line-height:1.6;margin:1.5rem 0;color:var(--text-primary)}
+  .explorer-controls{padding:1.15rem;border:1px solid var(--border-strong);border-radius:1rem;background:var(--bg-subtle)}
+  label{display:block;font-size:.82rem;font-weight:600}
+  input,select{display:block;width:100%;min-width:0;margin-top:.4rem;padding:.75rem;border:1px solid var(--border-strong);border-radius:.65rem;background:var(--bg-primary);color:var(--text-primary);font:inherit;font-size:1rem}
+  .filter-row{display:flex;align-items:end;gap:1rem;margin-top:1rem;flex-wrap:wrap}.filter-row label{flex:1;min-width:150px}
+  button{border:1px solid var(--border-strong);border-radius:.5rem;padding:.6rem .8rem;min-height:44px;background:var(--bg-primary);color:var(--accent-teal);font:inherit;font-size:.85rem;cursor:pointer}
+  button[aria-pressed=true]{background:var(--button-bg);color:var(--button-text)}
+  .alphabet{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}.alphabet button{min-width:38px;padding:.45rem}
+  :is(button,input,select,summary):focus-visible{outline:3px solid var(--accent-teal);outline-offset:3px}
+  .character-explorer .results{margin:1rem 0 .35rem;font-weight:700;color:var(--accent-teal)}
+  .character-explorer .explorer-hint{font-size:.85rem;color:var(--text-muted);margin-bottom:1rem}
+  .character-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start}
+  .character-card{border:1px solid var(--border-subtle);border-radius:.8rem;background:var(--bg-primary);overflow:hidden;min-width:0}
+  summary{padding:1rem;cursor:pointer;overflow-wrap:anywhere}summary::marker{color:var(--accent-teal)}
+  .character-name{font-family:var(--font-display);font-weight:700;color:var(--accent-teal)}
+  .character-preview{display:block;font-size:.78rem;color:var(--text-muted);margin-top:.25rem}
+  .character-body{padding:0 1rem 1rem;border-top:1px solid var(--border-subtle);overflow-wrap:anywhere}
+  dt{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);margin-top:.85rem;font-weight:700}dd{margin:.2rem 0 0;font-size:.88rem}
+  .swatches{display:flex;gap:.4rem;margin:.65rem 0}.swatches span{width:24px;height:24px;border-radius:50%;border:1px solid #818b98}
+  [hidden]{display:none!important}
+  @media(max-width:540px){.character-grid{grid-template-columns:1fr}.explorer-controls{padding:.85rem}.alphabet{gap:.3rem}.alphabet button{min-width:36px}.filter-row{gap:.6rem}}
+</style>
