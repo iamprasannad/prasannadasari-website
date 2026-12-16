@@ -4,6 +4,7 @@ import HeroBackground from '@components/HeroBackground.astro';
 import BrandLogo from '@components/BrandLogo.astro';
 import BrandSignature from '@components/BrandSignature.astro';
 import FollowLinks from '@components/FollowLinks.astro';
+import CausesSection from '@components/CausesSection.astro';
 import { siteConfig, getVerifiedStats } from '@config/site';
 import {
   getPublishedLibrary,
@@ -244,6 +245,8 @@ const featuredWork = featuredLabIds.flatMap((id) => labItems.filter((lab) => lab
         ))}
       </div>
     </div>
+
+    <CausesSection />
 
     <!-- Latest Publications (PD Knowledge Library) -->
     <div>
