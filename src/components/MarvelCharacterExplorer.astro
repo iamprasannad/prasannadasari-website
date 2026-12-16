@@ -1,8 +1,9 @@
 ---
 import characters from '../data/marvel-characters.json';
+import artwork from '../data/marvel-artwork.json';
+const portraits: Record<string, {image:string;source:string;credit:string;width?:number;height?:number;note?:string}> = artwork;
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const colors = ['Black','White','Red','Blue','Green','Yellow','Gold','Silver','Purple','Pink','Orange','Brown','Grey'];
-const palette: Record<string,string> = {black:'#20232b',white:'#ffffff',red:'#c83246',blue:'#2563a6',green:'#25835f',yellow:'#f3cd48',gold:'#c7a34c',silver:'#b7c1cc',purple:'#8055a6',pink:'#df84b8',orange:'#df873d',brown:'#856047',grey:'#818b98',gray:'#818b98',cyan:'#30b7c7',burgundy:'#7b3049',beige:'#dccca9',khaki:'#9e9c6b',cream:'#f4ead1'};
 ---
 <section class="character-explorer" aria-label="Marvel character explorer" data-character-explorer>
   <div class="explorer-controls" hidden>
@@ -22,20 +23,22 @@ const palette: Record<string,string> = {black:'#20232b',white:'#ffffff',red:'#c8
   </div>
   <p class="results" role="status" aria-live="polite" aria-atomic="true" data-result-count>{characters.length} entries · A–Z</p>
   <p class="explorer-hint">Open any card for identity, abilities, appearance colours and a signature symbol. Names are sorted alphabetically; some entries are shared identities or aliases.</p>
+  <p class="artwork-credit">Character artwork © <a href="https://www.marvel.com/characters" target="_blank" rel="noopener noreferrer">Marvel</a>. Each card includes its image source. Independent fan-made guide.</p>
   <div class="character-grid">
     {characters.map(([name,identity,colors,symbol])=>(
       <details class="character-card" data-character data-letter={name[0].toUpperCase()} data-search={[name,identity,colors,symbol].join(' ').toLowerCase()} data-colors={colors.toLowerCase()}>
-        <summary><span class="character-name">{name}</span><span class="character-preview">{colors}</span></summary>
+        <summary>
+          <span class="portrait"><img src={portraits[name].image} alt={`${name} — Marvel character artwork`} width={portraits[name].width} height={portraits[name].height} loading="lazy" decoding="async" /><span class="portrait-credit">© Marvel</span></span>
+          <span class="card-heading"><span class="character-name">{name}</span><span class="character-preview">Identity, powers &amp; costume <span aria-hidden="true">↗</span></span></span>
+        </summary>
         <div class="character-body">
           <dl>
             <dt>Identity &amp; abilities</dt><dd>{identity}</dd>
             <dt>Costume / appearance colours</dt><dd>{colors}</dd>
           </dl>
-          <div class="swatches" aria-hidden="true">{colors.split(',').map(color=>{
-            const key=Object.keys(palette).find(key=>new RegExp(`\\b${key}\\b`,'i').test(color));
-            return key && <span style={`background:${palette[key]}`} />;
-          })}</div>
           <dl><dt>Signature symbol or visual motif</dt><dd>{symbol}</dd></dl>
+          {portraits[name].note && <p class="version-note">{portraits[name].note}.</p>}
+          <p class="source-credit">{portraits[name].credit}. <a href={portraits[name].source} target="_blank" rel="noopener noreferrer">Image source for {name} <span aria-hidden="true">↗</span></a></p>
         </div>
       </details>
     ))}
@@ -89,12 +92,18 @@ const palette: Record<string,string> = {black:'#20232b',white:'#ffffff',red:'#c8
   .character-explorer .explorer-hint{font-size:.85rem;color:var(--text-muted);margin-bottom:1rem}
   .character-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start}
   .character-card{border:1px solid var(--border-subtle);border-radius:.8rem;background:var(--bg-primary);overflow:hidden;min-width:0}
-  summary{padding:1rem;cursor:pointer;overflow-wrap:anywhere}summary::marker{color:var(--accent-teal)}
+  summary{padding:0;cursor:pointer;overflow-wrap:anywhere;list-style:none}summary::-webkit-details-marker{display:none}
+  .portrait{display:block;position:relative;aspect-ratio:4/3;background:#eef1f2;overflow:hidden}
+  .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;margin:0;transition:transform .2s ease}
+  .portrait-credit{position:absolute;bottom:.4rem;right:.4rem;padding:.1rem .4rem;border-radius:.2rem;background:#091b25d9;color:#fff;font-size:.65rem;line-height:1.5}
+  .card-heading{display:block;padding:.9rem 1rem 1rem}.character-card:hover{border-color:var(--accent-teal)}
+  .character-card[open] .character-preview span{display:inline-block;transform:rotate(90deg)}
+  .character-explorer .artwork-credit,.character-explorer .source-credit,.character-explorer .version-note{font-size:.75rem;line-height:1.6;color:var(--text-muted);margin:.8rem 0}
+  .artwork-credit a,.source-credit a{color:var(--accent-teal);text-decoration:underline;text-underline-offset:3px}
   .character-name{font-family:var(--font-display);font-weight:700;color:var(--accent-teal)}
   .character-preview{display:block;font-size:.78rem;color:var(--text-muted);margin-top:.25rem}
   .character-body{padding:0 1rem 1rem;border-top:1px solid var(--border-subtle);overflow-wrap:anywhere}
   dt{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);margin-top:.85rem;font-weight:700}dd{margin:.2rem 0 0;font-size:.88rem}
-  .swatches{display:flex;gap:.4rem;margin:.65rem 0}.swatches span{width:24px;height:24px;border-radius:50%;border:1px solid #818b98}
   [hidden]{display:none!important}
   @media(max-width:540px){.character-grid{grid-template-columns:1fr}.explorer-controls{padding:.85rem}.alphabet{gap:.3rem}.alphabet button{min-width:36px}.filter-row{gap:.6rem}}
 </style>

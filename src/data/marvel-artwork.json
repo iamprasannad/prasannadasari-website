@@ -1,0 +1,2287 @@
+{
+  "Abomination": {
+    "original": "https://cdn.marvel.com/content/1x/348abm_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/abomination",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/abomination.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Absorbing Man": {
+    "original": "https://cdn.marvel.com/content/1x/absorbingman_head.webp",
+    "source": "https://www.marvel.com/characters/absorbing-man",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/absorbing-man.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Adam Warlock": {
+    "original": "https://cdn.marvel.com/content/1x/102mag_com_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/adam-warlock",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/adam-warlock.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Aero": {
+    "original": "https://cdn.marvel.com/content/1x/428all_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/aero-lei-ling",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/aero.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Agatha Harkness": {
+    "original": "https://cdn.marvel.com/content/1x/875aga_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/agatha-harkness",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/agatha-harkness.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Agent Carter": {
+    "original": "https://cdn.marvel.com/content/1x/158peg_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/peggy-carter",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/agent-carter.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Agent Coulson": {
+    "original": "https://cdn.marvel.com/content/1x/047phc_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/phil-coulson",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/agent-coulson.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ajak": {
+    "original": "https://cdn.marvel.com/content/1x/445ajk_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/ajak",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ajak.webp",
+    "width": 440,
+    "height": 500
+  },
+  "America Chavez": {
+    "original": "https://cdn.marvel.com/content/1x/054mac_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/miss-america-america-chavez",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/america-chavez.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ancient One": {
+    "original": "https://cdn.marvel.com/content/1x/318anc_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/ancient-one",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ancient-one.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Angel": {
+    "original": "https://cdn.marvel.com/content/1x/398ang_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/angel-warren-worthington-iii",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/angel.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Angela": {
+    "original": "https://cdn.marvel.com/content/1x/470aao_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/angela-aldrif-odinsdottir",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/angela.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Annihilus": {
+    "original": "https://cdn.marvel.com/content/1x/200anh_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/annihilus",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/annihilus.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ant-Man": {
+    "original": "https://cdn.marvel.com/content/1x/010ant_ons_crd_05.webp",
+    "source": "https://www.marvel.com/characters/ant-man-scott-lang",
+    "credit": "Character artwork © Marvel",
+    "note": "Scott Lang shown",
+    "image": "/characters/marvel/ant-man.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Apocalypse": {
+    "original": "https://cdn.marvel.com/content/1x/apocalypse_head.webp",
+    "source": "https://www.marvel.com/characters/apocalypse-en-sabah-nur",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/apocalypse.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Arcade": {
+    "original": "https://cdn.marvel.com/content/1x/1193arc_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/arcade",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/arcade.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ares": {
+    "original": "https://cdn.marvel.com/content/1x/ares%28olympian%29_head.webp",
+    "source": "https://www.marvel.com/characters/ares",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ares.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Armor": {
+    "original": "https://cdn.marvel.com/content/1x/0_31f7.webp",
+    "source": "https://www.marvel.com/characters/armor-hisako-ichiki",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/armor.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Arnim Zola": {
+    "original": "https://cdn.marvel.com/content/1x/1243azl_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/arnim-zola",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/arnim-zola.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Attuma": {
+    "original": "https://cdn.marvel.com/content/1x/486att_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/attuma",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/attuma.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Aurora": {
+    "original": "https://cdn.marvel.com/content/1x/auroramarvelpic.webp",
+    "source": "https://www.marvel.com/characters/aurora",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/aurora.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Azazel": {
+    "original": "https://cdn.marvel.com/content/1x/azazel442.webp",
+    "source": "https://www.marvel.com/characters/azazel",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/azazel.webp",
+    "width": 221,
+    "height": 280
+  },
+  "Balder": {
+    "original": "https://cdn.marvel.com/content/1x/balder.webp",
+    "source": "https://www.marvel.com/characters/balder",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/balder.webp",
+    "width": 221,
+    "height": 212
+  },
+  "Banshee": {
+    "original": "https://cdn.marvel.com/content/1x/1105bsh_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/banshee",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/banshee.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Baron Mordo": {
+    "original": "https://cdn.marvel.com/content/1x/469mdo_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/baron-mordo-karl-mordo",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/baron-mordo.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Baron Strucker": {
+    "original": "https://cdn.marvel.com/content/1x/baron_strucker.webp",
+    "source": "https://www.marvel.com/characters/baron-strucker",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/baron-strucker.webp",
+    "width": 226,
+    "height": 273
+  },
+  "Baron Zemo": {
+    "original": "https://cdn.marvel.com/content/1x/zemo.webp",
+    "source": "https://www.marvel.com/characters/baron-zemo-heinrich-zemo",
+    "credit": "Character artwork © Marvel",
+    "note": "Heinrich Zemo shown",
+    "image": "/characters/marvel/baron-zemo.webp",
+    "width": 221,
+    "height": 172
+  },
+  "Bastion": {
+    "original": "https://cdn.marvel.com/content/1x/1374bst_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/bastion",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/bastion.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Beast": {
+    "original": "https://cdn.marvel.com/content/1x/190bhm_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/beast-henry-mccoy",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/beast.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Beta Ray Bill": {
+    "original": "https://cdn.marvel.com/content/1x/beta_ray_bill.webp",
+    "source": "https://www.marvel.com/characters/beta-ray-bill",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/beta-ray-bill.webp",
+    "width": 275,
+    "height": 271
+  },
+  "Beyonder": {
+    "original": "https://cdn.marvel.com/content/1x/1373byd_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/beyonder",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/beyonder.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Bishop": {
+    "original": "https://cdn.marvel.com/content/1x/clean_276.webp",
+    "source": "https://www.marvel.com/characters/bishop-lucas-bishop",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/bishop.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Black Bolt": {
+    "original": "https://cdn.marvel.com/content/1x/063blb_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/black-bolt",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/black-bolt.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Black Cat": {
+    "original": "https://cdn.marvel.com/content/1x/145bca_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/black-cat-felicia-hardy",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/black-cat.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Black Knight": {
+    "original": "https://cdn.marvel.com/content/1x/453bkn_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/black-knight-dane-whitman",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/black-knight.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Black Panther": {
+    "original": "https://i.annihil.us/u/prod/marvel/i/mg/1/c0/537ba2bfd6bab/portrait_uncanny.jpg",
+    "source": "https://marvel.com/characters/5/black_panther",
+    "credit": "Character artwork © Marvel",
+    "note": "T’Challa shown",
+    "image": "/characters/marvel/black-panther.webp",
+    "width": 300,
+    "height": 450
+  },
+  "Black Widow": {
+    "original": "https://cdn.marvel.com/content/1x/011blw_ons_crd_04.webp",
+    "source": "https://www.marvel.com/characters/black-widow-natasha-romanoff",
+    "credit": "Character artwork © Marvel",
+    "note": "Natasha Romanoff shown",
+    "image": "/characters/marvel/black-widow.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Blackheart": {
+    "original": "https://cdn.marvel.com/content/1x/1552bkh_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/blackheart",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/blackheart.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Blade": {
+    "original": "https://cdn.marvel.com/content/1x/130bld_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/blade-eric-brooks",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/blade.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Blob": {
+    "original": "https://cdn.marvel.com/content/1x/blob.webp",
+    "source": "https://www.marvel.com/characters/blob",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/blob.webp",
+    "width": 310,
+    "height": 423
+  },
+  "Blue Marvel": {
+    "original": "https://cdn.marvel.com/content/1x/586757-blue_marvel2_super.webp",
+    "source": "https://www.marvel.com/characters/blue-marvel",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/blue-marvel.webp",
+    "width": 255,
+    "height": 204
+  },
+  "Bucky Barnes": {
+    "original": "https://cdn.marvel.com/content/1x/015wsb_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/winter-soldier-bucky-barnes",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/bucky-barnes.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Bullseye": {
+    "original": "https://cdn.marvel.com/content/1x/198bsy_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/bullseye",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/bullseye.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Cable": {
+    "original": "https://cdn.marvel.com/content/1x/056cbl_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/cable-nathan-summers",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/cable.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Captain America": {
+    "original": "https://cdn.marvel.com/content/1x/003cap_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/captain-america-steve-rogers",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/captain-america.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Captain Britain": {
+    "original": "https://cdn.marvel.com/content/1x/367cbb_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/captain-britain-brian-braddock",
+    "credit": "Character artwork © Marvel",
+    "note": "Brian Braddock shown",
+    "image": "/characters/marvel/captain-britain.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Captain Marvel": {
+    "original": "https://cdn.marvel.com/content/1x/008cmv_ons_crd_05.webp",
+    "source": "https://www.marvel.com/characters/captain-marvel-carol-danvers",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/captain-marvel.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Carnage": {
+    "original": "https://cdn.marvel.com/content/1x/196cng_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/carnage-cletus-kasady",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/carnage.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Cassandra Nova": {
+    "original": "https://cdn.marvel.com/content/1x/cassandra_novatf.webp",
+    "source": "https://www.marvel.com/characters/cassandra-nova",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/cassandra-nova.webp",
+    "width": 200,
+    "height": 300
+  },
+  "Chameleon": {
+    "original": "https://cdn.marvel.com/content/1x/chameleon01.webp",
+    "source": "https://www.marvel.com/characters/chameleon",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/chameleon.webp",
+    "width": 101,
+    "height": 100
+  },
+  "Clea": {
+    "original": "https://cdn.marvel.com/content/1x/383cle_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/clea",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/clea.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Cloak": {
+    "original": "https://cdn.marvel.com/content/1x/099clk_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/cloak-tyrone-johnson",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/cloak.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Colleen Wing": {
+    "original": "https://cdn.marvel.com/content/1x/082clw_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/colleen-wing",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/colleen-wing.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Colossus": {
+    "original": "https://cdn.marvel.com/content/1x/235cls_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/colossus-piotr-rasputin",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/colossus.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Cosmo": {
+    "original": "https://cdn.marvel.com/content/1x/249csm_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/cosmo-the-spacedog",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/cosmo.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Crossbones": {
+    "original": "https://cdn.marvel.com/content/1x/1501css_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/crossbones",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/crossbones.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Crystal": {
+    "original": "https://cdn.marvel.com/content/1x/088cry_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/crystal",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/crystal.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Cyclops": {
+    "original": "https://cdn.marvel.com/content/1x/191cyc_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/cyclops-scott-summers",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/cyclops.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Dagger": {
+    "original": "https://cdn.marvel.com/content/1x/100dgr_com_crd_06.webp",
+    "source": "https://www.marvel.com/characters/dagger-tandy-bowen",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/dagger.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Daredevil": {
+    "original": "https://cdn.marvel.com/content/1x/026ddm_ons_crd_02_1.webp",
+    "source": "https://www.marvel.com/characters/daredevil-matthew-murdock",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/daredevil.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Dark Phoenix": {
+    "original": "https://cdn.marvel.com/content/1x/186jgr_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/phoenix-jean-grey",
+    "credit": "Character artwork © Marvel",
+    "note": "Jean Grey / Phoenix portrait; Dark Phoenix costume varies",
+    "image": "/characters/marvel/dark-phoenix.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Darwin": {
+    "original": "https://cdn.marvel.com/content/1x/darwin442.webp",
+    "source": "https://www.marvel.com/characters/darwin",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/darwin.webp",
+    "width": 221,
+    "height": 207
+  },
+  "Dazzler": {
+    "original": "https://cdn.marvel.com/content/1x/dazzler_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/dazzler-alison-blaire",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/dazzler.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Deadpool": {
+    "original": "https://cdn.marvel.com/content/1x/036dpl_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/deadpool-wade-wilson",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/deadpool.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Death": {
+    "original": "https://cdn.marvel.com/content/1x/359dth_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/death",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/death.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Deathlok": {
+    "original": "https://cdn.marvel.com/content/1x/743dlk_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/deathlok-michael-collins",
+    "credit": "Character artwork © Marvel",
+    "note": "Michael Collins shown",
+    "image": "/characters/marvel/deathlok.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Destroyer": {
+    "original": "https://cdn.marvel.com/content/1x/destroyer_%28asgard%29_2.webp",
+    "source": "https://www.marvel.com/characters/destroyer",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/destroyer.webp",
+    "width": 221,
+    "height": 221
+  },
+  "Devil Dinosaur": {
+    "original": "https://cdn.marvel.com/content/1x/132dvd_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/devil-dinosaur",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/devil-dinosaur.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Doctor Doom": {
+    "original": "https://cdn.marvel.com/content/1x/057drd_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/doctor-doom-victor-von-doom",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/doctor-doom.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Doctor Octopus": {
+    "original": "https://cdn.marvel.com/content/1x/dococult_head.webp",
+    "source": "https://www.marvel.com/characters/doctor-octopus-ultimate",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/doctor-octopus.webp",
+    "width": 221,
+    "height": 174,
+    "note": "Ultimate-universe Otto Octavius shown"
+  },
+  "Doctor Strange": {
+    "original": "https://cdn.marvel.com/content/1x/009drs_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/doctor-strange-stephen-strange",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/doctor-strange.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Domino": {
+    "original": "https://cdn.marvel.com/content/1x/138dnt_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/domino-neena-thurman",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/domino.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Dormammu": {
+    "original": "https://cdn.marvel.com/content/1x/121dmu_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/dormammu",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/dormammu.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Drax": {
+    "original": "https://cdn.marvel.com/content/1x/025drx_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/drax",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/drax.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Druig": {
+    "original": "https://cdn.marvel.com/content/1x/437dru_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/druig",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/druig.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ebony Maw": {
+    "original": "https://cdn.marvel.com/content/1x/142ebm_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/ebony-maw",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ebony-maw.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Echo": {
+    "original": "https://cdn.marvel.com/content/1x/862eml_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/echo-maya-lopez",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/echo.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ego": {
+    "original": "https://cdn.marvel.com/content/1x/112ego_ons_crd_01-1.webp",
+    "source": "https://www.marvel.com/characters/ego",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ego.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Electro": {
+    "original": "https://cdn.marvel.com/content/1x/1100emd_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/electro-maxwell-dillon",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/electro.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Elektra": {
+    "original": "https://cdn.marvel.com/content/1x/033elk_com_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/elektra",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/elektra.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Elsa Bloodstone": {
+    "original": "https://cdn.marvel.com/content/1x/485els_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/elsa-bloodstone",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/elsa-bloodstone.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Emma Frost": {
+    "original": "https://cdn.marvel.com/content/1x/298emm_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/emma-frost",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/emma-frost.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Enchantress": {
+    "original": "https://cdn.marvel.com/content/1x/412enc_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/enchantress-amora",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/enchantress.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Eternity": {
+    "original": "https://cdn.marvel.com/content/1x/351ety_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/eternity",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/eternity.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Executioner": {
+    "original": "https://cdn.marvel.com/content/1x/147exe_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/skurge",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/executioner.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Falcon": {
+    "original": "https://i.annihil.us/u/prod/marvel/i/mg/5/b0/537baa6b25323/portrait_uncanny.jpg",
+    "source": "https://marvel.com/characters/18/falcon",
+    "credit": "Character artwork © Marvel",
+    "note": "Sam Wilson as Falcon shown",
+    "image": "/characters/marvel/falcon.webp",
+    "width": 300,
+    "height": 450
+  },
+  "Fandral": {
+    "original": "https://cdn.marvel.com/content/1x/fandral_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/fandral",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/fandral.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Firestar": {
+    "original": "https://cdn.marvel.com/content/1x/firestar442.webp",
+    "source": "https://www.marvel.com/characters/firestar",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/firestar.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Forge": {
+    "original": "https://cdn.marvel.com/content/1x/powers_of_x_2019_5_forge_0.webp",
+    "source": "https://www.marvel.com/characters/forge",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/forge.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Franklin Richards": {
+    "original": "https://cdn.marvel.com/content/1x/215frk_com_crd_03.webp",
+    "source": "https://www.marvel.com/characters/franklin-richards",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/franklin-richards.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Frigga": {
+    "original": "https://cdn.marvel.com/content/1x/mikefichera--frigga_%28new%29.webp",
+    "source": "https://www.marvel.com/characters/frigga",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/frigga.webp",
+    "width": 221,
+    "height": 221
+  },
+  "Galactus": {
+    "original": "https://cdn.marvel.com/content/1x/300glc_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/galactus",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/galactus.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Gambit": {
+    "original": "https://cdn.marvel.com/content/1x/356gmb_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/gambit",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/gambit.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Gamora": {
+    "original": "https://cdn.marvel.com/content/1x/022gam_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/gamora",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/gamora.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ghost": {
+    "original": "https://cdn.marvel.com/content/1x/169ghs_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/ghost",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ghost.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ghost Rider": {
+    "original": "https://cdn.marvel.com/content/1x/125grb_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/ghost-rider-johnny-blaze",
+    "credit": "Character artwork © Marvel",
+    "note": "Johnny Blaze shown",
+    "image": "/characters/marvel/ghost-rider.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ghost-Spider": {
+    "original": "https://cdn.marvel.com/content/1x/169ghs_ani_crd_01.webp",
+    "source": "https://www.marvel.com/characters/ghost-spider-gwen-stacy",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ghost-spider.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Gladiator": {
+    "original": "https://cdn.marvel.com/content/1x/gladiator.webp",
+    "source": "https://www.marvel.com/characters/gladiator-kallark",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/gladiator.webp",
+    "width": 196,
+    "height": 222
+  },
+  "Gorr": {
+    "original": "https://cdn.marvel.com/content/1x/865grr_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/gorr-the-god-butcher",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/gorr.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Green Goblin": {
+    "original": "https://cdn.marvel.com/content/1x/104gno_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/green-goblin-norman-osborn",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/green-goblin.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Groot": {
+    "original": "https://cdn.marvel.com/content/1x/024grt_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/groot",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/groot.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Gwenpool": {
+    "original": "https://cdn.marvel.com/content/1x/146gwp_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/gwenpool",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/gwenpool.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Havok": {
+    "original": "https://cdn.marvel.com/content/1x/302hvk_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/havok",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/havok.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Hawkeye": {
+    "original": "https://cdn.marvel.com/content/1x/hawkeye_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/hawkeye-clint-barton",
+    "credit": "Character artwork © Marvel",
+    "note": "Clint Barton shown",
+    "image": "/characters/marvel/hawkeye.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Heimdall": {
+    "original": "https://cdn.marvel.com/content/1x/116hdl_ons_crd_01-1.webp",
+    "source": "https://www.marvel.com/characters/heimdall",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/heimdall.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Hela": {
+    "original": "https://cdn.marvel.com/content/1x/113hla_ons_crd_01-1.webp",
+    "source": "https://www.marvel.com/characters/hela",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/hela.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Hercules": {
+    "original": "https://cdn.marvel.com/content/1x/401hrc_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/hercules-heracles",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/hercules.webp",
+    "width": 440,
+    "height": 500
+  },
+  "High Evolutionary": {
+    "original": "https://cdn.marvel.com/content/1x/440hie_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/high-evolutionary",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/high-evolutionary.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Hobgoblin": {
+    "original": "https://cdn.marvel.com/content/1x/hobgoblin442.webp",
+    "source": "https://www.marvel.com/characters/hobgoblin-roderick-kingsley",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/hobgoblin.webp",
+    "width": 221,
+    "height": 243
+  },
+  "Hood": {
+    "original": "https://cdn.marvel.com/content/1x/1199hpr_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/hood-parker-robbins",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/hood.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Howard the Duck": {
+    "original": "https://cdn.marvel.com/content/1x/270htd_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/howard-the-duck",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/howard-the-duck.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Hulk": {
+    "original": "https://cdn.marvel.com/content/1x/006hbb_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/hulk-bruce-banner",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/hulk.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Hulkling": {
+    "original": "https://cdn.marvel.com/content/1x/1416hta_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/hulkling",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/hulkling.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Human Torch": {
+    "original": "https://cdn.marvel.com/content/1x/213hmt_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/human-torch-johnny-storm",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/human-torch.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Iceman": {
+    "original": "https://cdn.marvel.com/content/1x/236ice_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/iceman",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/iceman.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ikaris": {
+    "original": "https://cdn.marvel.com/content/1x/431ikr_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/ikaris",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ikaris.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Invisible Woman": {
+    "original": "https://cdn.marvel.com/content/1x/211sus_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/invisible-woman",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/invisible-woman.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Iron Fist": {
+    "original": "https://cdn.marvel.com/content/1x/029irf_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/iron-fist-danny-rand",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/iron-fist.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Iron Man": {
+    "original": "https://cdn.marvel.com/content/1x/002irm_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/iron-man-tony-stark",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/iron-man.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Iron Monger": {
+    "original": "https://cdn.marvel.com/content/1x/ironmonger.webp",
+    "source": "https://www.marvel.com/characters/iron-monger",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/iron-monger.webp",
+    "width": 220,
+    "height": 296
+  },
+  "Iron Patriot": {
+    "original": "https://cdn.marvel.com/content/1x/605drh_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/iron-patriot-toni-ho",
+    "credit": "Character artwork © Marvel",
+    "note": "Toni Ho shown",
+    "image": "/characters/marvel/iron-patriot.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ironheart": {
+    "original": "https://cdn.marvel.com/content/1x/124irh_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/ironheart-riri-williams",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ironheart.webp",
+    "width": 440,
+    "height": 500
+  },
+  "J. Jonah Jameson": {
+    "original": "https://cdn.marvel.com/content/1x/427jjj_com_crd_04.webp",
+    "source": "https://www.marvel.com/characters/j-jonah-jameson",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/j-jonah-jameson.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Jack of Hearts": {
+    "original": "https://cdn.marvel.com/content/1x/jackofhearts_head.webp",
+    "source": "https://www.marvel.com/characters/jack-of-hearts",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/jack-of-hearts.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Jane Foster": {
+    "original": "https://cdn.marvel.com/content/1x/246tjf_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/jane-foster",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/jane-foster.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Jean Grey": {
+    "original": "https://cdn.marvel.com/content/1x/186jgr_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/phoenix-jean-grey",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/jean-grey.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Jessica Jones": {
+    "original": "https://cdn.marvel.com/content/1x/027jjo_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/jessica-jones",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/jessica-jones.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Jubilee": {
+    "original": "https://cdn.marvel.com/content/1x/234jbl_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/jubilee",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/jubilee.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Juggernaut": {
+    "original": "https://cdn.marvel.com/content/1x/juggernaut01.webp",
+    "source": "https://www.marvel.com/characters/juggernaut-cain-marko",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/juggernaut.webp",
+    "width": 200,
+    "height": 275
+  },
+  "Kang": {
+    "original": "https://cdn.marvel.com/content/1x/301kng_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/kang",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/kang.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Karnak": {
+    "original": "https://cdn.marvel.com/content/1x/086knk_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/karnak",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/karnak.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Killmonger": {
+    "original": "https://cdn.marvel.com/content/1x/108kmg_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/erik-killmonger",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/killmonger.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Kingpin": {
+    "original": "https://cdn.marvel.com/content/1x/032kgp_ons_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/kingpin",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/kingpin.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Klaw": {
+    "original": "https://cdn.marvel.com/content/1x/119klw_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/ulysses-klaue",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/klaw.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Knull": {
+    "original": "https://cdn.marvel.com/content/1x/03-knull_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/knull",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/knull.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Lady Deathstrike": {
+    "original": "https://cdn.marvel.com/content/1x/668dst_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/lady-deathstrike",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/lady-deathstrike.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Leader": {
+    "original": "https://cdn.marvel.com/content/1x/0000ldr_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/leader-samuel-sterns",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/leader.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Legion": {
+    "original": "https://cdn.marvel.com/content/1x/074lgn_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/legion-david-haller",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/legion.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Living Tribunal": {
+    "original": "https://cdn.marvel.com/content/1x/l_trib.webp",
+    "source": "https://www.marvel.com/characters/living-tribunal",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/living-tribunal.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Lizard": {
+    "original": "https://cdn.marvel.com/content/1x/1102liz_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/lizard-curtis-connors",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/lizard.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Lockjaw": {
+    "original": "https://cdn.marvel.com/content/1x/065lkj_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/lockjaw",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/lockjaw.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Loki": {
+    "original": "https://cdn.marvel.com/content/1x/017lok_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/loki",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/loki.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Longshot": {
+    "original": "https://cdn.marvel.com/content/1x/longshot_head.webp",
+    "source": "https://www.marvel.com/characters/longshot",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/longshot.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Luke Cage": {
+    "original": "https://cdn.marvel.com/content/1x/028lcg_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/luke-cage",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/luke-cage.webp",
+    "width": 440,
+    "height": 500
+  },
+  "M.O.D.O.K.": {
+    "original": "https://cdn.marvel.com/content/1x/267mdk_com_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/modok",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/m-o-d-o-k.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Magik": {
+    "original": "https://cdn.marvel.com/content/1x/303mgk_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/magik-illyana-rasputin",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/magik.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Magneto": {
+    "original": "https://cdn.marvel.com/content/1x/058mgn_com_crd_02.webp",
+    "source": "https://www.marvel.com/characters/magneto-max-eisenhardt",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/magneto.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Makkari": {
+    "original": "https://cdn.marvel.com/content/1x/448mkk_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/makkari",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/makkari.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Malekith": {
+    "original": "https://cdn.marvel.com/content/1x/250mkt_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/malekith",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/malekith.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Man-Thing": {
+    "original": "https://cdn.marvel.com/content/1x/1174man_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/man-thing",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/man-thing.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Mandarin": {
+    "original": "https://cdn.marvel.com/content/1x/421mdn_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/mandarin",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/mandarin.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Mantis": {
+    "original": "https://cdn.marvel.com/content/1x/045mts_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/mantis",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/mantis.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Mar-Vell": {
+    "original": "https://cdn.marvel.com/content/1x/178mvl_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/captain-marvel-mar-vell",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/mar-vell.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Medusa": {
+    "original": "https://cdn.marvel.com/content/1x/064mds_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/medusa",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/medusa.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Mephisto": {
+    "original": "https://cdn.marvel.com/content/1x/379mph_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/mephisto",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/mephisto.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Miles Morales": {
+    "original": "https://cdn.marvel.com/content/1x/037smm_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/spider-man-miles-morales",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/miles-morales.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Mister Fantastic": {
+    "original": "https://cdn.marvel.com/content/1x/212rdr_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/mister-fantastic",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/mister-fantastic.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Mister Sinister": {
+    "original": "https://cdn.marvel.com/content/1x/sinister.webp",
+    "source": "https://www.marvel.com/characters/mister-sinister",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/mister-sinister.webp",
+    "width": 344,
+    "height": 426
+  },
+  "Mockingbird": {
+    "original": "https://cdn.marvel.com/content/1x/1071bbm_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/mockingbird",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/mockingbird.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Moon Knight": {
+    "original": "https://cdn.marvel.com/content/1x/343mkn_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/moon-knight-marc-spector",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/moon-knight.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Morbius": {
+    "original": "https://cdn.marvel.com/content/1x/368mbs_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/morbius",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/morbius.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Morgan le Fay": {
+    "original": "https://cdn.marvel.com/content/1x/341mlf_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/morgan-le-fay",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/morgan-le-fay.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ms. Marvel": {
+    "original": "https://cdn.marvel.com/content/1x/038mmk_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/ms-marvel-kamala-khan",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ms-marvel.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Multiple Man": {
+    "original": "https://cdn.marvel.com/content/1x/579_card.webp",
+    "source": "https://www.marvel.com/characters/multiple-man",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/multiple-man.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Mysterio": {
+    "original": "https://cdn.marvel.com/content/1x/201mqb_com_crd_01_4.webp",
+    "source": "https://www.marvel.com/characters/mysterio-quentin-beck",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/mysterio.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Mystique": {
+    "original": "https://cdn.marvel.com/content/1x/mystique442.webp",
+    "source": "https://www.marvel.com/characters/mystique",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/mystique.webp",
+    "width": 275,
+    "height": 420
+  },
+  "Namor": {
+    "original": "https://cdn.marvel.com/content/1x/129nam_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/namor",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/namor.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Nebula": {
+    "original": "https://cdn.marvel.com/content/1x/043neb_ons_crd_04.webp",
+    "source": "https://www.marvel.com/characters/nebula",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/nebula.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Nick Fury": {
+    "original": "https://cdn.marvel.com/content/1x/284nfy_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/nick-fury",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/nick-fury.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Nico Minoru": {
+    "original": "https://cdn.marvel.com/content/1x/068nmi_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/nico-minoru-sister-grimm",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/nico-minoru.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Nightcrawler": {
+    "original": "https://cdn.marvel.com/content/1x/nightcrawler442x350.webp",
+    "source": "https://www.marvel.com/characters/nightcrawler",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/nightcrawler.webp",
+    "width": 275,
+    "height": 332
+  },
+  "Nightmare": {
+    "original": "https://cdn.marvel.com/content/1x/nightmare.webp",
+    "source": "https://www.marvel.com/characters/nightmare",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/nightmare.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Nova": {
+    "original": "https://cdn.marvel.com/content/1x/334nrr_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/nova-richard-rider",
+    "credit": "Character artwork © Marvel",
+    "note": "Richard Rider shown",
+    "image": "/characters/marvel/nova.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Odin": {
+    "original": "https://cdn.marvel.com/content/1x/115odn_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/odin",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/odin.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Okoye": {
+    "original": "https://cdn.marvel.com/content/1x/110oky_ons_crd_04.webp",
+    "source": "https://www.marvel.com/characters/okoye",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/okoye.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Omega Red": {
+    "original": "https://cdn.marvel.com/content/1x/omegared_head.webp",
+    "source": "https://www.marvel.com/characters/omega-red",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/omega-red.webp",
+    "width": 250,
+    "height": 324
+  },
+  "Onslaught": {
+    "original": "https://cdn.marvel.com/content/1x/onslaught442.webp",
+    "source": "https://www.marvel.com/characters/onslaught",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/onslaught.webp",
+    "width": 221,
+    "height": 232
+  },
+  "Overdrive": {
+    "original": "https://cdn.marvel.com/content/1x/overdrive.webp",
+    "source": "https://www.marvel.com/characters/overdrive",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/overdrive.webp",
+    "width": 176,
+    "height": 221
+  },
+  "Patriot": {
+    "original": "https://cdn.marvel.com/content/1x/795peb_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/patriot-elijah-bradley",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/patriot.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Pepper Potts": {
+    "original": "https://cdn.marvel.com/content/1x/162ppp_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/pepper-potts",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/pepper-potts.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Phastos": {
+    "original": "https://cdn.marvel.com/content/1x/450phs_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/phastos",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/phastos.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Phoenix": {
+    "original": "https://cdn.marvel.com/content/1x/phoenix_force.webp",
+    "source": "https://www.marvel.com/characters/phoenix-force",
+    "credit": "Character artwork © Marvel",
+    "note": "The Phoenix Force shown",
+    "image": "/characters/marvel/phoenix.webp",
+    "width": 294,
+    "height": 242
+  },
+  "Photon": {
+    "original": "https://cdn.marvel.com/content/1x/180mrb_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/monica-rambeau",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/photon.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Polaris": {
+    "original": "https://cdn.marvel.com/content/1x/133pld_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/polaris",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/polaris.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Professor X": {
+    "original": "https://cdn.marvel.com/content/1x/188pcx_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/professor-x",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/professor-x.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Prowler": {
+    "original": "https://cdn.marvel.com/content/1x/218prw_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/prowler-aaron-davis",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/prowler.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Proxima Midnight": {
+    "original": "https://cdn.marvel.com/content/1x/141prx_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/proxima-midnight",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/proxima-midnight.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Psylocke": {
+    "original": "https://cdn.marvel.com/content/1x/676rvn_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/revanche",
+    "credit": "Character artwork © Marvel",
+    "note": "Kwannon shown",
+    "image": "/characters/marvel/psylocke.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Punisher": {
+    "original": "https://cdn.marvel.com/content/1x/031pun_ons_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/punisher-frank-castle",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/punisher.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Pyro": {
+    "original": "https://cdn.marvel.com/content/1x/pyro442.webp",
+    "source": "https://www.marvel.com/characters/pyro",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/pyro.webp",
+    "width": 221,
+    "height": 236
+  },
+  "Quake": {
+    "original": "https://cdn.marvel.com/content/1x/048qua_ani_crd_01_1.webp",
+    "source": "https://www.marvel.com/characters/quake-daisy-johnson",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/quake.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Quasar": {
+    "original": "https://cdn.marvel.com/content/1x/371qsr_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/quasar-wendell-vaughn",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/quasar.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Quentin Quire": {
+    "original": "https://cdn.marvel.com/content/1x/kid-omega-graffiti.webp",
+    "source": "https://www.marvel.com/characters/kid-omega",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/quentin-quire.webp",
+    "width": 163,
+    "height": 248
+  },
+  "Quicksilver": {
+    "original": "https://cdn.marvel.com/content/1x/187qsv_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/quicksilver",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/quicksilver.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Red Guardian": {
+    "original": "https://cdn.marvel.com/content/1x/435rgd_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/red-guardian-alexei-shostakov",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/red-guardian.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Red Hulk": {
+    "original": "https://cdn.marvel.com/content/1x/349red_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/red-hulk",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/red-hulk.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Red She-Hulk": {
+    "original": "https://cdn.marvel.com/content/1x/454btt_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/red-she-hulk",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/red-she-hulk.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Red Skull": {
+    "original": "https://cdn.marvel.com/content/1x/163rsk_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/red-skull-johann-shmidt",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/red-skull.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Rhino": {
+    "original": "https://cdn.marvel.com/content/1x/174rhi_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/rhino-aleksei-sytsevich",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/rhino.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Rocket Raccoon": {
+    "original": "https://cdn.marvel.com/content/1x/023rra_ons_crd_04.webp",
+    "source": "https://www.marvel.com/characters/rocket",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/rocket-raccoon.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Rogue": {
+    "original": "https://cdn.marvel.com/content/1x/040rog_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/rogue",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/rogue.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ronan": {
+    "original": "https://cdn.marvel.com/content/1x/175rnn_ons_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/ronan",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ronan.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Sabretooth": {
+    "original": "https://cdn.marvel.com/content/1x/sabretoothe.webp",
+    "source": "https://www.marvel.com/characters/sabretooth",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/sabretooth.webp",
+    "width": 300,
+    "height": 326
+  },
+  "Sandman": {
+    "original": "https://cdn.marvel.com/content/1x/195snd_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/sandman-william-baker",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/sandman.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Sasquatch": {
+    "original": "https://cdn.marvel.com/content/1x/9_051a.webp",
+    "source": "https://www.marvel.com/characters/sasquatch-walter-langkowski",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/sasquatch.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Scarlet Spider": {
+    "original": "https://cdn.marvel.com/content/1x/381ssb_com_crd_02.webp",
+    "source": "https://www.marvel.com/characters/scarlet-spider-ben-reilly",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/scarlet-spider.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Scorpion": {
+    "original": "https://cdn.marvel.com/content/1x/202scp_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/scorpion-macdonald-mac-gargan",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/scorpion.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Sentry": {
+    "original": "https://cdn.marvel.com/content/1x/346snt_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/sentry-robert-reynolds",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/sentry.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Sersi": {
+    "original": "https://cdn.marvel.com/content/1x/430srs_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/sersi",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/sersi.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Shang-Chi": {
+    "original": "https://cdn.marvel.com/content/1x/242shc_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/shang-chi",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/shang-chi.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Shatterstar": {
+    "original": "https://cdn.marvel.com/content/1x/s_star.webp",
+    "source": "https://www.marvel.com/characters/shatterstar",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/shatterstar.webp",
+    "width": 222,
+    "height": 173
+  },
+  "She-Hulk": {
+    "original": "https://cdn.marvel.com/content/1x/123shh_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/she-hulk-jennifer-walters",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/she-hulk.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Shocker": {
+    "original": "https://cdn.marvel.com/content/1x/148shs_ons_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/shocker-herman-schultz",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/shocker.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Shuri": {
+    "original": "https://cdn.marvel.com/content/1x/107shr_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/shuri",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/shuri.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Silver Sable": {
+    "original": "https://cdn.marvel.com/content/1x/silversable442.webp",
+    "source": "https://www.marvel.com/characters/silver-sable",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/silver-sable.webp",
+    "width": 221,
+    "height": 227
+  },
+  "Silver Samurai": {
+    "original": "https://cdn.marvel.com/content/1x/silver_samurai.webp",
+    "source": "https://www.marvel.com/characters/silver-samurai",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/silver-samurai.webp",
+    "width": 222,
+    "height": 177
+  },
+  "Silver Surfer": {
+    "original": "https://cdn.marvel.com/content/1x/21_ba97.webp",
+    "source": "https://www.marvel.com/characters/silver-surfer",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/silver-surfer.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Skaar": {
+    "original": "https://cdn.marvel.com/content/1x/404ska_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/skaar",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/skaar.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Spider-Girl": {
+    "original": "https://cdn.marvel.com/content/1x/221mdp_com_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/spider-girl-may-mayday-parker",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/spider-girl.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Spider-Ham": {
+    "original": "https://cdn.marvel.com/content/1x/203ham_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/spider-ham-peter-porker",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/spider-ham.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Spider-Man": {
+    "original": "https://cdn.marvel.com/content/1x/005smp_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/spider-man-peter-parker",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/spider-man.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Spider-Man 2099": {
+    "original": "https://cdn.marvel.com/content/1x/217moh_com_crd_02.webp",
+    "source": "https://www.marvel.com/characters/spider-man-2099-miguel-o-hara",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/spider-man-2099.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Spider-Man Noir": {
+    "original": "https://cdn.marvel.com/content/1x/204smn_com_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/spider-man-noir",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/spider-man-noir.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Spider-Woman": {
+    "original": "https://cdn.marvel.com/content/1x/126swm_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/spider-woman-jessica-drew",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/spider-woman.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Star-Lord": {
+    "original": "https://cdn.marvel.com/content/1x/021slq_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/star-lord-peter-quill",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/star-lord.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Storm": {
+    "original": "https://cdn.marvel.com/content/1x/039stm_com_crd_02.webp",
+    "source": "https://www.marvel.com/characters/storm",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/storm.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Stryfe": {
+    "original": "https://cdn.marvel.com/content/1x/stryfe_2.webp",
+    "source": "https://www.marvel.com/characters/stryfe",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/stryfe.webp",
+    "width": 225,
+    "height": 258
+  },
+  "Sunspot": {
+    "original": "https://cdn.marvel.com/content/1x/306ssp_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/sunspot",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/sunspot.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Super-Skrull": {
+    "original": "https://cdn.marvel.com/content/1x/superskrull01.webp",
+    "source": "https://www.marvel.com/characters/super-skrull",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/super-skrull.webp",
+    "width": 256,
+    "height": 136
+  },
+  "Surtur": {
+    "original": "https://cdn.marvel.com/content/1x/surtur1.webp",
+    "source": "https://www.marvel.com/characters/surtur",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/surtur.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Swordsman": {
+    "original": "https://cdn.marvel.com/content/1x/swordsman%28strucker%29_head.webp",
+    "source": "https://www.marvel.com/characters/swordsman-andreas-strucker",
+    "credit": "Character artwork © Marvel",
+    "note": "Andreas von Strucker shown",
+    "image": "/characters/marvel/swordsman.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Talos": {
+    "original": "https://upload.wikimedia.org/wikipedia/en/7/73/Talos_%28Earth-616%29_from_Incredible_Hulk_Vol_1_419_001.jpg",
+    "source": "https://en.wikipedia.org/wiki/Talos_the_Untamed",
+    "credit": "Marvel artwork · image reference: Wikipedia",
+    "image": "/characters/marvel/talos.webp",
+    "width": 255,
+    "height": 391
+  },
+  "Taskmaster": {
+    "original": "https://cdn.marvel.com/content/1x/173tsk_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/taskmaster",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/taskmaster.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Thanos": {
+    "original": "https://cdn.marvel.com/content/1x/019tha_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/thanos",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/thanos.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Thena": {
+    "original": "https://cdn.marvel.com/content/1x/451tna_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/thena",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/thena.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Thing": {
+    "original": "https://cdn.marvel.com/content/1x/214thg_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/the-thing-benjamin-grimm",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/thing.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Thor": {
+    "original": "https://cdn.marvel.com/content/1x/004tho_ons_crd_04.webp",
+    "source": "https://www.marvel.com/characters/thor-thor-odinson",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/thor.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Thunderbird": {
+    "original": "https://cdn.marvel.com/content/1x/135tjo_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/thunderbird-john-proudstar",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/thunderbird.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Thunderbolt Ross": {
+    "original": "https://cdn.marvel.com/content/1x/349red_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/red-hulk",
+    "credit": "Character artwork © Marvel",
+    "note": "Ross as Red Hulk shown",
+    "image": "/characters/marvel/thunderbolt-ross.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Tigra": {
+    "original": "https://cdn.marvel.com/content/1x/tigra%28nelson%29_head.webp",
+    "source": "https://www.marvel.com/characters/tigra-greer-nelson",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/tigra.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Titania": {
+    "original": "https://cdn.marvel.com/content/1x/000tit_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/titania-mary-macpherran",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/titania.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Toad": {
+    "original": "https://cdn.marvel.com/content/1x/toad.webp",
+    "source": "https://www.marvel.com/characters/toad",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/toad.webp",
+    "width": 221,
+    "height": 221
+  },
+  "Tombstone": {
+    "original": "https://cdn.marvel.com/content/1x/170tmb_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/tombstone",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/tombstone.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Toxin": {
+    "original": "https://cdn.marvel.com/content/1x/toxin_main.webp",
+    "source": "https://www.marvel.com/characters/toxin",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/toxin.webp",
+    "width": 222,
+    "height": 198
+  },
+  "Typhoid Mary": {
+    "original": "https://cdn.marvel.com/content/1x/typhoidmary44.webp",
+    "source": "https://www.marvel.com/characters/typhoid-mary",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/typhoid-mary.webp",
+    "width": 221,
+    "height": 157
+  },
+  "U.S. Agent": {
+    "original": "https://cdn.marvel.com/content/1x/434usa_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/us-agent-john-walker",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/u-s-agent.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Uatu": {
+    "original": "https://cdn.marvel.com/content/1x/397uat_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/uatu-the-watcher",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/uatu.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Ultron": {
+    "original": "https://cdn.marvel.com/content/1x/061ult_ons_crd_01-1.webp",
+    "source": "https://www.marvel.com/characters/ultron",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ultron.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Union Jack": {
+    "original": "https://cdn.marvel.com/content/1x/union_jack_hed.webp",
+    "source": "https://www.marvel.com/characters/union-jack-joseph-chapman",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/union-jack.webp",
+    "width": 221,
+    "height": 157
+  },
+  "Valkyrie": {
+    "original": "https://cdn.marvel.com/content/1x/245bnh_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/valkyrie-brunnhilde",
+    "credit": "Character artwork © Marvel",
+    "note": "Brunnhilde shown",
+    "image": "/characters/marvel/valkyrie.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Venom": {
+    "original": "https://cdn.marvel.com/content/1x/103veb_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/venom-eddie-brock",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/venom.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Viper": {
+    "original": "https://cdn.marvel.com/content/1x/viper_madame_hydra.webp",
+    "source": "https://www.marvel.com/characters/viper-madame-hydra",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/viper.webp",
+    "width": 254,
+    "height": 174
+  },
+  "Vision": {
+    "original": "https://cdn.marvel.com/content/1x/013vis_ons_crd_01-1.webp",
+    "source": "https://www.marvel.com/characters/vision",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/vision.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Void": {
+    "original": "https://cdn.marvel.com/content/1x/380voi_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/void",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/void.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Vulcan": {
+    "original": "https://cdn.marvel.com/content/1x/vulcan_442x300.webp",
+    "source": "https://www.marvel.com/characters/vulcan-gabriel-summers",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/vulcan.webp",
+    "width": 221,
+    "height": 150
+  },
+  "Vulture": {
+    "original": "https://cdn.marvel.com/content/1x/105vat_ons_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/vulture-adrian-toomes",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/vulture.webp",
+    "width": 440,
+    "height": 500
+  },
+  "War Machine": {
+    "original": "https://upload.wikimedia.org/wikipedia/en/e/e6/War_Machine_%28James_Rhodes%29.png",
+    "source": "https://en.wikipedia.org/wiki/War_Machine",
+    "credit": "Marvel artwork · image reference: Wikipedia",
+    "image": "/characters/marvel/war-machine.webp",
+    "width": 267,
+    "height": 374
+  },
+  "Warlock": {
+    "original": "https://cdn.marvel.com/content/1x/warlockmtech.webp",
+    "source": "https://www.marvel.com/characters/warlock-technarchy",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/warlock.webp",
+    "width": 221,
+    "height": 157
+  },
+  "Wasp": {
+    "original": "https://cdn.marvel.com/content/1x/041wjd_ons_crd_02.webp",
+    "source": "https://www.marvel.com/characters/wasp-janet-van-dyne",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/wasp.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Werewolf by Night": {
+    "original": "https://cdn.marvel.com/content/1x/1173wbn_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/werewolf-by-night",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/werewolf-by-night.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Whiplash": {
+    "original": "https://cdn.marvel.com/content/1x/whiplash_avanko_main.webp",
+    "source": "https://www.marvel.com/characters/whiplash-anton-vanko",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/whiplash.webp",
+    "width": 215,
+    "height": 250
+  },
+  "White Tiger": {
+    "original": "https://cdn.marvel.com/content/1x/460wha_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/white-tiger-hector-ayala",
+    "credit": "Character artwork © Marvel",
+    "note": "Hector Ayala shown",
+    "image": "/characters/marvel/white-tiger.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Wiccan": {
+    "original": "https://cdn.marvel.com/content/1x/160wcn_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/wiccan",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/wiccan.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Wolfsbane": {
+    "original": "https://cdn.marvel.com/content/1x/304wfb_com_crd_01_0.webp",
+    "source": "https://www.marvel.com/characters/wolfsbane",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/wolfsbane.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Wolverine": {
+    "original": "https://cdn.marvel.com/content/1x/034wlv_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/wolverine-logan",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/wolverine.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Wonder Man": {
+    "original": "https://cdn.marvel.com/content/1x/390wsw_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/wonder-man-simon-williams",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/wonder-man.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Wong": {
+    "original": "https://cdn.marvel.com/content/1x/079wng_ons_crd_04.webp",
+    "source": "https://www.marvel.com/characters/wong",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/wong.webp",
+    "width": 440,
+    "height": 500
+  },
+  "X-23": {
+    "original": "https://cdn.marvel.com/content/1x/264x23_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/wolverine-laura-kinney",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/x-23.webp",
+    "width": 440,
+    "height": 500
+  },
+  "X-Man": {
+    "original": "https://cdn.marvel.com/content/1x/xman01.webp",
+    "source": "https://www.marvel.com/characters/x-man",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/x-man.webp",
+    "width": 100,
+    "height": 151
+  },
+  "Xorn": {
+    "original": "https://cdn.marvel.com/content/1x/624xky_com_crd_01.webp",
+    "source": "https://www.marvel.com/characters/xorn",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/xorn.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Yellowjacket": {
+    "original": "https://i.annihil.us/u/prod/marvel/i/mg/9/f0/5398a8a4b8ca9/portrait_uncanny.jpg",
+    "source": "https://marvel.com/characters/2636/yellowjacket",
+    "credit": "Character artwork © Marvel",
+    "note": "Yellowjacket costume shown; identity and costume vary",
+    "image": "/characters/marvel/yellowjacket.webp",
+    "width": 300,
+    "height": 450
+  },
+  "Ymir": {
+    "original": "https://cdn.marvel.com/content/1x/ymir_frost_giant_1.webp",
+    "source": "https://www.marvel.com/characters/ymir",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/ymir.webp",
+    "width": 155,
+    "height": 225
+  },
+  "Yondu": {
+    "original": "https://cdn.marvel.com/content/1x/044ynd_ons_crd_01-1.webp",
+    "source": "https://www.marvel.com/characters/yondu",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/yondu.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Zarathos": {
+    "original": "https://cdn.marvel.com/content/1x/zarathos_head.webp",
+    "source": "https://www.marvel.com/characters/zarathos",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/zarathos.webp",
+    "width": 221,
+    "height": 175
+  },
+  "Zemo": {
+    "original": "https://cdn.marvel.com/content/1x/438_ons_crd_03.webp",
+    "source": "https://www.marvel.com/characters/baron-zemo-helmut-zemo",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/zemo.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Zeus": {
+    "original": "https://cdn.marvel.com/content/1x/1138zus_ons_crd_01.webp",
+    "source": "https://www.marvel.com/characters/zeus",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/zeus.webp",
+    "width": 440,
+    "height": 500
+  },
+  "Zzzax": {
+    "original": "https://cdn.marvel.com/content/1x/zzzax.webp",
+    "source": "https://www.marvel.com/characters/zzzax",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/zzzax.webp",
+    "width": 221,
+    "height": 157
+  },
+  "Sunfire": {
+    "original": "https://i.annihil.us/u/prod/marvel/i/mg/7/00/53629b9e24ef5/portrait_uncanny.jpg",
+    "source": "https://marvel.com/characters/2250/sunfire",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/sunfire.webp",
+    "width": 300,
+    "height": 450
+  },
+  "Scarlet Witch": {
+    "original": "https://i.annihil.us/u/prod/marvel/i/mg/8/70/537bc21ab36c0/portrait_uncanny.jpg",
+    "source": "https://marvel.com/characters/50/scarlet_witch",
+    "credit": "Character artwork © Marvel",
+    "image": "/characters/marvel/scarlet-witch.webp",
+    "width": 300,
+    "height": 450
+  },
+  "Ronin": {
+    "original": "https://upload.wikimedia.org/wikipedia/en/7/77/Ronin_Marvel_Comics.jpg",
+    "source": "https://en.wikipedia.org/wiki/Ronin_(Marvel_Comics)",
+    "credit": "Marvel artwork · image reference: Wikipedia",
+    "note": "Clint Barton as Ronin shown",
+    "image": "/characters/marvel/ronin.webp",
+    "width": 258,
+    "height": 387
+  },
+  "Captain Carter": {
+    "original": "https://static.wikia.nocookie.net/marveldatabase/images/5/53/Captain_Carter_Vol_1_1_Textless.jpg/revision/latest/scale-to-width-down/536?cb=20220317112146",
+    "source": "https://marvel.fandom.com/wiki/Margaret_Carter_(Earth-76)",
+    "credit": "Captain Carter #1 cover © Marvel · Jamie McKelvie · reference: Marvel Database",
+    "image": "/characters/marvel/captain-carter.webp",
+    "width": 395,
+    "height": 600
+  },
+  "One-Above-All": {
+    "original": "https://static.wikia.nocookie.net/marveldatabase/images/4/4d/One_Above_All_%28Multiverse%29_from_Storm_Vol_5_8_001.jpg/revision/latest/scale-to-width-down/536?cb=20250508024307",
+    "source": "https://marvel.fandom.com/wiki/One_Above_All_(Multiverse)",
+    "credit": "Storm (2024) #8 artwork © Marvel · reference: Marvel Database",
+    "image": "/characters/marvel/one-above-all.webp",
+    "width": 390,
+    "height": 600
+  },
+  "One-Below-All": {
+    "original": "https://static.wikia.nocookie.net/marveldatabase/images/b/b3/One_Below_All_%28Multiverse%29_from_Immortal_Hulk_Vol_1_12_001.jpg/revision/latest/scale-to-width-down/200?cb=20201022024842",
+    "source": "https://marvel.fandom.com/wiki/One_Below_All_(Multiverse)",
+    "credit": "Immortal Hulk #12 artwork © Marvel · reference: Marvel Database",
+    "image": "/characters/marvel/one-below-all.webp",
+    "width": 200,
+    "height": 289
+  }
+}
